@@ -5,7 +5,7 @@ import '@latty-ds/web'; // registers the real lt-* custom elements, so lt-button
 import { Button } from './components/Button/Button';
 
 /*
- * Regression guard for a bug reported against a published 1.1.0 (_agent-plans/V1.1.0-FEEDBACK.md item #2): Lit
+ * Regression guard for a hydration mismatch in 1.1.0: Lit
  * reflects a property's *default* value as an HTML attribute the moment a component upgrades client-side
  * (`variant="primary"`, `size="md"`, etc.) even when the wrapper correctly omitted that prop (because the consumer
  * never passed it) and the server-rendered HTML never had the attribute. That's Lit doing exactly what it's

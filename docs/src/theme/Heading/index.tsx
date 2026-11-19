@@ -11,8 +11,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 // typography without a hand-duplicated `.markdown h1`-`h6` CSS shadow of it.
 //
 // Deliberately NOT a rehype/remark AST plugin (that's what the old
-// `rehype-lt-text` port tried and had to be reverted for — see
-// _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md's Decision 1): renaming heading
+// `rehype-lt-text` port tried and had to be reverted for): renaming heading
 // nodes in the AST happens *before* Docusaurus's own TOC extraction and
 // broken-anchor validation ever see them, so both silently stopped finding
 // any headings. This swizzle only changes what tag gets *rendered* — the

@@ -13,7 +13,7 @@ interface Props {
 // Docusaurus's own <CodeBlock> instead of porting the Astro version's custom
 // CodeSnippet (Shiki + a hand-rolled lt-icon copy button) — CodeBlock already
 // does both, and isn't itself a design-system showcase moment the way
-// lt-tab-group (kept) is. See _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md.
+// lt-tab-group (kept) is.
 export default function FrameworkTabs({ html, react, vue }: Props): JSX.Element {
   return (
     <div className="framework-tabs">

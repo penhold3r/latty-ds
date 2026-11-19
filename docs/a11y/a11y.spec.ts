@@ -104,8 +104,7 @@ for (const route of routes) {
             // (comments, punctuation, some values) — independent of Latty's
             // tokens, and present in any Docusaurus site using them
             // unchanged. Tracked as a known limitation rather than blocking
-            // this suite; see _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md,
-            // Phase 4, for the full list of affected token colors.
+            // this suite.
             if (isPrismNode(n)) return false;
             return true;
           });

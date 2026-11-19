@@ -242,8 +242,8 @@ export class Dialog extends ThemeableElement {
     }
 
     /*
-     * Guard against calling showModal() on an already-open dialog — throws InvalidStateError (confirmed in
-     * Chromium/Firefox/WebKit, _agent-plans/component-audit-probes/native-dialog-spike.mjs). Shouldn't happen in
+     * Guard against calling showModal() on an already-open dialog — throws InvalidStateError in all
+     * major browsers. Shouldn't happen in
      * practice, since this only runs on a genuine false->true transition of `open`, but costs nothing to guard.
      */
     if (this.dialogElement && !this.dialogElement.open) {

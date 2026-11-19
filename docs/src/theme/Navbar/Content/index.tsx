@@ -12,8 +12,7 @@ import SearchBar from '@theme/SearchBar';
 import lernaJson from '../../../../../lerna.json';
 
 // Swizzled to match the Astro site's BaseLayout header (lt-header background="primary",
-// with a version badge, theme toggle, and GitHub link built from lt-icon-button/lt-badge) —
-// see _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md's deferred "chrome swizzle" item.
+// with a version badge, theme toggle, and GitHub link built from lt-icon-button/lt-badge).
 //
 // Deliberately narrow: only the *content* inside Docusaurus's own <nav> wrapper is replaced.
 // `Navbar/Layout` (hide-on-scroll, mobile sidebar backdrop/coordination, ARIA label) and the

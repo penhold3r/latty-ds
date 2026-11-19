@@ -34,8 +34,7 @@ import './Tree.styles.css';
 // child of the real <ul>/<ol> lt-list renders internally, which fails the
 // same "an <ol>/<ul> must only directly contain <li>" content-model rule
 // lt-breadcrumb's <ol> did before that fix (a custom element can never
-// literally be <li>). Logged as a new finding in
-// _agent-plans/COMPONENT-BUGS.md rather than fixed here mid-doc-swizzle.
+// literally be <li>).
 // Plain <li> sidesteps it entirely and is lt-list's own primary documented
 // usage pattern anyway.
 //

@@ -7,5 +7,4 @@ dist-scripts
 pa11y-ci-report
 playwright-a11y-report
 test-results
-_agent-plans
 lerna-debug.log

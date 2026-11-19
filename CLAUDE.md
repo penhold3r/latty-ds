@@ -313,7 +313,7 @@ No per-page registration is needed — `src/clientModules/registerLatty.ts` regi
 
 ### Agent Context Pack (`agents/`)
 
-`agents/` at the repo root is a **consumer-facing** deliverable, not contributor guidance (that's this file). It's a downloadable context pack for AI coding agents building apps _with_ Latty — mirrors the docs site's IA (installation, usage, theming, components, decision guide, patterns) but condensed for use as agent context, and is committed to git (unlike `_agent-plans/`). The root `README.md`'s "Working with agents" section links to it.
+`agents/` at the repo root is a **consumer-facing** deliverable, not contributor guidance (that's this file). It's a downloadable context pack for AI coding agents building apps _with_ Latty — mirrors the docs site's IA (installation, usage, theming, components, decision guide, patterns) but condensed for use as agent context, and is committed to git (unlike `PLANS/`). The root `README.md`'s "Working with agents" section links to it.
 
 **Keep it in sync** — whenever a change would make one of these stale, update the corresponding `agents/*.md` file in the same change:
 
@@ -362,12 +362,11 @@ TypeScript 7 (the native port) is out but not usable yet: it has no JS API, `typ
 
 ## Agent Documents
 
-Planning documents, design decisions, audits, and research produced during a session belong in `_agent-plans/` at the repo root. This directory is **gitignored** — it is for local development only and is never committed.
+Planning documents, design decisions, audits, and research produced during a session belong in `PLANS/Latty/` at the workspace root (`/Users/nico/Documents/CODE/Agent/PLANS/Latty/`). This directory is shared across projects and is not committed to latty-ds's git repo.
 
 - Name files in SCREAMING-KEBAB: `DARK-THEME-PLAN.md`, `EXAMPLE-SITES-AUDIT.md`, etc.
 - Always write a file here when creating a multi-step plan, capturing a design decision, or producing research that future sessions will need.
-- Do not rely on the ephemeral `~/.claude/plans/` file alone — write to `_agent-plans/` so the user can review and the content survives context resets.
-- Do not create or use a `_agent-docs/` directory — `_agent-plans/` is the only location.
+- Do not rely on the ephemeral `~/.claude/plans/` file alone — write to `PLANS/Latty/` so the user can review and the content survives context resets.
 
 ## CI/CD
 

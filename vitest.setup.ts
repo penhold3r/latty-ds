@@ -47,12 +47,11 @@ if (typeof ElementInternals !== 'undefined') {
   }
 }
 
-// jsdom (27.4, checked) implements none of HTMLDialogElement's own API — no showModal/show/close, no `inert`
-// (confirmed via the native-dialog investigation, _agent-plans/COMPONENT-AUDIT.md §6.1). The behaviors jsdom
-// genuinely can't model (focus trap, page-behind inert, top-layer stacking, real Escape-driven close) are
-// verified in Chromium instead (the investigation's own spike already did, for the general pattern); this stub
-// only needs to make `open` respond correctly and `close()` fire a real `close` event, so lt-dialog's own logic
-// (which listens for that event to sync back) is exercised faithfully in jsdom tests.
+// jsdom implements none of HTMLDialogElement's own API — no showModal/show/close, no `inert`.
+// Behaviors jsdom can't model (focus trap, page-behind inert, top-layer stacking, real Escape-driven close)
+// are verified in Chromium instead; this stub only needs to make `open` respond correctly and `close()` fire
+// a real `close` event, so lt-dialog's own logic (which listens for that event to sync back) is exercised
+// faithfully in jsdom tests.
 if (typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototype.showModal !== 'function') {
   const d = HTMLDialogElement.prototype as unknown as {
     showModal: () => void;

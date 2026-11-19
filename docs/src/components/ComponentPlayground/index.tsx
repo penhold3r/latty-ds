@@ -49,7 +49,7 @@ export interface ComponentPlaygroundProps {
 // frontmatter exactly (same ssr.ts helpers) — it's pure and runs fine during Docusaurus's SSR
 // pass. Only the DOM-hydrating half (ComponentPlayground.script.ts's initPlayground, called from
 // the effect below) is client-only, and it doesn't need <BrowserOnly> since effects never run
-// during SSR — see the Phase 1 spike note in _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md.
+// during SSR.
 export default function ComponentPlayground({
   tag,
   content: slotContent = '',

@@ -42,8 +42,7 @@ const config: Config = {
 
   // Deliberately not opting into `future.v4: true` (Docusaurus 3.10+): the "v4"
   // shortcut sets `fasterByDefault: true`, which silently switches the bundler
-  // to Rspack + SWC + lightningcss. We're staying on stock webpack for now —
-  // see _agent-plans/DOCUSAURUS-MIGRATION-PLAN.md, Decision 4a.
+  // to Rspack + SWC + lightningcss. Staying on stock webpack for now.
 
   clientModules: [require.resolve('./src/clientModules/registerLatty.ts')],
 
