@@ -12,3 +12,18 @@ export {
   type ResolvedDuration,
   type NativeShadow
 } from './tokens';
+
+export { Text, type TextProps, type TextVariant, type TextColor } from './components/Text';
+export {
+  Button,
+  type ButtonProps,
+  type ButtonVariant,
+  type ButtonAppearance,
+  type ButtonSize
+} from './components/Button';
+export { IconButton, type IconButtonProps } from './components/IconButton';
+export { Surface, type SurfaceProps, type SurfaceElevation, type SurfaceAppearance } from './components/Surface';
+export { Divider, type DividerProps, type DividerOrientation } from './components/Divider';
+export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgeAppearance } from './components/Badge';
+export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerVariant } from './components/Spinner';
+export { LattyIcon, type LattyIconProps } from './icons';
