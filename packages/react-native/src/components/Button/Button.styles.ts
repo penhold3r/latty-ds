@@ -1,8 +1,9 @@
+import type { TextStyle, ViewStyle } from 'react-native';
 import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { ButtonVariant, ButtonAppearance, ButtonSize } from './Button.types';
 
-interface ButtonColors {
+export interface ButtonColors {
   bg: string;
   text: string;
   border: string;
@@ -54,14 +55,75 @@ const SIZE_MAP: Record<ButtonSize, { height: number; paddingHorizontal: number; 
     lg: { height: 48, paddingHorizontal: 20, fontSize: 17, iconSize: 20 }
   };
 
-export function getSizeStyle(size: ButtonSize, theme: LattyTheme) {
+export interface ButtonSizeStyle {
+  height: number;
+  paddingHorizontal: number;
+  fontSize: number;
+  iconSize: number;
+  gap: number;
+  borderRadius: number;
+}
+
+export function getSizeStyle(size: ButtonSize, theme: LattyTheme): ButtonSizeStyle {
   const s = SIZE_MAP[size];
   return {
-    height: s.height,
-    paddingHorizontal: s.paddingHorizontal,
-    fontSize: s.fontSize,
-    iconSize: s.iconSize,
+    ...s,
     gap: theme.spacing['2'],
     borderRadius: theme.border.radius
+  };
+}
+
+export function createButtonContainerStyle(
+  colors: ButtonColors,
+  sizeStyle: ButtonSizeStyle,
+  theme: LattyTheme,
+  pressed: boolean,
+  isDisabled: boolean,
+  fullWidth: boolean
+): ViewStyle {
+  return {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: sizeStyle.height,
+    paddingHorizontal: sizeStyle.paddingHorizontal,
+    borderRadius: sizeStyle.borderRadius,
+    backgroundColor: pressed ? colors.activeBg : colors.bg,
+    borderWidth: colors.border !== 'transparent' ? theme.border.width : 0,
+    borderColor: colors.border,
+    gap: sizeStyle.gap,
+    opacity: isDisabled ? 0.6 : 1,
+    minWidth: 88,
+    ...(fullWidth && { width: '100%' })
+  };
+}
+
+export function createButtonLabelStyle(colors: ButtonColors, sizeStyle: ButtonSizeStyle, theme: LattyTheme): TextStyle {
+  return {
+    color: colors.text,
+    fontSize: sizeStyle.fontSize,
+    fontFamily: theme.typography.fontFamily,
+    fontWeight: '400',
+    lineHeight: sizeStyle.height
+  };
+}
+
+export function createIconButtonContainerStyle(
+  colors: ButtonColors,
+  sizeStyle: ButtonSizeStyle,
+  theme: LattyTheme,
+  pressed: boolean,
+  isDisabled: boolean
+): ViewStyle {
+  return {
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: sizeStyle.height,
+    height: sizeStyle.height,
+    borderRadius: sizeStyle.borderRadius,
+    backgroundColor: pressed ? colors.activeBg : colors.bg,
+    borderWidth: colors.border !== 'transparent' ? theme.border.width : 0,
+    borderColor: colors.border,
+    opacity: isDisabled ? 0.6 : 1
   };
 }

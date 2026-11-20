@@ -1,27 +1,15 @@
+import { useMemo } from 'react';
 import { View } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
+import { createSurfaceStyle } from './Surface.styles';
 import type { SurfaceProps } from './Surface.types';
 
 export function Surface({ elevation = 0, appearance = 'filled', style, children, ...rest }: SurfaceProps) {
   const { theme } = useLatty();
-  const shadow = theme.elevation[elevation];
+  const surfaceStyle = useMemo(() => createSurfaceStyle(theme, elevation, appearance), [theme, elevation, appearance]);
 
   return (
-    <View
-      style={[
-        {
-          backgroundColor: appearance === 'filled' ? theme.semantic.bg.surface : 'transparent',
-          borderRadius: theme.border.radius,
-          ...(appearance === 'outlined' && {
-            borderWidth: theme.border.width,
-            borderColor: theme.semantic.border.default
-          }),
-          ...shadow
-        },
-        style
-      ]}
-      {...rest}
-    >
+    <View style={[surfaceStyle, style]} {...rest}>
       {children}
     </View>
   );

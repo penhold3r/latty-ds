@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Pressable, ActivityIndicator } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
-import { getButtonColors, getSizeStyle } from '../Button/Button.styles';
+import { getButtonColors, getSizeStyle, createIconButtonContainerStyle } from '../Button/Button.styles';
 import type { IconButtonProps } from './IconButton.types';
 
 export function IconButton({
@@ -29,20 +29,7 @@ export function IconButton({
   return (
     <Pressable
       disabled={isDisabled}
-      style={({ pressed }) => [
-        {
-          alignItems: 'center',
-          justifyContent: 'center',
-          width: sizeStyle.height,
-          height: sizeStyle.height,
-          borderRadius: sizeStyle.borderRadius,
-          backgroundColor: pressed ? colors.activeBg : colors.bg,
-          borderWidth: colors.border !== 'transparent' ? theme.border.width : 0,
-          borderColor: colors.border,
-          opacity: isDisabled ? 0.6 : 1
-        },
-        style
-      ]}
+      style={({ pressed }) => [createIconButtonContainerStyle(colors, sizeStyle, theme, pressed, isDisabled), style]}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: isDisabled, busy: loading }}

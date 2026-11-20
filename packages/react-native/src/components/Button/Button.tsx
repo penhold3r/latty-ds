@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Pressable, Text, ActivityIndicator } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
-import { getButtonColors, getSizeStyle } from './Button.styles';
+import { getButtonColors, getSizeStyle, createButtonContainerStyle, createButtonLabelStyle } from './Button.styles';
 import type { ButtonProps } from './Button.types';
 
 export function Button({
@@ -26,28 +26,14 @@ export function Button({
   );
 
   const sizeStyle = useMemo(() => getSizeStyle(size, theme), [size, theme]);
-
+  const labelStyle = useMemo(() => createButtonLabelStyle(colors, sizeStyle, theme), [colors, sizeStyle, theme]);
   const isDisabled = disabled || loading;
 
   return (
     <Pressable
       disabled={isDisabled}
       style={({ pressed }) => [
-        {
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'center',
-          height: sizeStyle.height,
-          paddingHorizontal: sizeStyle.paddingHorizontal,
-          borderRadius: sizeStyle.borderRadius,
-          backgroundColor: pressed ? colors.activeBg : colors.bg,
-          borderWidth: colors.border !== 'transparent' ? theme.border.width : 0,
-          borderColor: colors.border,
-          gap: sizeStyle.gap,
-          opacity: isDisabled ? 0.6 : 1,
-          minWidth: 88
-        },
-        fullWidth && { width: '100%' },
+        createButtonContainerStyle(colors, sizeStyle, theme, pressed, isDisabled, fullWidth),
         style
       ]}
       accessibilityRole="button"
@@ -59,21 +45,7 @@ export function Button({
       ) : (
         <>
           {iconStart && <LattyIcon name={iconStart} size={sizeStyle.iconSize} color={colors.text} />}
-          {typeof children === 'string' ? (
-            <Text
-              style={{
-                color: colors.text,
-                fontSize: sizeStyle.fontSize,
-                fontFamily: theme.typography.fontFamily,
-                fontWeight: '400',
-                lineHeight: sizeStyle.height
-              }}
-            >
-              {children}
-            </Text>
-          ) : (
-            children
-          )}
+          {typeof children === 'string' ? <Text style={labelStyle}>{children}</Text> : children}
           {iconEnd && <LattyIcon name={iconEnd} size={sizeStyle.iconSize} color={colors.text} />}
         </>
       )}

@@ -1,13 +1,13 @@
-import { StyleSheet } from 'react-native';
+import type { TextStyle } from 'react-native';
 import type { LattyTheme } from '../../tokens/theme';
-import type { TextVariant } from './Text.types';
+import type { TextVariant, TextColor } from './Text.types';
 
 interface VariantStyle {
   fontSize: number;
-  fontWeight: '200' | '400' | '600';
+  fontWeight: TextStyle['fontWeight'];
   lineHeight: number;
   letterSpacing?: number;
-  textTransform?: 'uppercase';
+  textTransform?: TextStyle['textTransform'];
 }
 
 const VARIANT_MAP: Record<TextVariant, VariantStyle> = {
@@ -28,14 +28,35 @@ const VARIANT_MAP: Record<TextVariant, VariantStyle> = {
   label: { fontSize: 14, fontWeight: '600', lineHeight: 20 }
 };
 
-export function getVariantStyle(variant: TextVariant): VariantStyle {
-  return VARIANT_MAP[variant];
+const COLOR_MAP: Record<TextColor, keyof LattyTheme['semantic']['text']> = {
+  default: 'default',
+  subtle: 'subtle',
+  disabled: 'disabled',
+  primary: 'primary',
+  success: 'success',
+  warning: 'warning',
+  error: 'error',
+  info: 'info',
+  inverse: 'inverse'
+};
+
+export interface TextStyleParams {
+  variant: TextVariant;
+  color?: TextColor;
+  weight?: number;
+  align?: TextStyle['textAlign'];
 }
 
-export function createTextStyles(theme: LattyTheme) {
-  return StyleSheet.create({
-    base: {
-      fontFamily: theme.typography.fontFamily
-    }
-  });
+export function createTextStyle(theme: LattyTheme, params: TextStyleParams): TextStyle {
+  const v = VARIANT_MAP[params.variant];
+  return {
+    fontFamily: theme.typography.fontFamily,
+    fontSize: v.fontSize,
+    fontWeight: params.weight ? (String(params.weight) as TextStyle['fontWeight']) : v.fontWeight,
+    lineHeight: v.lineHeight,
+    letterSpacing: v.letterSpacing,
+    textTransform: v.textTransform,
+    textAlign: params.align,
+    color: params.color ? theme.semantic.text[COLOR_MAP[params.color]] : undefined
+  };
 }
