@@ -37,6 +37,14 @@
     "./element": {
       "default": "./dist/components/icon.js"
     },
+    "./data": {
+      "types": "./dist/data/index.d.ts",
+      "default": "./dist/data/index.js"
+    },
+    "./registry": {
+      "types": "./dist/registry/icon-registry.d.ts",
+      "default": "./dist/registry/icon-registry.js"
+    },
     "./activity": {
       "default": "./dist/entries/activity.js"
     },
@@ -636,13 +644,613 @@
     },
     "./zoom-out": {
       "default": "./dist/entries/zoom-out.js"
+    },
+    "./data/activity": {
+      "default": "./dist/data/activity.js"
+    },
+    "./data/archive": {
+      "default": "./dist/data/archive.js"
+    },
+    "./data/arrow-down": {
+      "default": "./dist/data/arrow-down.js"
+    },
+    "./data/arrow-left": {
+      "default": "./dist/data/arrow-left.js"
+    },
+    "./data/arrow-right": {
+      "default": "./dist/data/arrow-right.js"
+    },
+    "./data/arrow-up": {
+      "default": "./dist/data/arrow-up.js"
+    },
+    "./data/at-sign": {
+      "default": "./dist/data/at-sign.js"
+    },
+    "./data/attach": {
+      "default": "./dist/data/attach.js"
+    },
+    "./data/award": {
+      "default": "./dist/data/award.js"
+    },
+    "./data/ban": {
+      "default": "./dist/data/ban.js"
+    },
+    "./data/banknote": {
+      "default": "./dist/data/banknote.js"
+    },
+    "./data/bell": {
+      "default": "./dist/data/bell.js"
+    },
+    "./data/bell-off": {
+      "default": "./dist/data/bell-off.js"
+    },
+    "./data/bike": {
+      "default": "./dist/data/bike.js"
+    },
+    "./data/bluetooth": {
+      "default": "./dist/data/bluetooth.js"
+    },
+    "./data/bookmark": {
+      "default": "./dist/data/bookmark.js"
+    },
+    "./data/bug": {
+      "default": "./dist/data/bug.js"
+    },
+    "./data/cake": {
+      "default": "./dist/data/cake.js"
+    },
+    "./data/calendar": {
+      "default": "./dist/data/calendar.js"
+    },
+    "./data/camera": {
+      "default": "./dist/data/camera.js"
+    },
+    "./data/car": {
+      "default": "./dist/data/car.js"
+    },
+    "./data/caret-down": {
+      "default": "./dist/data/caret-down.js"
+    },
+    "./data/caret-left": {
+      "default": "./dist/data/caret-left.js"
+    },
+    "./data/caret-right": {
+      "default": "./dist/data/caret-right.js"
+    },
+    "./data/caret-up": {
+      "default": "./dist/data/caret-up.js"
+    },
+    "./data/chart": {
+      "default": "./dist/data/chart.js"
+    },
+    "./data/chat": {
+      "default": "./dist/data/chat.js"
+    },
+    "./data/check": {
+      "default": "./dist/data/check.js"
+    },
+    "./data/check-circle": {
+      "default": "./dist/data/check-circle.js"
+    },
+    "./data/circle": {
+      "default": "./dist/data/circle.js"
+    },
+    "./data/clipboard": {
+      "default": "./dist/data/clipboard.js"
+    },
+    "./data/clock": {
+      "default": "./dist/data/clock.js"
+    },
+    "./data/cloud": {
+      "default": "./dist/data/cloud.js"
+    },
+    "./data/code": {
+      "default": "./dist/data/code.js"
+    },
+    "./data/coffee": {
+      "default": "./dist/data/coffee.js"
+    },
+    "./data/coins": {
+      "default": "./dist/data/coins.js"
+    },
+    "./data/collapse": {
+      "default": "./dist/data/collapse.js"
+    },
+    "./data/color-palette": {
+      "default": "./dist/data/color-palette.js"
+    },
+    "./data/columns": {
+      "default": "./dist/data/columns.js"
+    },
+    "./data/compass": {
+      "default": "./dist/data/compass.js"
+    },
+    "./data/copy": {
+      "default": "./dist/data/copy.js"
+    },
+    "./data/cpu": {
+      "default": "./dist/data/cpu.js"
+    },
+    "./data/credit-card": {
+      "default": "./dist/data/credit-card.js"
+    },
+    "./data/crop": {
+      "default": "./dist/data/crop.js"
+    },
+    "./data/cursor": {
+      "default": "./dist/data/cursor.js"
+    },
+    "./data/database": {
+      "default": "./dist/data/database.js"
+    },
+    "./data/diamond": {
+      "default": "./dist/data/diamond.js"
+    },
+    "./data/discord": {
+      "default": "./dist/data/discord.js"
+    },
+    "./data/double-caret-left": {
+      "default": "./dist/data/double-caret-left.js"
+    },
+    "./data/double-caret-right": {
+      "default": "./dist/data/double-caret-right.js"
+    },
+    "./data/double-circle": {
+      "default": "./dist/data/double-circle.js"
+    },
+    "./data/download": {
+      "default": "./dist/data/download.js"
+    },
+    "./data/drag": {
+      "default": "./dist/data/drag.js"
+    },
+    "./data/dribbble": {
+      "default": "./dist/data/dribbble.js"
+    },
+    "./data/drink": {
+      "default": "./dist/data/drink.js"
+    },
+    "./data/edit": {
+      "default": "./dist/data/edit.js"
+    },
+    "./data/expand": {
+      "default": "./dist/data/expand.js"
+    },
+    "./data/external": {
+      "default": "./dist/data/external.js"
+    },
+    "./data/eye-close": {
+      "default": "./dist/data/eye-close.js"
+    },
+    "./data/eye-open": {
+      "default": "./dist/data/eye-open.js"
+    },
+    "./data/facebook": {
+      "default": "./dist/data/facebook.js"
+    },
+    "./data/file": {
+      "default": "./dist/data/file.js"
+    },
+    "./data/file-text": {
+      "default": "./dist/data/file-text.js"
+    },
+    "./data/film": {
+      "default": "./dist/data/film.js"
+    },
+    "./data/filter": {
+      "default": "./dist/data/filter.js"
+    },
+    "./data/fingerprint": {
+      "default": "./dist/data/fingerprint.js"
+    },
+    "./data/fire": {
+      "default": "./dist/data/fire.js"
+    },
+    "./data/flag": {
+      "default": "./dist/data/flag.js"
+    },
+    "./data/flip": {
+      "default": "./dist/data/flip.js"
+    },
+    "./data/folder": {
+      "default": "./dist/data/folder.js"
+    },
+    "./data/folder-open": {
+      "default": "./dist/data/folder-open.js"
+    },
+    "./data/food": {
+      "default": "./dist/data/food.js"
+    },
+    "./data/fullscreen": {
+      "default": "./dist/data/fullscreen.js"
+    },
+    "./data/gauge": {
+      "default": "./dist/data/gauge.js"
+    },
+    "./data/gift": {
+      "default": "./dist/data/gift.js"
+    },
+    "./data/github": {
+      "default": "./dist/data/github.js"
+    },
+    "./data/globe": {
+      "default": "./dist/data/globe.js"
+    },
+    "./data/grid": {
+      "default": "./dist/data/grid.js"
+    },
+    "./data/hand": {
+      "default": "./dist/data/hand.js"
+    },
+    "./data/hard-drive": {
+      "default": "./dist/data/hard-drive.js"
+    },
+    "./data/hash": {
+      "default": "./dist/data/hash.js"
+    },
+    "./data/headphones": {
+      "default": "./dist/data/headphones.js"
+    },
+    "./data/heart": {
+      "default": "./dist/data/heart.js"
+    },
+    "./data/hexagon": {
+      "default": "./dist/data/hexagon.js"
+    },
+    "./data/home": {
+      "default": "./dist/data/home.js"
+    },
+    "./data/hourglass": {
+      "default": "./dist/data/hourglass.js"
+    },
+    "./data/ice-cream": {
+      "default": "./dist/data/ice-cream.js"
+    },
+    "./data/id-card": {
+      "default": "./dist/data/id-card.js"
+    },
+    "./data/image": {
+      "default": "./dist/data/image.js"
+    },
+    "./data/inbox": {
+      "default": "./dist/data/inbox.js"
+    },
+    "./data/infinity": {
+      "default": "./dist/data/infinity.js"
+    },
+    "./data/info-circle": {
+      "default": "./dist/data/info-circle.js"
+    },
+    "./data/instagram": {
+      "default": "./dist/data/instagram.js"
+    },
+    "./data/key": {
+      "default": "./dist/data/key.js"
+    },
+    "./data/laptop": {
+      "default": "./dist/data/laptop.js"
+    },
+    "./data/layers": {
+      "default": "./dist/data/layers.js"
+    },
+    "./data/leaf": {
+      "default": "./dist/data/leaf.js"
+    },
+    "./data/lightning": {
+      "default": "./dist/data/lightning.js"
+    },
+    "./data/link": {
+      "default": "./dist/data/link.js"
+    },
+    "./data/linkedin": {
+      "default": "./dist/data/linkedin.js"
+    },
+    "./data/list-view": {
+      "default": "./dist/data/list-view.js"
+    },
+    "./data/location": {
+      "default": "./dist/data/location.js"
+    },
+    "./data/lock": {
+      "default": "./dist/data/lock.js"
+    },
+    "./data/log-in": {
+      "default": "./dist/data/log-in.js"
+    },
+    "./data/log-out": {
+      "default": "./dist/data/log-out.js"
+    },
+    "./data/mail": {
+      "default": "./dist/data/mail.js"
+    },
+    "./data/map": {
+      "default": "./dist/data/map.js"
+    },
+    "./data/menu": {
+      "default": "./dist/data/menu.js"
+    },
+    "./data/message-circle": {
+      "default": "./dist/data/message-circle.js"
+    },
+    "./data/microphone": {
+      "default": "./dist/data/microphone.js"
+    },
+    "./data/minimize": {
+      "default": "./dist/data/minimize.js"
+    },
+    "./data/minus": {
+      "default": "./dist/data/minus.js"
+    },
+    "./data/mobile": {
+      "default": "./dist/data/mobile.js"
+    },
+    "./data/monitor": {
+      "default": "./dist/data/monitor.js"
+    },
+    "./data/moon": {
+      "default": "./dist/data/moon.js"
+    },
+    "./data/more-horizontal": {
+      "default": "./dist/data/more-horizontal.js"
+    },
+    "./data/more-vertical": {
+      "default": "./dist/data/more-vertical.js"
+    },
+    "./data/move": {
+      "default": "./dist/data/move.js"
+    },
+    "./data/music": {
+      "default": "./dist/data/music.js"
+    },
+    "./data/package": {
+      "default": "./dist/data/package.js"
+    },
+    "./data/pause": {
+      "default": "./dist/data/pause.js"
+    },
+    "./data/percent": {
+      "default": "./dist/data/percent.js"
+    },
+    "./data/phone": {
+      "default": "./dist/data/phone.js"
+    },
+    "./data/pie-chart": {
+      "default": "./dist/data/pie-chart.js"
+    },
+    "./data/pin": {
+      "default": "./dist/data/pin.js"
+    },
+    "./data/pizza": {
+      "default": "./dist/data/pizza.js"
+    },
+    "./data/plane": {
+      "default": "./dist/data/plane.js"
+    },
+    "./data/play": {
+      "default": "./dist/data/play.js"
+    },
+    "./data/plug": {
+      "default": "./dist/data/plug.js"
+    },
+    "./data/plus": {
+      "default": "./dist/data/plus.js"
+    },
+    "./data/print": {
+      "default": "./dist/data/print.js"
+    },
+    "./data/printer": {
+      "default": "./dist/data/printer.js"
+    },
+    "./data/question-circle": {
+      "default": "./dist/data/question-circle.js"
+    },
+    "./data/receipt": {
+      "default": "./dist/data/receipt.js"
+    },
+    "./data/record": {
+      "default": "./dist/data/record.js"
+    },
+    "./data/redo": {
+      "default": "./dist/data/redo.js"
+    },
+    "./data/refresh": {
+      "default": "./dist/data/refresh.js"
+    },
+    "./data/return": {
+      "default": "./dist/data/return.js"
+    },
+    "./data/rotate-cw": {
+      "default": "./dist/data/rotate-cw.js"
+    },
+    "./data/route": {
+      "default": "./dist/data/route.js"
+    },
+    "./data/router": {
+      "default": "./dist/data/router.js"
+    },
+    "./data/satellite": {
+      "default": "./dist/data/satellite.js"
+    },
+    "./data/save": {
+      "default": "./dist/data/save.js"
+    },
+    "./data/scissors": {
+      "default": "./dist/data/scissors.js"
+    },
+    "./data/search": {
+      "default": "./dist/data/search.js"
+    },
+    "./data/select": {
+      "default": "./dist/data/select.js"
+    },
+    "./data/send": {
+      "default": "./dist/data/send.js"
+    },
+    "./data/server": {
+      "default": "./dist/data/server.js"
+    },
+    "./data/settings": {
+      "default": "./dist/data/settings.js"
+    },
+    "./data/share": {
+      "default": "./dist/data/share.js"
+    },
+    "./data/shield": {
+      "default": "./dist/data/shield.js"
+    },
+    "./data/ship": {
+      "default": "./dist/data/ship.js"
+    },
+    "./data/shopping-cart": {
+      "default": "./dist/data/shopping-cart.js"
+    },
+    "./data/sidebar": {
+      "default": "./dist/data/sidebar.js"
+    },
+    "./data/slack": {
+      "default": "./dist/data/slack.js"
+    },
+    "./data/sort": {
+      "default": "./dist/data/sort.js"
+    },
+    "./data/spiral": {
+      "default": "./dist/data/spiral.js"
+    },
+    "./data/square": {
+      "default": "./dist/data/square.js"
+    },
+    "./data/star": {
+      "default": "./dist/data/star.js"
+    },
+    "./data/stop": {
+      "default": "./dist/data/stop.js"
+    },
+    "./data/sun": {
+      "default": "./dist/data/sun.js"
+    },
+    "./data/switch": {
+      "default": "./dist/data/switch.js"
+    },
+    "./data/tablet": {
+      "default": "./dist/data/tablet.js"
+    },
+    "./data/tag": {
+      "default": "./dist/data/tag.js"
+    },
+    "./data/target": {
+      "default": "./dist/data/target.js"
+    },
+    "./data/telegram": {
+      "default": "./dist/data/telegram.js"
+    },
+    "./data/terminal": {
+      "default": "./dist/data/terminal.js"
+    },
+    "./data/thumb-down": {
+      "default": "./dist/data/thumb-down.js"
+    },
+    "./data/thumb-up": {
+      "default": "./dist/data/thumb-up.js"
+    },
+    "./data/tiktok": {
+      "default": "./dist/data/tiktok.js"
+    },
+    "./data/trash": {
+      "default": "./dist/data/trash.js"
+    },
+    "./data/trending-up": {
+      "default": "./dist/data/trending-up.js"
+    },
+    "./data/triangle": {
+      "default": "./dist/data/triangle.js"
+    },
+    "./data/truck": {
+      "default": "./dist/data/truck.js"
+    },
+    "./data/undo": {
+      "default": "./dist/data/undo.js"
+    },
+    "./data/unlock": {
+      "default": "./dist/data/unlock.js"
+    },
+    "./data/upload": {
+      "default": "./dist/data/upload.js"
+    },
+    "./data/user": {
+      "default": "./dist/data/user.js"
+    },
+    "./data/user-check": {
+      "default": "./dist/data/user-check.js"
+    },
+    "./data/user-minus": {
+      "default": "./dist/data/user-minus.js"
+    },
+    "./data/user-plus": {
+      "default": "./dist/data/user-plus.js"
+    },
+    "./data/users": {
+      "default": "./dist/data/users.js"
+    },
+    "./data/verified": {
+      "default": "./dist/data/verified.js"
+    },
+    "./data/video": {
+      "default": "./dist/data/video.js"
+    },
+    "./data/volume-high": {
+      "default": "./dist/data/volume-high.js"
+    },
+    "./data/volume-low": {
+      "default": "./dist/data/volume-low.js"
+    },
+    "./data/volume-off": {
+      "default": "./dist/data/volume-off.js"
+    },
+    "./data/wallet": {
+      "default": "./dist/data/wallet.js"
+    },
+    "./data/warning-triangle": {
+      "default": "./dist/data/warning-triangle.js"
+    },
+    "./data/wave": {
+      "default": "./dist/data/wave.js"
+    },
+    "./data/whatsapp": {
+      "default": "./dist/data/whatsapp.js"
+    },
+    "./data/whatsapp-inverse": {
+      "default": "./dist/data/whatsapp-inverse.js"
+    },
+    "./data/wifi": {
+      "default": "./dist/data/wifi.js"
+    },
+    "./data/x": {
+      "default": "./dist/data/x.js"
+    },
+    "./data/xmark": {
+      "default": "./dist/data/xmark.js"
+    },
+    "./data/xmark-circle": {
+      "default": "./dist/data/xmark-circle.js"
+    },
+    "./data/youtube": {
+      "default": "./dist/data/youtube.js"
+    },
+    "./data/youtube-inverse": {
+      "default": "./dist/data/youtube-inverse.js"
+    },
+    "./data/zoom-in": {
+      "default": "./dist/data/zoom-in.js"
+    },
+    "./data/zoom-out": {
+      "default": "./dist/data/zoom-out.js"
     }
   },
   "scripts": {
     "build": "node scripts/build-entries.mjs && tsc -p tsconfig.json",
     "dev": "tsc -p tsconfig.json --watch",
     "typecheck": "tsc --noEmit",
-    "clean": "rm -rf dist src/entries"
+    "clean": "rm -rf dist src/entries && find src/data -name '*.ts' ! -name 'index.ts' -delete 2>/dev/null; true"
   },
   "devDependencies": {
     "typescript": "^6.0.3"

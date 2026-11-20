@@ -1,6 +1,8 @@
 node_modules
 dist
 packages/icons/src/entries
+packages/icons/src/data/*
+!packages/icons/src/data/index.ts
 dist-types
 dist-scripts
 .DS_Store
