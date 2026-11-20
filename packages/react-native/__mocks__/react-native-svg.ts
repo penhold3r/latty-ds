@@ -1,0 +1,10 @@
+export const Svg = 'svg';
+export const Path = 'path';
+export const Circle = 'circle';
+export const Rect = 'rect';
+export const Line = 'line';
+export const Polyline = 'polyline';
+export const G = 'g';
+export const Polygon = 'polygon';
+export const Ellipse = 'ellipse';
+export default Svg;
