@@ -26,4 +26,28 @@ export { Surface, type SurfaceProps, type SurfaceElevation, type SurfaceAppearan
 export { Divider, type DividerProps, type DividerOrientation } from './components/Divider';
 export { Badge, type BadgeProps, type BadgeVariant, type BadgeSize, type BadgeAppearance } from './components/Badge';
 export { Spinner, type SpinnerProps, type SpinnerSize, type SpinnerVariant } from './components/Spinner';
+export {
+  Switch,
+  type SwitchProps,
+  type SwitchVariant,
+  type SwitchSize,
+  type SwitchLabelPosition
+} from './components/Switch';
+export {
+  Checkbox,
+  type CheckboxProps,
+  type CheckboxVariant,
+  type CheckboxSize,
+  type CheckboxLabelPosition
+} from './components/Checkbox';
+export {
+  Radio,
+  RadioGroup,
+  type RadioProps,
+  type RadioGroupProps,
+  type RadioVariant,
+  type RadioSize,
+  type RadioLabelPosition,
+  type RadioGroupOrientation
+} from './components/Radio';
 export { LattyIcon, type LattyIconProps } from './icons';
