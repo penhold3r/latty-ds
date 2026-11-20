@@ -5,6 +5,12 @@ import { LattyIcon } from '../../icons/LattyIcon';
 import { getButtonColors, getSizeStyle, createIconButtonContainerStyle } from '../Button/Button.styles';
 import type { IconButtonProps } from './IconButton.types';
 
+/**
+ * Renders a square icon-only button with themed variant colors and loading state.
+ * Reuses Button.styles for consistent sizing and color resolution.
+ * @param props - Icon button configuration.
+ * @returns Styled square Pressable element.
+ */
 export function IconButton({
   icon,
   variant = 'primary',

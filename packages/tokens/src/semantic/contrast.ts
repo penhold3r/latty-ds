@@ -36,8 +36,8 @@ export interface VariantColors {
 
 /**
  * Calculates the relative luminance of a color.
- * @param {string} hex - The hex color string.
- * @returns {number} The relative luminance.
+ * @param hex - The hex color string.
+ * @returns The relative luminance.
  */
 export const relativeLuminance = (hex: string): number => {
   const r = parseInt(hex.slice(1, 3), 16) / 255;
@@ -49,9 +49,9 @@ export const relativeLuminance = (hex: string): number => {
 
 /**
  * Calculates the contrast ratio between two colors.
- * @param {string} a - The first hex color.
- * @param {string} b - The second hex color.
- * @returns {number} The contrast ratio.
+ * @param a - The first hex color.
+ * @param b - The second hex color.
+ * @returns The contrast ratio.
  */
 export const contrastRatio = (a: string, b: string): number => {
   const la = relativeLuminance(a);
@@ -78,9 +78,9 @@ const LADDER: Record<
 
 /**
  * Converts a palette value to a Palette object, throwing if invalid.
- * @param {Palette | string | undefined} value - The palette value.
- * @param {string} name - The palette name for error messages.
- * @returns {Palette} The palette.
+ * @param value - The palette value.
+ * @param name - The palette name for error messages.
+ * @returns The palette.
  * @throws {Error} If the palette value is invalid or undefined.
  */
 const asPalette = (value: Palette | string | undefined, name: string): Palette => {
@@ -99,11 +99,11 @@ const asPalette = (value: Palette | string | undefined, name: string): Palette =
  *
  * Hover and pressed fills walk the ramp from the resting step in the theme's usual direction, flip if the text
  * would fail that way, and stay put if neither direction has room, so the text never drops below the target.
- * @param {string} variant - The variant name.
- * @param {ColorPalettes} palettes - The color palettes.
- * @param {ThemeMode} mode - The theme mode.
- * @param {number} [minContrast] - The minimum contrast ratio.
- * @returns {VariantColors} The resolved variant colors.
+ * @param variant - The variant name.
+ * @param palettes - The color palettes.
+ * @param mode - The theme mode.
+ * @param [minContrast] - The minimum contrast ratio.
+ * @returns The resolved variant colors.
  */
 export const resolveVariantColors = (
   variant: string,

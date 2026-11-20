@@ -4,6 +4,11 @@ import { useLatty } from '../../provider/LattyProvider';
 import { getBadgeColors, createBadgeContainerStyle, createBadgeTextStyle } from './Badge.styles';
 import type { BadgeProps } from './Badge.types';
 
+/**
+ * Renders a themed pill-shaped badge for status labels and counts.
+ * @param props - Badge configuration.
+ * @returns Styled pill badge element.
+ */
 export function Badge({
   variant = 'primary',
   size = 'md',

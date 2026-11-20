@@ -276,8 +276,7 @@ export class TabGroup extends ThemeableElement {
    * Scrolls the tab list by ~80% of its own visible size in the scrolling axis — far enough to feel like real
    * progress, short enough to keep context with what was already visible. Instant instead of smooth for anyone
    * who's asked the OS/browser to reduce motion.
-   * @param {1 | -1} direction - The scroll direction (-1 for previous, 1 for next).
-   * @returns {void}
+   * @param direction - The scroll direction (-1 for previous, 1 for next).
    * @private
    */
   private _scrollBy(direction: 1 | -1) {
@@ -326,8 +325,7 @@ export class TabGroup extends ThemeableElement {
 
   /**
    * Selects a tab (used by both the click and keyboard-navigation handlers below).
-   * @param {Tab} tab - The tab to select.
-   * @returns {void}
+   * @param tab - The tab to select.
    * @private
    */
   private _select(tab: Tab) {
@@ -348,8 +346,7 @@ export class TabGroup extends ThemeableElement {
 
   /**
    * Handles click events from tabs.
-   * @param {Event} e - The click event.
-   * @returns {void}
+   * @param e - The click event.
    * @private
    */
   private handleTabClick = (e: Event) => {
@@ -361,8 +358,7 @@ export class TabGroup extends ThemeableElement {
    * roving tab stop (and, per the automatic-activation model, select the tab); Home/End jump to the first/last
    * enabled tab. Disabled tabs are skipped entirely, matching the radiogroup/listbox patterns elsewhere in the
    * DS.
-   * @param {KeyboardEvent} e - The keyboard event.
-   * @returns {void}
+   * @param e - The keyboard event.
    * @private
    */
   private handleTabKeydown = (e: KeyboardEvent) => {
@@ -418,7 +414,7 @@ export class TabGroup extends ThemeableElement {
 
   /**
    * Stops nested tab group change events from bubbling into this group's consumers.
-   * @param {Event} e - The change event.
+   * @param e - The change event.
    */
   private _stopNestedChange = (e: Event) => {
     if (e.target !== this) e.stopPropagation();
@@ -439,8 +435,7 @@ export class TabGroup extends ThemeableElement {
 
   /**
    * Watch for value changes.
-   * @param {Map<string, unknown>} changedProperties - The properties that changed.
-   * @returns {void}
+   * @param changedProperties - The properties that changed.
    */
   protected updated(changedProperties: Map<string, unknown>) {
     super.updated(changedProperties);

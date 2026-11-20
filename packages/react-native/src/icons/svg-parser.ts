@@ -1,6 +1,10 @@
+/** Represents a parsed SVG element node with its tag name, attributes, and children. */
 export interface SvgNode {
+  /** SVG element tag name (e.g. `"path"`, `"circle"`, `"g"`). */
   tag: string;
+  /** Element attributes as key-value string pairs. */
   attrs: Record<string, string>;
+  /** Nested child nodes for group elements. */
   children: SvgNode[];
 }
 
@@ -9,6 +13,11 @@ const OPEN_TAG_RE = /<(\w+)\s+([^>]*?)>/g;
 const CLOSE_TAG_RE = /<\/(\w+)>/g;
 const ATTR_RE = /(\w[\w-]*)="([^"]*)"/g;
 
+/**
+ * Parses raw attribute string into a key-value record.
+ * @param raw - Attribute string from an SVG tag.
+ * @returns Parsed attribute map.
+ */
 function parseAttrs(raw: string): Record<string, string> {
   const attrs: Record<string, string> = {};
   let m: RegExpExecArray | null;
@@ -19,11 +28,22 @@ function parseAttrs(raw: string): Record<string, string> {
   return attrs;
 }
 
+/**
+ * Parses an SVG string into a tree of {@link SvgNode} elements.
+ * Strips the outer `<svg>` wrapper and returns only the inner content nodes.
+ * @param svg - Complete SVG markup string.
+ * @returns Parsed node tree ready for react-native-svg rendering.
+ */
 export function parseSvg(svg: string): SvgNode[] {
   const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
   return parseChildren(inner);
 }
 
+/**
+ * Tokenizes and parses SVG inner HTML into a node tree using a stack-based approach.
+ * @param html - Inner SVG markup without the root `<svg>` element.
+ * @returns Parsed node tree.
+ */
 function parseChildren(html: string): SvgNode[] {
   const nodes: SvgNode[] = [];
   const tokens: Array<{ type: 'self' | 'open' | 'close'; tag: string; attrs: string; index: number }> = [];

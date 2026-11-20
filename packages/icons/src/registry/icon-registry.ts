@@ -30,8 +30,8 @@ class IconRegistry {
 
   /**
    * Register a single icon. SVG is rendered as-is — never pass untrusted input.
-   * @param {string} name - The icon name.
-   * @param {string} svg - Raw SVG markup (rendered via unsafeSVG).
+   * @param name - The icon name.
+   * @param svg - Raw SVG markup (rendered via unsafeSVG).
    */
   registerIcon(name: string, svg: string): void {
     if (import.meta.env?.DEV !== false) {
@@ -47,7 +47,7 @@ class IconRegistry {
 
   /**
    * Register multiple icons at once. SVG values are rendered as-is — never pass untrusted input.
-   * @param {Record<string, string>} icons - Map of icon names to raw SVG markup.
+   * @param icons - Map of icon names to raw SVG markup.
    */
   registerIcons(icons: Record<string, string>): void {
     Object.entries(icons).forEach(([name, svg]) => {
@@ -65,8 +65,8 @@ class IconRegistry {
    *
    * Pass `{ priority: 'fallback' }` to check the provider only when no
    * built-in or custom icon matches.
-   * @param {IconProvider} provider - The provider to register.
-   * @param {ProviderOptions} [options] - Registration options.
+   * @param provider - The provider to register.
+   * @param [options] - Registration options.
    */
   registerProvider(provider: IconProvider, options?: ProviderOptions): void {
     this.removeProvider(provider.name);
@@ -77,7 +77,7 @@ class IconRegistry {
 
   /**
    * Remove a provider by name (from either tier).
-   * @param {string} name - The provider name to remove.
+   * @param name - The provider name to remove.
    */
   removeProvider(name: string): void {
     const removed =
@@ -97,7 +97,7 @@ class IconRegistry {
   /**
    * Returns registered provider names in resolution order
    * (override providers first, then fallback).
-   * @returns {string[]} Provider names.
+   * @returns Provider names.
    */
   getProviders(): string[] {
     return [...this.overrideProviders, ...this.fallbackProviders].map((p) => p.name);
@@ -106,8 +106,8 @@ class IconRegistry {
   /**
    * Resolve an icon by name.
    * Order: override providers → built-in/custom icons → fallback providers.
-   * @param {string} name - The icon name to look up.
-   * @returns {string | undefined} The SVG markup, or undefined if not found.
+   * @param name - The icon name to look up.
+   * @returns The SVG markup, or undefined if not found.
    */
   getIcon(name: string): string | undefined {
     for (const provider of this.overrideProviders) {

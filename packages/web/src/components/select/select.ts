@@ -153,9 +153,11 @@ export class Select extends FormControlElement {
   /** Shows a clear button while a value is selected, resetting to no selection. */
   @property({ type: Boolean, reflect: true }) clearable = false;
 
-  /** Shows a loading indicator in place of the option list — for options fetched asynchronously. Purely a
+  /**
+   * Shows a loading indicator in place of the option list — for options fetched asynchronously. Purely a
    * rendering concern: it doesn't touch `options` itself, so a consumer typically clears/leaves `options` empty
-   * while a fetch is in flight and populates it once the loading indicator is no longer needed. */
+   * while a fetch is in flight and populates it once the loading indicator is no longer needed.
+   */
   @property({ type: Boolean, reflect: true }) loading = false;
 
   /** Overridable UI text (the required-field validation message), for i18n. English defaults — override only the keys you need. */
@@ -241,8 +243,7 @@ export class Select extends FormControlElement {
   /**
    * Handles option selection.
    * Updates the value, dispatches change event, and closes dropdown.
-   * @param {SelectOption} option - The selected option.
-   * @returns {void}
+   * @param option - The selected option.
    * @private
    */
   private selectOption(option: SelectOption) {
@@ -264,8 +265,7 @@ export class Select extends FormControlElement {
    * Handles keyboard navigation in the dropdown.
    * Supports Arrow Up/Down/Home/End/Page Up/Page Down for navigation, typeahead, Enter/Space for selection,
    * and Escape to close.
-   * @param {KeyboardEvent} e - The keyboard event.
-   * @returns {void}
+   * @param e - The keyboard event.
    * @private
    */
   private handleKeydown(e: KeyboardEvent) {
@@ -329,7 +329,7 @@ export class Select extends FormControlElement {
 
   /**
    * Gets the display label for the currently selected value.
-   * @returns {string} The selected label.
+   * @returns The selected label.
    * @private
    */
   private getSelectedLabel(): string {
@@ -382,7 +382,7 @@ export class Select extends FormControlElement {
   /**
    * A select's value is its `value` — a string for a single select, an array of the selected values for
    * a `multiple` one. It's what a form reset restores and what a browser state-restore repopulates.
-   * @returns {string | string[]} The form value.
+   * @returns The form value.
    */
   protected override get _formValue(): string | string[] {
     return this.value;

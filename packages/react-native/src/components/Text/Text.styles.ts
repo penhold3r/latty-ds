@@ -40,13 +40,25 @@ const COLOR_MAP: Record<TextColor, keyof LattyTheme['semantic']['text']> = {
   inverse: 'inverse'
 };
 
+/** Parameters for building a text style from theme tokens. */
 export interface TextStyleParams {
+  /** Typography variant to apply. */
   variant: TextVariant;
+  /** Semantic color override. */
   color?: TextColor;
+  /** Numeric font weight override. */
   weight?: number;
+  /** Horizontal text alignment. */
   align?: TextStyle['textAlign'];
 }
 
+/**
+ * Creates a React Native TextStyle from the theme and the given parameters.
+ * Applies variant typography, optional color, weight override, and alignment.
+ * @param theme - Active Latty theme.
+ * @param params - Text style parameters.
+ * @returns Fully resolved text style object.
+ */
 export function createTextStyle(theme: LattyTheme, params: TextStyleParams): TextStyle {
   const v = VARIANT_MAP[params.variant];
   return {

@@ -5,6 +5,12 @@ import { LattyIcon } from '../../icons/LattyIcon';
 import { getButtonColors, getSizeStyle, createButtonContainerStyle, createButtonLabelStyle } from './Button.styles';
 import type { ButtonProps } from './Button.types';
 
+/**
+ * Renders a themed button with variant colors, optional icons, and loading state.
+ * Uses Pressable for press feedback with style delegation to Button.styles.
+ * @param props - Button configuration.
+ * @returns Styled Pressable button element.
+ */
 export function Button({
   variant = 'primary',
   appearance = 'filled',

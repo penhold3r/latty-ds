@@ -3,13 +3,25 @@ import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { ButtonVariant, ButtonAppearance, ButtonSize } from './Button.types';
 
+/** Resolved color set for a button's variant and appearance combination. */
 export interface ButtonColors {
+  /** Background color in the default state. */
   bg: string;
+  /** Label and icon color. */
   text: string;
+  /** Border color (`"transparent"` when no border is shown). */
   border: string;
+  /** Background color in the pressed/active state. */
   activeBg: string;
 }
 
+/**
+ * Resolves the color set for a button based on its variant and appearance.
+ * @param variant - Semantic color variant.
+ * @param appearance - Visual appearance (filled, outlined, ghost).
+ * @param semantic - Resolved semantic tokens from the active theme.
+ * @returns Color set for the button.
+ */
 export function getButtonColors(
   variant: ButtonVariant,
   appearance: ButtonAppearance,
@@ -55,15 +67,28 @@ const SIZE_MAP: Record<ButtonSize, { height: number; paddingHorizontal: number; 
     lg: { height: 48, paddingHorizontal: 20, fontSize: 17, iconSize: 20 }
   };
 
+/** Resolved size dimensions for a button including computed gap and radius. */
 export interface ButtonSizeStyle {
+  /** Button height in pixels. */
   height: number;
+  /** Horizontal padding in pixels. */
   paddingHorizontal: number;
+  /** Label font size in pixels. */
   fontSize: number;
+  /** Icon dimensions in pixels. */
   iconSize: number;
+  /** Gap between icon and label in pixels. */
   gap: number;
+  /** Border radius in pixels. */
   borderRadius: number;
 }
 
+/**
+ * Resolves the size dimensions for a button including theme-derived gap and radius.
+ * @param size - Button size key.
+ * @param theme - Active Latty theme.
+ * @returns Resolved size dimensions.
+ */
 export function getSizeStyle(size: ButtonSize, theme: LattyTheme): ButtonSizeStyle {
   const s = SIZE_MAP[size];
   return {
@@ -73,6 +98,16 @@ export function getSizeStyle(size: ButtonSize, theme: LattyTheme): ButtonSizeSty
   };
 }
 
+/**
+ * Creates the container ViewStyle for a Button.
+ * @param colors - Resolved button colors.
+ * @param sizeStyle - Resolved size dimensions.
+ * @param theme - Active Latty theme.
+ * @param pressed - Whether the button is currently pressed.
+ * @param isDisabled - Whether the button is disabled.
+ * @param fullWidth - Whether the button stretches to full width.
+ * @returns Container style object.
+ */
 export function createButtonContainerStyle(
   colors: ButtonColors,
   sizeStyle: ButtonSizeStyle,
@@ -98,6 +133,13 @@ export function createButtonContainerStyle(
   };
 }
 
+/**
+ * Creates the label TextStyle for a Button.
+ * @param colors - Resolved button colors.
+ * @param sizeStyle - Resolved size dimensions.
+ * @param theme - Active Latty theme.
+ * @returns Label text style object.
+ */
 export function createButtonLabelStyle(colors: ButtonColors, sizeStyle: ButtonSizeStyle, theme: LattyTheme): TextStyle {
   return {
     color: colors.text,
@@ -108,6 +150,15 @@ export function createButtonLabelStyle(colors: ButtonColors, sizeStyle: ButtonSi
   };
 }
 
+/**
+ * Creates the container ViewStyle for an IconButton (square button).
+ * @param colors - Resolved button colors.
+ * @param sizeStyle - Resolved size dimensions.
+ * @param theme - Active Latty theme.
+ * @param pressed - Whether the button is currently pressed.
+ * @param isDisabled - Whether the button is disabled.
+ * @returns Square container style object.
+ */
 export function createIconButtonContainerStyle(
   colors: ButtonColors,
   sizeStyle: ButtonSizeStyle,

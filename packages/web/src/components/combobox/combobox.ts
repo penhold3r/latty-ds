@@ -84,26 +84,34 @@ export class Combobox extends FormControlElement {
   /** Array of selectable options. Set as a JS property (`.options`). */
   @property({ type: Array }) options: ComboboxOption[] = [];
 
-  /** Shows a clear-all button while a value is selected, resetting to no selection (all tags, in `multiple`
-   * mode). */
+  /**
+   * Shows a clear-all button while a value is selected, resetting to no selection (all tags, in `multiple`
+   * mode).
+   */
   @property({ type: Boolean, reflect: true }) clearable = false;
 
-  /** Shows a loading indicator in place of the option list — for options fetched asynchronously as the user
+  /**
+   * Shows a loading indicator in place of the option list — for options fetched asynchronously as the user
    * types. Purely a rendering concern: it doesn't touch `options` or the search `query` itself, so a consumer
-   * typically clears/leaves `options` empty while a fetch for the current query is in flight. */
+   * typically clears/leaves `options` empty while a fetch for the current query is in flight.
+   */
   @property({ type: Boolean, reflect: true }) loading = false;
 
-  /** Allows creating a new option from free text when nothing in `options` matches the typed text (case- and
+  /**
+   * Allows creating a new option from free text when nothing in `options` matches the typed text (case- and
    * diacritic-insensitively) — shows an extra "create" row at the end of the dropdown. Selecting it fires a
    * `create` event with the typed text and sets `value` to it, but does not modify `options` itself: the
    * selected/tag display falls back to the raw value when it isn't found in `options`, so persisting the new
-   * option (or not) is entirely up to the consumer. */
+   * option (or not) is entirely up to the consumer.
+   */
   @property({ type: Boolean, reflect: true }) creatable = false;
 
-  /** Currently selected value. A string for a single combobox; with `multiple`, an array of the selected values.
+  /**
+   * Currently selected value. A string for a single combobox; with `multiple`, an array of the selected values.
    * Not reflected as an attribute — read the property, or the `change` event's `detail.value`, instead of
    * `getAttribute('value')`/`[value]` (consistent with the rest of the form controls; see `lt-textfield`'s
-   * equivalent doc comment for why). */
+   * equivalent doc comment for why).
+   */
   @property() value: string | string[] = '';
 
   /**
@@ -362,7 +370,7 @@ export class Combobox extends FormControlElement {
   /**
    * A select's value is its `value` — a string for a single select, an array of the selected values for
    * a `multiple` one. It's what a form reset restores and what a browser state-restore repopulates.
-   * @returns {string | string[]} The form value.
+   * @returns The form value.
    */
   protected override get _formValue(): string | string[] {
     return this.value;

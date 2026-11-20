@@ -122,12 +122,27 @@ export default defineConfig([
     }
   },
   {
-    // Strict JSDoc validation for all source files (excluding tests and generated files)
+    // JSDoc validation for all source files (excluding tests and generated files)
     files: ['packages/**/*.ts', 'packages/**/*.tsx'],
     ignores: ['**/*.test.ts', '**/*.test.tsx', '**/*.d.ts', 'packages/utils/src/*.js', '**/dist/**'],
     plugins: { jsdoc },
     rules: {
-      // Structure & syntax
+      'jsdoc/require-description': 'error',
+      'jsdoc/require-description-complete-sentence': 'error',
+      'jsdoc/require-hyphen-before-param-description': 'error',
+
+      'jsdoc/check-param-names': ['error', { checkDestructured: false }],
+      'jsdoc/require-param': ['error', { checkDestructured: false }],
+      'jsdoc/require-param-description': 'error',
+      'jsdoc/require-param-name': 'error',
+      'jsdoc/require-param-type': 'off',
+      'jsdoc/no-types': 'error',
+      'jsdoc/require-returns': 'error',
+      'jsdoc/require-returns-check': 'error',
+      'jsdoc/require-returns-description': 'error',
+      'jsdoc/require-returns-type': 'off',
+      'jsdoc/require-throws': 'error',
+
       'jsdoc/check-syntax': 'error',
       'jsdoc/check-tag-names': [
         'error',
@@ -137,42 +152,33 @@ export default defineConfig([
       'jsdoc/no-bad-blocks': 'error',
       'jsdoc/no-multi-asterisks': 'error',
       'jsdoc/tag-lines': 'error',
-      'jsdoc/valid-types': 'off',
-
-      // Type checking (informative, not strict)
-      'jsdoc/check-types': 'warn',
-      'jsdoc/no-undefined-types': 'warn',
-
-      // Require JSDoc for public API (classes, public methods, public properties)
-      'jsdoc/require-description': 'error',
-      'jsdoc/require-description-complete-sentence': 'error',
-      'jsdoc/require-hyphen-before-param-description': 'error',
-
-      // Require JSDoc for parameters and returns
-      'jsdoc/require-param': 'error',
-      'jsdoc/require-param-description': 'error',
-      'jsdoc/require-param-name': 'error',
-      'jsdoc/require-param-type': 'error',
-      'jsdoc/require-returns': 'error',
-      'jsdoc/require-returns-check': 'error',
-      'jsdoc/require-returns-description': 'error',
-      'jsdoc/require-returns-type': 'error',
-      'jsdoc/require-throws': 'error',
-
-      // Disabled (too strict for this codebase)
-      'jsdoc/check-alignment': 'off',
-      'jsdoc/check-indentation': 'off',
-      'jsdoc/check-line-alignment': 'off',
-      'jsdoc/check-param-names': 'off',
-      'jsdoc/check-property-names': 'off',
-      'jsdoc/check-values': 'off',
-      'jsdoc/implements-on-classes': 'off',
-      'jsdoc/multiline-blocks': 'off',
-      'jsdoc/no-defaults': 'off',
-      'jsdoc/no-restricted-syntax': 'off',
-      'jsdoc/no-types': 'off',
-      'jsdoc/require-example': 'off',
-      'jsdoc/sort-tags': 'off'
+      'jsdoc/check-alignment': 'error',
+      'jsdoc/multiline-blocks': 'error'
+    }
+  },
+  {
+    // Require JSDoc on all functions in react-native (new package, fully documented from the start)
+    files: ['packages/react-native/src/**/*.ts', 'packages/react-native/src/**/*.tsx'],
+    ignores: ['**/*.test.ts', '**/*.test.tsx', '**/__mocks__/**'],
+    plugins: { jsdoc },
+    rules: {
+      'jsdoc/require-jsdoc': [
+        'error',
+        {
+          publicOnly: false,
+          require: {
+            FunctionDeclaration: true,
+            MethodDefinition: true,
+            ClassDeclaration: true,
+            ArrowFunctionExpression: false,
+            FunctionExpression: false
+          },
+          checkGetters: true,
+          checkSetters: true,
+          exemptEmptyConstructors: false,
+          exemptEmptyFunctions: false
+        }
+      ]
     }
   },
   {

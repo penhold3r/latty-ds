@@ -9,6 +9,13 @@ interface BadgeColors {
   border: string;
 }
 
+/**
+ * Resolves the color set for a badge based on its variant and appearance.
+ * @param variant - Semantic color variant.
+ * @param appearance - Visual appearance (filled or outlined).
+ * @param semantic - Resolved semantic tokens from the active theme.
+ * @returns Color set for the badge.
+ */
 export function getBadgeColors(
   variant: BadgeVariant,
   appearance: BadgeAppearance,
@@ -39,6 +46,13 @@ const SIZE_MAP: Record<BadgeSize, { paddingH: number; paddingV: number; fontSize
   lg: { paddingH: 10, paddingV: 3, fontSize: 14, lineHeight: 18 }
 };
 
+/**
+ * Creates the container ViewStyle for a Badge with pill shape.
+ * @param colors - Resolved badge colors.
+ * @param size - Badge size key.
+ * @param theme - Active Latty theme.
+ * @returns Badge container style object.
+ */
 export function createBadgeContainerStyle(colors: BadgeColors, size: BadgeSize, theme: LattyTheme): ViewStyle {
   const s = SIZE_MAP[size];
   return {
@@ -56,6 +70,13 @@ export function createBadgeContainerStyle(colors: BadgeColors, size: BadgeSize, 
   };
 }
 
+/**
+ * Creates the label TextStyle for a Badge.
+ * @param colors - Resolved badge colors.
+ * @param size - Badge size key.
+ * @param theme - Active Latty theme.
+ * @returns Badge label text style object.
+ */
 export function createBadgeTextStyle(colors: BadgeColors, size: BadgeSize, theme: LattyTheme): TextStyle {
   const s = SIZE_MAP[size];
   return {
