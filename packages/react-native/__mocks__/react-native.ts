@@ -20,3 +20,7 @@ export const ScrollView = 'ScrollView';
 export const Modal = 'Modal';
 export const Pressable = 'Pressable';
 export const ActivityIndicator = 'ActivityIndicator';
+
+export const Linking = {
+  openURL: () => Promise.resolve()
+};

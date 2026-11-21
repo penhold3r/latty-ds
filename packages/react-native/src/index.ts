@@ -90,4 +90,14 @@ export {
   type ComboboxSize,
   type ComboboxVariant
 } from './components/Combobox';
+export { Link, type LinkProps, type LinkUnderline, type LinkSize } from './components/Link';
+export {
+  Table,
+  type TableProps,
+  type TableColumn,
+  type TableDensity,
+  type SortDirection,
+  type SortState,
+  type CellAlign
+} from './components/Table';
 export { LattyIcon, type LattyIconProps } from './icons';
