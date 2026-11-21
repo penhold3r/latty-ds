@@ -17,5 +17,6 @@ export const Text = 'Text';
 export const TextInput = 'TextInput';
 export const Image = 'Image';
 export const ScrollView = 'ScrollView';
+export const Modal = 'Modal';
 export const Pressable = 'Pressable';
 export const ActivityIndicator = 'ActivityIndicator';

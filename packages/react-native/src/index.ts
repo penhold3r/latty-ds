@@ -64,4 +64,9 @@ export {
 export { List, ListItem, ListDivider, type ListProps, type ListItemProps, type ListSize } from './components/List';
 export { TabGroup, Tab, type TabGroupProps, type TabProps, type TabAppearance, type TabSize } from './components/Tab';
 export { Snackbar, type SnackbarProps, type SnackbarVariant } from './components/Snackbar';
+export { Dialog, type DialogProps, type DialogSize } from './components/Dialog';
+export { Accordion, type AccordionProps, type AccordionAppearance } from './components/Accordion';
+export { Skeleton, type SkeletonProps, type SkeletonShape } from './components/Skeleton';
+export { Progress, type ProgressProps, type ProgressVariant, type ProgressSize } from './components/Progress';
+export { Slider, type SliderProps, type SliderSize } from './components/Slider';
 export { LattyIcon, type LattyIconProps } from './icons';
