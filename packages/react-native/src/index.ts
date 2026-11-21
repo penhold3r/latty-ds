@@ -82,4 +82,12 @@ export {
 export { DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant } from './components/DatePicker';
 export { AppBar, type AppBarProps, type AppBarBackground, type AppBarSize } from './components/AppBar';
 export { Drawer, type DrawerProps, type DrawerAnchor } from './components/Drawer';
+export { Select, type SelectProps, type SelectOption, type SelectSize, type SelectVariant } from './components/Select';
+export {
+  Combobox,
+  type ComboboxProps,
+  type ComboboxOption,
+  type ComboboxSize,
+  type ComboboxVariant
+} from './components/Combobox';
 export { LattyIcon, type LattyIconProps } from './icons';
