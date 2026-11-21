@@ -72,4 +72,12 @@ export { Slider, type SliderProps, type SliderSize } from './components/Slider';
 export { Dropdown, type DropdownProps, type DropdownItem } from './components/Dropdown';
 export { Tooltip, type TooltipProps } from './components/Tooltip';
 export { Pagination, type PaginationProps, type PaginationSize } from './components/Pagination';
+export {
+  Calendar,
+  type CalendarProps,
+  type CalendarDay,
+  type CalendarWeekStart,
+  type CalendarDisabledDates
+} from './components/Calendar';
+export { DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant } from './components/DatePicker';
 export { LattyIcon, type LattyIconProps } from './icons';
