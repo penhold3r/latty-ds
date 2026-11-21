@@ -51,4 +51,14 @@ export {
   type RadioGroupOrientation
 } from './components/Radio';
 export { Textfield, type TextfieldProps, type TextfieldVariant, type TextfieldSize } from './components/Textfield';
+export { Alert, type AlertProps, type AlertVariant, type AlertAppearance } from './components/Alert';
+export { Chip, type ChipProps, type ChipVariant, type ChipSize, type ChipAppearance } from './components/Chip';
+export {
+  Avatar,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarShape,
+  type AvatarColor,
+  type AvatarStatus
+} from './components/Avatar';
 export { LattyIcon, type LattyIconProps } from './icons';
