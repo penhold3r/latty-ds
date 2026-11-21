@@ -35,7 +35,8 @@ export function Textfield({
 }: TextfieldProps) {
   const { theme } = useLatty();
   const [focused, setFocused] = useState(false);
-  const inputRef = useRef<TextInput>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const inputRef = useRef<any>(null);
 
   const colors = useMemo(() => getTextfieldColors(variant, theme.semantic), [variant, theme.semantic]);
   const sizeValues = useMemo(() => getTextfieldSizeValues(size), [size]);

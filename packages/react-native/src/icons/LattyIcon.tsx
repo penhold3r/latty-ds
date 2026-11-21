@@ -8,8 +8,8 @@ import { parseSvg, type SvgNode } from './svg-parser';
 
 /** Props for the {@link LattyIcon} component. */
 export interface LattyIconProps extends ViewProps {
-  /** Icon name from the Latty icon set. */
-  name: LattyIconName;
+  /** Icon name from the Latty icon set. Accepts any string for dynamic use. */
+  name: LattyIconName | (string & {});
   /** Icon dimensions in pixels. Defaults to 24. */
   size?: number;
   /** Override color; defaults to the theme's default text color. */

@@ -44,7 +44,7 @@ export function Accordion({
       >
         {iconStart && <LattyIcon name={iconStart} size={18} color={theme.semantic.text.muted} />}
         <Text style={labelStyle}>{label}</Text>
-        <LattyIcon name={open ? 'nav-arrow-up' : 'nav-arrow-down'} size={18} color={theme.semantic.text.muted} />
+        <LattyIcon name={open ? 'arrow-up' : 'arrow-down'} size={18} color={theme.semantic.text.muted} />
       </Pressable>
       {open && <View style={bodyStyle}>{children}</View>}
     </View>

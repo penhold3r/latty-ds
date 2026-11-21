@@ -69,29 +69,26 @@ export function createAppBarContainerStyle(
   theme: LattyTheme
 ): ViewStyle {
   const s = SIZE_MAP[size];
-  const base: ViewStyle = {
+  return {
     flexDirection: 'row',
     alignItems: 'center',
     height: s.height,
     paddingHorizontal: s.paddingH,
     backgroundColor: colors.bg,
-    gap: theme.spacing['3']
+    gap: theme.spacing['3'],
+    ...(bordered &&
+      colors.border !== 'transparent' && {
+        borderBottomWidth: 1,
+        borderBottomColor: colors.border
+      }),
+    ...(elevated && {
+      elevation: 4,
+      shadowColor: '#000',
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.15,
+      shadowRadius: 3
+    })
   };
-
-  if (bordered && colors.border !== 'transparent') {
-    base.borderBottomWidth = 1;
-    base.borderBottomColor = colors.border;
-  }
-
-  if (elevated) {
-    base.elevation = 4;
-    base.shadowColor = '#000';
-    base.shadowOffset = { width: 0, height: 2 };
-    base.shadowOpacity = 0.15;
-    base.shadowRadius = 3;
-  }
-
-  return base;
 }
 
 /**

@@ -14,24 +14,14 @@ export function createAccordionContainerStyle(appearance: AccordionAppearance, t
     overflow: 'hidden'
   };
 
-  switch (appearance) {
-    case 'filled':
-      base.backgroundColor = theme.semantic.bg.subtle;
-      break;
-    case 'outlined':
-      base.borderWidth = 1;
-      base.borderColor = theme.semantic.border.default;
-      break;
-    case 'default':
-      base.backgroundColor = theme.semantic.bg.subtle;
-      base.borderWidth = 1;
-      base.borderColor = theme.semantic.border.subtle;
-      break;
-    case 'clean':
-      break;
-  }
+  const variants: Record<AccordionAppearance, ViewStyle> = {
+    filled: { backgroundColor: theme.semantic.bg.subtle },
+    outlined: { borderWidth: 1, borderColor: theme.semantic.border.default },
+    default: { backgroundColor: theme.semantic.bg.subtle, borderWidth: 1, borderColor: theme.semantic.border.subtle },
+    clean: {}
+  };
 
-  return base;
+  return { ...base, ...variants[appearance] };
 }
 
 /**

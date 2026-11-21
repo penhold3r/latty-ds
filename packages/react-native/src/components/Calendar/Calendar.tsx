@@ -126,11 +126,11 @@ export function Calendar({
           accessibilityRole="button"
           accessibilityLabel="Previous month"
         >
-          <LattyIcon name="nav-arrow-left" size={20} color={theme.semantic.text.default} />
+          <LattyIcon name="arrow-left" size={20} color={theme.semantic.text.default} />
         </Pressable>
         <Text style={titleStyle}>{monthTitle}</Text>
         <Pressable onPress={goNextMonth} disabled={disabled} accessibilityRole="button" accessibilityLabel="Next month">
-          <LattyIcon name="nav-arrow-right" size={20} color={theme.semantic.text.default} />
+          <LattyIcon name="arrow-right" size={20} color={theme.semantic.text.default} />
         </Pressable>
       </View>
 

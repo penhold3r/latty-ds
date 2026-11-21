@@ -24,18 +24,15 @@ export function getTabSizeValues(size: TabSize) {
  * @returns Tab bar container style object.
  */
 export function createTabBarStyle(appearance: TabAppearance, theme: LattyTheme): ViewStyle {
-  const base: ViewStyle = {
+  return {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: appearance === 'pills' ? 6 : 0
+    gap: appearance === 'pills' ? 6 : 0,
+    ...(appearance === 'default' && {
+      borderBottomWidth: 1,
+      borderBottomColor: theme.semantic.border.subtle
+    })
   };
-
-  if (appearance === 'default') {
-    base.borderBottomWidth = 1;
-    base.borderBottomColor = theme.semantic.border.subtle;
-  }
-
-  return base;
 }
 
 /**
@@ -55,26 +52,22 @@ export function createTabStyle(
   theme: LattyTheme
 ): ViewStyle {
   const s = SIZE_MAP[size];
-  const base: ViewStyle = {
+  return {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     height: s.height,
     paddingHorizontal: s.paddingH,
     gap: 6,
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? 0.4 : 1,
+    ...(appearance === 'pills'
+      ? { borderRadius: s.height / 2, backgroundColor: active ? theme.semantic.interactive.primaryBg : 'transparent' }
+      : {
+          borderBottomWidth: active ? 2 : 0,
+          borderBottomColor: active ? theme.semantic.interactive.primaryBg : 'transparent',
+          marginBottom: active ? -1 : 0
+        })
   };
-
-  if (appearance === 'pills') {
-    base.borderRadius = s.height / 2;
-    base.backgroundColor = active ? theme.semantic.interactive.primaryBg : 'transparent';
-  } else {
-    base.borderBottomWidth = active ? 2 : 0;
-    base.borderBottomColor = active ? theme.semantic.interactive.primaryBg : 'transparent';
-    base.marginBottom = active ? -1 : 0;
-  }
-
-  return base;
 }
 
 /**

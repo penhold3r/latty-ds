@@ -22,7 +22,7 @@ export function createDrawerOverlayStyle(theme: LattyTheme): ViewStyle {
  * @returns Drawer panel style object.
  */
 export function createDrawerPanelStyle(anchor: DrawerAnchor, width: number, theme: LattyTheme): ViewStyle {
-  const base: ViewStyle = {
+  return {
     position: 'absolute',
     top: 0,
     bottom: 0,
@@ -32,16 +32,9 @@ export function createDrawerPanelStyle(anchor: DrawerAnchor, width: number, them
     shadowColor: '#000',
     shadowOffset: { width: anchor === 'start' ? 2 : -2, height: 0 },
     shadowOpacity: 0.25,
-    shadowRadius: 8
+    shadowRadius: 8,
+    ...(anchor === 'start' ? { left: 0 } : { right: 0 })
   };
-
-  if (anchor === 'start') {
-    base.left = 0;
-  } else {
-    base.right = 0;
-  }
-
-  return base;
 }
 
 /**

@@ -150,7 +150,7 @@ export function Combobox({
             <LattyIcon name="xmark" size={sizeValues.iconSize - 2} color={theme.semantic.text.muted} />
           </Pressable>
         )}
-        <LattyIcon name="nav-arrow-down" size={sizeValues.iconSize} color={theme.semantic.text.muted} />
+        <LattyIcon name="arrow-down" size={sizeValues.iconSize} color={theme.semantic.text.muted} />
       </Pressable>
 
       {helperText && <Text style={helperStyle}>{helperText}</Text>}

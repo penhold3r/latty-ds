@@ -89,26 +89,16 @@ export function createWeekRowStyle(): ViewStyle {
  * @returns Day cell style object.
  */
 export function createDayCellStyle(day: CalendarDay, theme: LattyTheme): ViewStyle {
-  const base: ViewStyle = {
+  return {
     flex: 1,
     aspectRatio: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 999
+    borderRadius: 999,
+    ...(day.isSelected && { backgroundColor: theme.semantic.interactive.primaryBg }),
+    ...(!day.isSelected && day.isToday && { borderWidth: 1, borderColor: theme.semantic.interactive.primaryBg }),
+    ...((day.isDisabled || !day.isCurrentMonth) && { opacity: day.isCurrentMonth ? 0.4 : 0.2 })
   };
-
-  if (day.isSelected) {
-    base.backgroundColor = theme.semantic.interactive.primaryBg;
-  } else if (day.isToday) {
-    base.borderWidth = 1;
-    base.borderColor = theme.semantic.interactive.primaryBg;
-  }
-
-  if (day.isDisabled || !day.isCurrentMonth) {
-    base.opacity = day.isCurrentMonth ? 0.4 : 0.2;
-  }
-
-  return base;
 }
 
 /**

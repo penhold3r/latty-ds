@@ -81,7 +81,7 @@ export function Pagination({
         accessibilityRole="button"
         accessibilityLabel="Previous page"
       >
-        <LattyIcon name="nav-arrow-left" size={sizeValues.iconSize} color={theme.semantic.text.default} />
+        <LattyIcon name="arrow-left" size={sizeValues.iconSize} color={theme.semantic.text.default} />
       </Pressable>
 
       {pageList.map((p, i) => {
@@ -119,7 +119,7 @@ export function Pagination({
         accessibilityRole="button"
         accessibilityLabel="Next page"
       >
-        <LattyIcon name="nav-arrow-right" size={sizeValues.iconSize} color={theme.semantic.text.default} />
+        <LattyIcon name="arrow-right" size={sizeValues.iconSize} color={theme.semantic.text.default} />
       </Pressable>
     </View>
   );

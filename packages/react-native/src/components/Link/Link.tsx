@@ -51,7 +51,7 @@ export function Link({
       <Text style={[textStyle, style]}>{children}</Text>
       {external && (
         <LattyIcon
-          name="open-new-window"
+          name="external"
           size={sizeValues.iconSize}
           color={disabled ? theme.semantic.text.muted : theme.semantic.interactive.primaryBg}
         />
