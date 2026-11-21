@@ -80,4 +80,6 @@ export {
   type CalendarDisabledDates
 } from './components/Calendar';
 export { DatePicker, type DatePickerProps, type DatePickerSize, type DatePickerVariant } from './components/DatePicker';
+export { AppBar, type AppBarProps, type AppBarBackground, type AppBarSize } from './components/AppBar';
+export { Drawer, type DrawerProps, type DrawerAnchor } from './components/Drawer';
 export { LattyIcon, type LattyIconProps } from './icons';

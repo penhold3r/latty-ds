@@ -1,0 +1,49 @@
+import { useMemo } from 'react';
+import { View, Text } from 'react-native';
+import { useLatty } from '../../provider/LattyProvider';
+import { getAppBarColors, createAppBarContainerStyle, createAppBarTitleStyle } from './AppBar.styles';
+import type { AppBarProps } from './AppBar.types';
+
+/**
+ * Renders a top app bar with title, leading, and trailing content.
+ * Supports primary, surface, and transparent backgrounds with optional
+ * elevation shadow and bottom border.
+ * @param props - App bar configuration.
+ * @returns Styled app bar element.
+ */
+export function AppBar({
+  title,
+  centerTitle = false,
+  background = 'primary',
+  size = 'md',
+  leading,
+  trailing,
+  bordered = true,
+  elevated = false,
+  style,
+  testID
+}: AppBarProps) {
+  const { theme } = useLatty();
+
+  const colors = useMemo(() => getAppBarColors(background, theme), [background, theme]);
+  const containerStyle = useMemo(
+    () => createAppBarContainerStyle(size, colors, bordered, elevated, theme),
+    [size, colors, bordered, elevated, theme]
+  );
+  const titleStyle = useMemo(
+    () => createAppBarTitleStyle(size, colors, centerTitle, theme),
+    [size, colors, centerTitle, theme]
+  );
+
+  return (
+    <View style={[containerStyle, style]} accessibilityRole="header" testID={testID}>
+      {leading && <View>{leading}</View>}
+      {title && (
+        <Text style={titleStyle} numberOfLines={1}>
+          {title}
+        </Text>
+      )}
+      {trailing && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>{trailing}</View>}
+    </View>
+  );
+}
