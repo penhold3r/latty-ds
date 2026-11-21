@@ -69,4 +69,7 @@ export { Accordion, type AccordionProps, type AccordionAppearance } from './comp
 export { Skeleton, type SkeletonProps, type SkeletonShape } from './components/Skeleton';
 export { Progress, type ProgressProps, type ProgressVariant, type ProgressSize } from './components/Progress';
 export { Slider, type SliderProps, type SliderSize } from './components/Slider';
+export { Dropdown, type DropdownProps, type DropdownItem } from './components/Dropdown';
+export { Tooltip, type TooltipProps } from './components/Tooltip';
+export { Pagination, type PaginationProps, type PaginationSize } from './components/Pagination';
 export { LattyIcon, type LattyIconProps } from './icons';
