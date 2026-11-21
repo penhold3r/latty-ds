@@ -61,4 +61,7 @@ export {
   type AvatarColor,
   type AvatarStatus
 } from './components/Avatar';
+export { List, ListItem, ListDivider, type ListProps, type ListItemProps, type ListSize } from './components/List';
+export { TabGroup, Tab, type TabGroupProps, type TabProps, type TabAppearance, type TabSize } from './components/Tab';
+export { Snackbar, type SnackbarProps, type SnackbarVariant } from './components/Snackbar';
 export { LattyIcon, type LattyIconProps } from './icons';
