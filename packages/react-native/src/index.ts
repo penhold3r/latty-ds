@@ -100,4 +100,13 @@ export {
   type SortState,
   type CellAlign
 } from './components/Table';
+export {
+  AccordionGroup,
+  useAccordionGroup,
+  type AccordionGroupProps,
+  type AccordionGroupContextValue
+} from './components/AccordionGroup';
+export { AvatarGroup, type AvatarGroupProps } from './components/AvatarGroup';
+export { LtImage, type LtImageProps } from './components/Image';
+export { SnackbarGroup, type SnackbarGroupProps, type SnackbarEntry } from './components/SnackbarGroup';
 export { LattyIcon, type LattyIconProps } from './icons';
