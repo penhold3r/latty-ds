@@ -1,0 +1,200 @@
+import type { TextStyle, ViewStyle } from 'react-native';
+import type { SemanticTokens } from '../../tokens/semantic';
+import type { LattyTheme } from '../../tokens/theme';
+import type { TextfieldVariant, TextfieldSize } from './Textfield.types';
+
+interface TextfieldColors {
+  border: string;
+  borderFocused: string;
+  bg: string;
+  text: string;
+  placeholder: string;
+  label: string;
+  helperText: string;
+  icon: string;
+}
+
+const SIZE_MAP: Record<
+  TextfieldSize,
+  {
+    height: number;
+    paddingHorizontal: number;
+    fontSize: number;
+    lineHeight: number;
+    labelFontSize: number;
+    helperFontSize: number;
+    iconSize: number;
+  }
+> = {
+  sm: {
+    height: 32,
+    paddingHorizontal: 10,
+    fontSize: 14,
+    lineHeight: 18,
+    labelFontSize: 12,
+    helperFontSize: 11,
+    iconSize: 16
+  },
+  md: {
+    height: 40,
+    paddingHorizontal: 12,
+    fontSize: 16,
+    lineHeight: 20,
+    labelFontSize: 13,
+    helperFontSize: 12,
+    iconSize: 20
+  },
+  lg: {
+    height: 48,
+    paddingHorizontal: 14,
+    fontSize: 17,
+    lineHeight: 22,
+    labelFontSize: 14,
+    helperFontSize: 13,
+    iconSize: 20
+  }
+};
+
+/**
+ * Resolves the color set for a textfield based on variant and semantic tokens.
+ * @param variant - Validation state variant.
+ * @param semantic - Resolved semantic tokens from the active theme.
+ * @returns Color set for the textfield in default and focused states.
+ */
+export function getTextfieldColors(variant: TextfieldVariant, semantic: SemanticTokens): TextfieldColors {
+  const variantBorderMap: Record<TextfieldVariant, string> = {
+    default: semantic.border.input,
+    success: semantic.border.success,
+    warning: semantic.border.warning,
+    error: semantic.border.error
+  };
+
+  const variantFocusMap: Record<TextfieldVariant, string> = {
+    default: semantic.border.focus,
+    success: semantic.border.successStrong,
+    warning: semantic.border.warningStrong,
+    error: semantic.border.errorStrong
+  };
+
+  const helperColorMap: Record<TextfieldVariant, string> = {
+    default: semantic.text.subtle,
+    success: semantic.text.success,
+    warning: semantic.text.warning,
+    error: semantic.text.error
+  };
+
+  return {
+    border: variantBorderMap[variant],
+    borderFocused: variantFocusMap[variant],
+    bg: semantic.bg.default,
+    text: semantic.text.default,
+    placeholder: semantic.text.muted,
+    label: semantic.text.subtle,
+    helperText: helperColorMap[variant],
+    icon: semantic.text.muted
+  };
+}
+
+/**
+ * Returns the dimension constants for a given textfield size.
+ * @param size - Textfield size key.
+ * @returns Height, padding, font size, and icon size values.
+ */
+export function getTextfieldSizeValues(size: TextfieldSize) {
+  return SIZE_MAP[size];
+}
+
+/**
+ * Creates the outer container ViewStyle for the textfield.
+ * @returns Outer wrapper style object.
+ */
+export function createTextfieldWrapperStyle(): ViewStyle {
+  return {
+    gap: 4
+  };
+}
+
+/**
+ * Creates the input row ViewStyle containing the TextInput and optional icons.
+ * @param colors - Resolved textfield colors.
+ * @param size - Textfield size key.
+ * @param focused - Whether the field is currently focused.
+ * @param disabled - Whether the field is disabled.
+ * @param theme - Active Latty theme.
+ * @returns Input row container style object.
+ */
+export function createInputRowStyle(
+  colors: TextfieldColors,
+  size: TextfieldSize,
+  focused: boolean,
+  disabled: boolean,
+  theme: LattyTheme
+): ViewStyle {
+  const s = SIZE_MAP[size];
+  return {
+    flexDirection: 'row',
+    alignItems: 'center',
+    height: s.height,
+    paddingHorizontal: s.paddingHorizontal,
+    borderRadius: theme.border.radius,
+    borderWidth: focused ? 2 : 1,
+    borderColor: focused ? colors.borderFocused : colors.border,
+    backgroundColor: colors.bg,
+    gap: 8,
+    opacity: disabled ? 0.4 : 1
+  };
+}
+
+/**
+ * Creates the TextInput style.
+ * @param colors - Resolved textfield colors.
+ * @param size - Textfield size key.
+ * @param theme - Active Latty theme.
+ * @returns TextInput style object.
+ */
+export function createInputStyle(colors: TextfieldColors, size: TextfieldSize, theme: LattyTheme): TextStyle {
+  const s = SIZE_MAP[size];
+  return {
+    flex: 1,
+    fontSize: s.fontSize,
+    lineHeight: s.lineHeight,
+    fontFamily: theme.typography.fontFamily,
+    color: colors.text,
+    padding: 0
+  };
+}
+
+/**
+ * Creates the label TextStyle displayed above the input.
+ * @param colors - Resolved textfield colors.
+ * @param size - Textfield size key.
+ * @param theme - Active Latty theme.
+ * @returns Label text style object.
+ */
+export function createLabelStyle(colors: TextfieldColors, size: TextfieldSize, theme: LattyTheme): TextStyle {
+  const s = SIZE_MAP[size];
+  return {
+    fontSize: s.labelFontSize,
+    lineHeight: s.labelFontSize + 4,
+    fontFamily: theme.typography.fontFamily,
+    fontWeight: '500',
+    color: colors.label
+  };
+}
+
+/**
+ * Creates the helper text TextStyle displayed below the input.
+ * @param colors - Resolved textfield colors.
+ * @param size - Textfield size key.
+ * @param theme - Active Latty theme.
+ * @returns Helper text style object.
+ */
+export function createHelperTextStyle(colors: TextfieldColors, size: TextfieldSize, theme: LattyTheme): TextStyle {
+  const s = SIZE_MAP[size];
+  return {
+    fontSize: s.helperFontSize,
+    lineHeight: s.helperFontSize + 4,
+    fontFamily: theme.typography.fontFamily,
+    color: colors.helperText
+  };
+}

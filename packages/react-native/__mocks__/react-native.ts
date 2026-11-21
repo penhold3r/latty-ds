@@ -14,5 +14,6 @@ export const StyleSheet = {
 
 export const View = 'View';
 export const Text = 'Text';
+export const TextInput = 'TextInput';
 export const Pressable = 'Pressable';
 export const ActivityIndicator = 'ActivityIndicator';

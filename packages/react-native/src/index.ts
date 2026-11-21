@@ -50,4 +50,5 @@ export {
   type RadioLabelPosition,
   type RadioGroupOrientation
 } from './components/Radio';
+export { Textfield, type TextfieldProps, type TextfieldVariant, type TextfieldSize } from './components/Textfield';
 export { LattyIcon, type LattyIconProps } from './icons';
