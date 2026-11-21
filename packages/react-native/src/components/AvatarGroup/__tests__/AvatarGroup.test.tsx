@@ -79,7 +79,7 @@ describe('AvatarGroup styles', () => {
 
   it('overflow badge is circular', () => {
     const style = createOverflowBadgeStyle('md', theme);
-    expect(style.borderRadius).toBe(style.width! / 2);
+    expect(style.borderRadius).toBe((style.width as number) / 2);
   });
 
   it('overflow text is semibold', () => {

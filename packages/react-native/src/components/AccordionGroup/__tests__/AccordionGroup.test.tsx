@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { createElement, type ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { AccordionGroup, useAccordionGroup } from '../AccordionGroup';
@@ -9,7 +9,7 @@ function ChildProbe({ id }: { id: string }) {
   return createElement('span', { 'data-open': String(isOpen) }, id);
 }
 
-function render(props: Record<string, unknown>, children: unknown) {
+function render(props: Record<string, unknown>, children: ReactNode) {
   return renderToStaticMarkup(
     createElement(LattyProvider, null, createElement(AccordionGroup, props as never, children))
   );

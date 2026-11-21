@@ -89,6 +89,6 @@ describe('Radio styles', () => {
   it('creates a circular dot style', () => {
     const colors = getRadioColors('primary', semantic);
     const dot = createDotStyle(colors, 'md');
-    expect(dot.borderRadius).toBe(dot.width! / 2);
+    expect(dot.borderRadius).toBe((dot.width as number) / 2);
   });
 });

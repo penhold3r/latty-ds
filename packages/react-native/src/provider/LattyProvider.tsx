@@ -17,7 +17,7 @@ export interface LattyProviderProps {
   /** Color scheme preference. Defaults to `"system"` to follow the device setting. */
   colorScheme?: ColorScheme;
   /** Child components that consume the theme via {@link useLatty}. */
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 /**

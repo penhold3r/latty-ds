@@ -55,7 +55,7 @@ export interface RadioGroupProps {
   /** Additional style applied to the group container. */
   style?: ViewStyle;
   /** Radio children. */
-  children: React.ReactNode;
+  children?: React.ReactNode;
   /** Test identifier for end-to-end testing. */
   testID?: string;
 }

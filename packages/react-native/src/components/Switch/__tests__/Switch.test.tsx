@@ -68,6 +68,6 @@ describe('Switch styles', () => {
     const colors = getSwitchColors('primary', semantic);
     const checkedThumb = createThumbStyle(colors, 'md', true);
     const uncheckedThumb = createThumbStyle(colors, 'md', false);
-    expect(checkedThumb.marginLeft).toBeGreaterThan(uncheckedThumb.marginLeft!);
+    expect(checkedThumb.marginLeft).toBeGreaterThan(uncheckedThumb.marginLeft as number);
   });
 });

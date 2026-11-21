@@ -19,7 +19,7 @@ export interface TabGroupProps {
   /** Additional style applied to the tab bar container. */
   style?: ViewStyle;
   /** Tab children. */
-  children: React.ReactNode;
+  children?: React.ReactNode;
   /** Test identifier for end-to-end testing. */
   testID?: string;
 }
