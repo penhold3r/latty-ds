@@ -82,8 +82,8 @@ export function createBoxStyle(
     height: s.box,
     borderRadius: s.borderRadius,
     backgroundColor: checked ? colors.bg : colors.bgUnchecked,
-    borderWidth: checked ? 0 : 2,
-    borderColor: checked ? 'transparent' : colors.borderUnchecked,
+    borderWidth: 2,
+    borderColor: checked ? colors.bg : colors.borderUnchecked,
     alignItems: 'center',
     justifyContent: 'center',
     opacity: disabled ? 0.6 : 1
