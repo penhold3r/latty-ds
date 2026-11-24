@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
+import { LattyIcon } from '../../icons/LattyIcon';
 import {
   createTableContainerStyle,
   createHeaderRowStyle,
@@ -100,7 +101,11 @@ export function Table<T = Record<string, unknown>>({
               >
                 <Text style={labelStyle}>{col.label}</Text>
                 {col.sortable && (
-                  <Text style={sortStyle}>{isActive ? (sort!.direction === 'asc' ? '▲' : '▼') : '⇅'}</Text>
+                  <LattyIcon
+                    name={isActive && sort!.direction === 'desc' ? 'arrow-down' : 'arrow-up'}
+                    size={14}
+                    color={sortStyle.color}
+                  />
                 )}
               </Pressable>
             );

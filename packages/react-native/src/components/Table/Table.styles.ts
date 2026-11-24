@@ -207,16 +207,14 @@ export function createEmptyTextStyle(theme: LattyTheme): TextStyle {
 }
 
 /**
- * Creates the sort indicator TextStyle.
+ * Creates the sort indicator style.
  * @param active - Whether this column is actively sorted.
  * @param theme - Active Latty theme.
- * @returns Sort indicator style object.
+ * @returns Sort indicator style with color.
  */
-export function createSortIndicatorStyle(active: boolean, theme: LattyTheme): TextStyle {
+export function createSortIndicatorStyle(active: boolean, theme: LattyTheme): { color: string } {
   return {
-    fontSize: 10,
-    color: active ? theme.semantic.interactive.primaryBg : theme.semantic.text.muted,
-    fontWeight: active ? '700' : '400'
+    color: active ? theme.semantic.interactive.primaryBg : theme.semantic.text.muted
   };
 }
 
