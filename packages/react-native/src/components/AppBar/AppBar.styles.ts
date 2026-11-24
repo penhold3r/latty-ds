@@ -1,12 +1,30 @@
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 import type { LattyTheme } from '../../tokens/theme';
 import type { AppBarBackground, AppBarSize } from './AppBar.types';
 
-const SIZE_MAP: Record<AppBarSize, { height: number; fontSize: number; paddingH: number }> = {
-  sm: { height: 48, fontSize: 16, paddingH: 12 },
-  md: { height: 56, fontSize: 18, paddingH: 16 },
-  lg: { height: 64, fontSize: 20, paddingH: 16 }
-};
+interface SizeValues {
+  height: number;
+  fontSize: number;
+  paddingH: number;
+}
+
+// Material 3 top app bar: Small/CenterAligned 64dp (Title Large 22sp),
+//   Medium 112dp (Headline Small 24sp), Large 152dp (Headline Medium 28sp)
+//   Source: m3.material.io/components/top-app-bar/specs
+// Apple HIG nav bar: standard 44pt (17pt title), large title ~96pt (34pt)
+//   Source: developer.apple.com/design/human-interface-guidelines/typography
+const SIZE_MAP: Record<AppBarSize, SizeValues> =
+  Platform.OS === 'ios'
+    ? {
+        sm: { height: 44, fontSize: 17, paddingH: 16 },
+        md: { height: 44, fontSize: 17, paddingH: 16 },
+        lg: { height: 96, fontSize: 34, paddingH: 16 }
+      }
+    : {
+        sm: { height: 64, fontSize: 22, paddingH: 16 },
+        md: { height: 64, fontSize: 22, paddingH: 16 },
+        lg: { height: 112, fontSize: 28, paddingH: 16 }
+      };
 
 /**
  * Returns dimension constants for a given app bar size.
@@ -71,14 +89,16 @@ export function createAppBarContainerStyle(
   theme: LattyTheme
 ): ViewStyle {
   const s = SIZE_MAP[size];
+  const isLargeIOS = Platform.OS === 'ios' && size === 'lg';
   return {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: isLargeIOS ? 'column' : 'row',
+    alignItems: isLargeIOS ? 'stretch' : 'center',
+    justifyContent: isLargeIOS ? 'flex-end' : undefined,
     height: s.height + topInset,
     paddingTop: topInset,
-    paddingHorizontal: s.paddingH,
+    paddingHorizontal: isLargeIOS ? 0 : s.paddingH,
     backgroundColor: colors.bg,
-    gap: theme.spacing['3'],
+    gap: isLargeIOS ? 0 : theme.spacing['3'],
     ...(bordered &&
       colors.border !== 'transparent' && {
         borderBottomWidth: 1,
@@ -109,12 +129,15 @@ export function createAppBarTitleStyle(
   theme: LattyTheme
 ): TextStyle {
   const s = SIZE_MAP[size];
+  const isLargeIOS = Platform.OS === 'ios' && size === 'lg';
   return {
-    flex: 1,
+    flex: isLargeIOS ? undefined : 1,
     fontSize: s.fontSize,
-    fontWeight: '600',
+    fontWeight: isLargeIOS ? '700' : '600',
     fontFamily: theme.typography.fontFamily,
     color: colors.text,
-    textAlign: centerTitle ? 'center' : 'left'
+    textAlign: isLargeIOS ? 'left' : centerTitle ? 'center' : 'left',
+    paddingHorizontal: isLargeIOS ? 16 : undefined,
+    paddingBottom: isLargeIOS ? 8 : undefined
   };
 }
