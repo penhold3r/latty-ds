@@ -49,7 +49,7 @@ export function Radio({
   const onPress = onPressProp ?? group?.onValueChange;
 
   const colors = useMemo(() => getRadioColors(variant, theme.semantic), [variant, theme.semantic]);
-  const rootStyle = useMemo(() => createRadioRootStyle(labelPosition), [labelPosition]);
+  const rootStyle = useMemo(() => createRadioRootStyle(labelPosition, size), [labelPosition, size]);
   const outerStyle = useMemo(
     () => createOuterRingStyle(colors, size, checked, disabled),
     [colors, size, checked, disabled]

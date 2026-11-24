@@ -1,4 +1,4 @@
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { RadioVariant, RadioSize, RadioGroupOrientation } from './Radio.types';
@@ -9,20 +9,29 @@ interface RadioColors {
   dot: string;
 }
 
-const SIZE_MAP: Record<
-  RadioSize,
-  {
-    outer: number;
-    dot: number;
-    borderWidth: number;
-    fontSize: number;
-    lineHeight: number;
-  }
-> = {
-  sm: { outer: 16, dot: 8, borderWidth: 1.5, fontSize: 14, lineHeight: 18 },
-  md: { outer: 20, dot: 10, borderWidth: 2, fontSize: 16, lineHeight: 20 },
-  lg: { outer: 24, dot: 12, borderWidth: 2, fontSize: 17, lineHeight: 22 }
-};
+interface RadioSizeValues {
+  outer: number;
+  dot: number;
+  borderWidth: number;
+  fontSize: number;
+  lineHeight: number;
+  minHeight: number;
+}
+
+// Material 3: radio 20dp, 48dp touch target, Body Large 16sp
+// Apple HIG: 44pt min touch target, Body 17pt
+const SIZE_MAP: Record<RadioSize, RadioSizeValues> =
+  Platform.OS === 'ios'
+    ? {
+        sm: { outer: 18, dot: 9, borderWidth: 2, fontSize: 15, lineHeight: 20, minHeight: 36 },
+        md: { outer: 22, dot: 11, borderWidth: 2, fontSize: 17, lineHeight: 22, minHeight: 44 },
+        lg: { outer: 26, dot: 13, borderWidth: 2, fontSize: 17, lineHeight: 22, minHeight: 44 }
+      }
+    : {
+        sm: { outer: 18, dot: 9, borderWidth: 2, fontSize: 14, lineHeight: 20, minHeight: 40 },
+        md: { outer: 22, dot: 11, borderWidth: 2, fontSize: 16, lineHeight: 24, minHeight: 48 },
+        lg: { outer: 26, dot: 13, borderWidth: 2, fontSize: 16, lineHeight: 24, minHeight: 48 }
+      };
 
 /**
  * Resolves the color set for a radio based on variant.
@@ -34,7 +43,7 @@ export function getRadioColors(variant: RadioVariant, semantic: SemanticTokens):
   const bgKey = `${variant}Bg` as keyof SemanticTokens['interactive'];
   return {
     ring: semantic.interactive[bgKey] ?? semantic.interactive.primaryBg,
-    ringUnchecked: semantic.border.input,
+    ringUnchecked: semantic.border.strong,
     dot: semantic.interactive[bgKey] ?? semantic.interactive.primaryBg
   };
 }
@@ -71,7 +80,7 @@ export function createOuterRingStyle(
     borderColor: checked ? colors.ring : colors.ringUnchecked,
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? 0.6 : 1
   };
 }
 
@@ -94,13 +103,16 @@ export function createDotStyle(colors: RadioColors, size: RadioSize): ViewStyle 
 /**
  * Creates the root container ViewStyle for a single radio row.
  * @param labelPosition - Whether the label is left or right of the circle.
+ * @param size - Radio size key.
  * @returns Root container style object.
  */
-export function createRadioRootStyle(labelPosition: 'left' | 'right'): ViewStyle {
+export function createRadioRootStyle(labelPosition: 'left' | 'right', size: RadioSize): ViewStyle {
+  const s = SIZE_MAP[size];
   return {
     flexDirection: labelPosition === 'left' ? 'row-reverse' : 'row',
     alignItems: 'center',
-    gap: 10
+    minHeight: s.minHeight,
+    gap: 8
   };
 }
 

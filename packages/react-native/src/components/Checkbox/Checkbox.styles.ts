@@ -1,4 +1,4 @@
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { CheckboxVariant, CheckboxSize } from './Checkbox.types';
@@ -11,20 +11,29 @@ interface CheckboxColors {
   borderUnchecked: string;
 }
 
-const SIZE_MAP: Record<
-  CheckboxSize,
-  {
-    box: number;
-    borderRadius: number;
-    checkStroke: number;
-    fontSize: number;
-    lineHeight: number;
-  }
-> = {
-  sm: { box: 16, borderRadius: 3, checkStroke: 2, fontSize: 14, lineHeight: 18 },
-  md: { box: 20, borderRadius: 4, checkStroke: 2.5, fontSize: 16, lineHeight: 20 },
-  lg: { box: 24, borderRadius: 5, checkStroke: 3, fontSize: 17, lineHeight: 22 }
-};
+interface CheckboxSizeValues {
+  box: number;
+  borderRadius: number;
+  checkStroke: number;
+  fontSize: number;
+  lineHeight: number;
+  minHeight: number;
+}
+
+// Material 3: checkbox 18dp, 48dp touch target, Body Large 16sp
+// Apple HIG: 44pt min touch target, Body 17pt
+const SIZE_MAP: Record<CheckboxSize, CheckboxSizeValues> =
+  Platform.OS === 'ios'
+    ? {
+        sm: { box: 18, borderRadius: 4, checkStroke: 2, fontSize: 15, lineHeight: 20, minHeight: 36 },
+        md: { box: 22, borderRadius: 5, checkStroke: 2.5, fontSize: 17, lineHeight: 22, minHeight: 44 },
+        lg: { box: 26, borderRadius: 6, checkStroke: 3, fontSize: 17, lineHeight: 22, minHeight: 44 }
+      }
+    : {
+        sm: { box: 18, borderRadius: 4, checkStroke: 2, fontSize: 14, lineHeight: 20, minHeight: 40 },
+        md: { box: 22, borderRadius: 5, checkStroke: 2.5, fontSize: 16, lineHeight: 24, minHeight: 48 },
+        lg: { box: 26, borderRadius: 6, checkStroke: 3, fontSize: 16, lineHeight: 24, minHeight: 48 }
+      };
 
 /**
  * Resolves the color set for a checkbox based on variant.
@@ -40,7 +49,7 @@ export function getCheckboxColors(variant: CheckboxVariant, semantic: SemanticTo
     bgUnchecked: 'transparent',
     check: semantic.text[textKey] ?? '#FFFFFF',
     border: 'transparent',
-    borderUnchecked: semantic.border.input
+    borderUnchecked: semantic.border.strong
   };
 }
 
@@ -73,24 +82,27 @@ export function createBoxStyle(
     height: s.box,
     borderRadius: s.borderRadius,
     backgroundColor: checked ? colors.bg : colors.bgUnchecked,
-    borderWidth: checked ? 0 : 1.5,
+    borderWidth: checked ? 0 : 2,
     borderColor: checked ? 'transparent' : colors.borderUnchecked,
     alignItems: 'center',
     justifyContent: 'center',
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? 0.6 : 1
   };
 }
 
 /**
  * Creates the root container ViewStyle for the checkbox row.
  * @param labelPosition - Whether the label is left or right of the box.
+ * @param size - Checkbox size key for touch target height.
  * @returns Root container style object.
  */
-export function createCheckboxRootStyle(labelPosition: 'left' | 'right'): ViewStyle {
+export function createCheckboxRootStyle(labelPosition: 'left' | 'right', size: CheckboxSize): ViewStyle {
+  const s = SIZE_MAP[size];
   return {
     flexDirection: labelPosition === 'left' ? 'row-reverse' : 'row',
     alignItems: 'center',
-    gap: 10
+    minHeight: s.minHeight,
+    gap: 8
   };
 }
 

@@ -34,7 +34,7 @@ export function Checkbox({
   const colors = useMemo(() => getCheckboxColors(variant, theme.semantic), [variant, theme.semantic]);
   const sizeValues = useMemo(() => getCheckboxSizeValues(size), [size]);
   const isChecked = indeterminate || checked;
-  const rootStyle = useMemo(() => createCheckboxRootStyle(labelPosition), [labelPosition]);
+  const rootStyle = useMemo(() => createCheckboxRootStyle(labelPosition, size), [labelPosition, size]);
   const boxStyle = useMemo(
     () => createBoxStyle(colors, size, isChecked, disabled),
     [colors, size, isChecked, disabled]
