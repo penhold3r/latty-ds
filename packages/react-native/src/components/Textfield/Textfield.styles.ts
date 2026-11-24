@@ -1,4 +1,4 @@
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { TextfieldVariant, TextfieldSize } from './Textfield.types';
@@ -12,48 +12,83 @@ interface TextfieldColors {
   label: string;
   helperText: string;
   icon: string;
+  variantIcon: string;
 }
 
-const SIZE_MAP: Record<
-  TextfieldSize,
-  {
-    height: number;
-    paddingHorizontal: number;
-    fontSize: number;
-    lineHeight: number;
-    labelFontSize: number;
-    helperFontSize: number;
-    iconSize: number;
-  }
-> = {
-  sm: {
-    height: 32,
-    paddingHorizontal: 10,
-    fontSize: 14,
-    lineHeight: 18,
-    labelFontSize: 12,
-    helperFontSize: 11,
-    iconSize: 16
-  },
-  md: {
-    height: 40,
-    paddingHorizontal: 12,
-    fontSize: 16,
-    lineHeight: 20,
-    labelFontSize: 13,
-    helperFontSize: 12,
-    iconSize: 20
-  },
-  lg: {
-    height: 48,
-    paddingHorizontal: 14,
-    fontSize: 17,
-    lineHeight: 22,
-    labelFontSize: 14,
-    helperFontSize: 13,
-    iconSize: 20
-  }
-};
+interface SizeValues {
+  height: number;
+  paddingHorizontal: number;
+  fontSize: number;
+  lineHeight: number;
+  labelFontSize: number;
+  helperFontSize: number;
+  iconSize: number;
+}
+
+// Material 3: TextFieldDefaults.MinHeight = 56dp, Body Large 16sp
+//   Source: androidx compose/material3 TextFieldDefaults.kt
+// Apple HIG: min touch target 44pt, Body 17pt
+//   Source: developer.apple.com/design/human-interface-guidelines/text-fields
+const SIZE_MAP: Record<TextfieldSize, SizeValues> =
+  Platform.OS === 'ios'
+    ? {
+        sm: {
+          height: 36,
+          paddingHorizontal: 12,
+          fontSize: 15,
+          lineHeight: 20,
+          labelFontSize: 13,
+          helperFontSize: 12,
+          iconSize: 18
+        },
+        md: {
+          height: 44,
+          paddingHorizontal: 16,
+          fontSize: 17,
+          lineHeight: 22,
+          labelFontSize: 15,
+          helperFontSize: 13,
+          iconSize: 20
+        },
+        lg: {
+          height: 50,
+          paddingHorizontal: 16,
+          fontSize: 17,
+          lineHeight: 22,
+          labelFontSize: 15,
+          helperFontSize: 13,
+          iconSize: 22
+        }
+      }
+    : {
+        sm: {
+          height: 44,
+          paddingHorizontal: 12,
+          fontSize: 14,
+          lineHeight: 20,
+          labelFontSize: 12,
+          helperFontSize: 12,
+          iconSize: 18
+        },
+        md: {
+          height: 56,
+          paddingHorizontal: 16,
+          fontSize: 16,
+          lineHeight: 24,
+          labelFontSize: 14,
+          helperFontSize: 12,
+          iconSize: 20
+        },
+        lg: {
+          height: 64,
+          paddingHorizontal: 16,
+          fontSize: 16,
+          lineHeight: 24,
+          labelFontSize: 14,
+          helperFontSize: 12,
+          iconSize: 24
+        }
+      };
 
 /**
  * Resolves the color set for a textfield based on variant and semantic tokens.
@@ -83,15 +118,23 @@ export function getTextfieldColors(variant: TextfieldVariant, semantic: Semantic
     error: semantic.text.error
   };
 
+  const variantIconMap: Record<TextfieldVariant, string> = {
+    default: 'transparent',
+    success: semantic.interactive.successBg,
+    warning: semantic.interactive.warningBg,
+    error: semantic.interactive.errorBg
+  };
+
   return {
     border: variantBorderMap[variant],
     borderFocused: variantFocusMap[variant],
-    bg: semantic.bg.default,
+    bg: semantic.bg.subtle,
     text: semantic.text.default,
     placeholder: semantic.text.muted,
     label: semantic.text.subtle,
     helperText: helperColorMap[variant],
-    icon: semantic.text.muted
+    icon: semantic.text.muted,
+    variantIcon: variantIconMap[variant]
   };
 }
 

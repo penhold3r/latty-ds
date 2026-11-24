@@ -77,6 +77,13 @@ export function Textfield({
 
   const showClear = clearable && !!value && !disabled;
 
+  const variantIconMap: Record<string, string> = {
+    success: 'check-circle',
+    warning: 'warning-triangle',
+    error: 'xmark-circle'
+  };
+  const variantIconName = variantIconMap[variant];
+
   return (
     <View style={[wrapperStyle, style]} testID={testID}>
       {label && <Text style={labelTextStyle}>{label}</Text>}
@@ -97,6 +104,9 @@ export function Textfield({
           <Pressable onPress={handleClear} accessibilityRole="button" accessibilityLabel="Clear">
             <LattyIcon name="xmark" size={sizeValues.iconSize} color={colors.icon} />
           </Pressable>
+        )}
+        {!showClear && variantIconName && (
+          <LattyIcon name={variantIconName} size={sizeValues.iconSize} color={colors.variantIcon} />
         )}
       </View>
       {helperText && <Text style={helperTextStyle}>{helperText}</Text>}
