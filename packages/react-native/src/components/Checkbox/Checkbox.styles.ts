@@ -41,11 +41,10 @@ const SIZE_MAP: Record<CheckboxSize, CheckboxSizeValues> =
  */
 export function getCheckboxColors(variant: CheckboxVariant, semantic: SemanticTokens): CheckboxColors {
   const bgKey = `${variant}Bg` as keyof SemanticTokens['interactive'];
-  const textKey = `on${variant.charAt(0).toUpperCase()}${variant.slice(1)}` as keyof SemanticTokens['text'];
   return {
     bg: semantic.interactive[bgKey] ?? semantic.interactive.primaryBg,
     bgUnchecked: 'transparent',
-    check: semantic.text[textKey] ?? '#FFFFFF',
+    check: '#FFFFFF',
     border: 'transparent',
     borderUnchecked: semantic.border.strong
   };
