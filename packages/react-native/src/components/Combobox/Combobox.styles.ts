@@ -1,23 +1,31 @@
-import type { TextStyle, ViewStyle } from 'react-native';
+import { Platform, type TextStyle, type ViewStyle } from 'react-native';
 import type { SemanticTokens } from '../../tokens/semantic';
 import type { LattyTheme } from '../../tokens/theme';
 import type { ComboboxSize, ComboboxVariant } from './Combobox.types';
 
-const SIZE_MAP: Record<
-  ComboboxSize,
-  {
-    height: number;
-    fontSize: number;
-    labelFontSize: number;
-    helperFontSize: number;
-    iconSize: number;
-    paddingH: number;
-  }
-> = {
-  sm: { height: 32, fontSize: 13, labelFontSize: 12, helperFontSize: 11, iconSize: 16, paddingH: 10 },
-  md: { height: 40, fontSize: 15, labelFontSize: 13, helperFontSize: 12, iconSize: 18, paddingH: 12 },
-  lg: { height: 48, fontSize: 16, labelFontSize: 14, helperFontSize: 13, iconSize: 20, paddingH: 14 }
-};
+interface ComboboxSizeValues {
+  height: number;
+  fontSize: number;
+  labelFontSize: number;
+  helperFontSize: number;
+  iconSize: number;
+  paddingH: number;
+}
+
+// Material 3: TextFieldDefaults.MinHeight = 56dp, Body Large 16sp
+// Apple HIG: min touch target 44pt, Body 17pt
+const SIZE_MAP: Record<ComboboxSize, ComboboxSizeValues> =
+  Platform.OS === 'ios'
+    ? {
+        sm: { height: 36, fontSize: 15, labelFontSize: 13, helperFontSize: 12, iconSize: 18, paddingH: 12 },
+        md: { height: 44, fontSize: 17, labelFontSize: 15, helperFontSize: 13, iconSize: 20, paddingH: 16 },
+        lg: { height: 50, fontSize: 17, labelFontSize: 15, helperFontSize: 13, iconSize: 22, paddingH: 16 }
+      }
+    : {
+        sm: { height: 44, fontSize: 14, labelFontSize: 12, helperFontSize: 12, iconSize: 18, paddingH: 12 },
+        md: { height: 56, fontSize: 16, labelFontSize: 14, helperFontSize: 12, iconSize: 20, paddingH: 16 },
+        lg: { height: 64, fontSize: 16, labelFontSize: 14, helperFontSize: 12, iconSize: 24, paddingH: 16 }
+      };
 
 interface ComboboxColors {
   border: string;
@@ -73,7 +81,7 @@ export function createComboboxTriggerStyle(
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: theme.border.radius,
-    backgroundColor: theme.semantic.bg.default,
+    backgroundColor: theme.semantic.bg.subtle,
     gap: 8,
     opacity: disabled ? 0.4 : 1
   };
