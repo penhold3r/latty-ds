@@ -44,7 +44,7 @@ export function getRadioColors(variant: RadioVariant, semantic: SemanticTokens):
   return {
     ring: semantic.interactive[bgKey] ?? semantic.interactive.primaryBg,
     ringUnchecked: semantic.border.strong,
-    dot: semantic.interactive[bgKey] ?? semantic.interactive.primaryBg
+    dot: '#FFFFFF'
   };
 }
 
@@ -78,6 +78,7 @@ export function createOuterRingStyle(
     borderRadius: s.outer / 2,
     borderWidth: s.borderWidth,
     borderColor: checked ? colors.ring : colors.ringUnchecked,
+    backgroundColor: checked ? colors.ring : 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
     opacity: disabled ? 0.6 : 1
