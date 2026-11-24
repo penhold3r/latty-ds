@@ -69,6 +69,24 @@ export function Table<T = Record<string, unknown>>({
     [sort, onSortChange]
   );
 
+  const sortedData = useMemo(() => {
+    if (!sort) return data;
+    const col = columns.find((c) => c.key === sort.key);
+    if (!col) return data;
+    return [...data].sort((a, b) => {
+      const av = (a as Record<string, unknown>)[col.key];
+      const bv = (b as Record<string, unknown>)[col.key];
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      const cmp =
+        typeof av === 'number' && typeof bv === 'number'
+          ? av - bv
+          : String(av).localeCompare(String(bv), undefined, { numeric: true });
+      return sort.direction === 'asc' ? cmp : -cmp;
+    });
+  }, [data, columns, sort]);
+
   return (
     <View style={[containerStyle, style]} testID={testID}>
       <ScrollView
@@ -113,12 +131,12 @@ export function Table<T = Record<string, unknown>>({
         </View>
 
         {/* Body */}
-        {data.length === 0 && !loading ? (
+        {sortedData.length === 0 && !loading ? (
           <View style={emptyContainerStyle}>
             <Text style={emptyTextStyle}>{emptyMessage}</Text>
           </View>
         ) : (
-          data.map((row, ri) => {
+          sortedData.map((row, ri) => {
             const key = extractKey(row, ri, rowKey);
             const rowStyle = createDataRowStyle(ri, striped, bordered, theme);
             const rowContent = (
