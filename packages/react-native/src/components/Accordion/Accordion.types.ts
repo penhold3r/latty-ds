@@ -15,6 +15,8 @@ export interface AccordionProps {
   onToggle?: () => void;
   /** Whether the accordion is disabled. */
   disabled?: boolean;
+  /** Renders the header label in small caps with wider letter spacing. */
+  uppercase?: boolean;
   /** Icon name displayed before the label. */
   iconStart?: string;
   /** Collapsible content. */

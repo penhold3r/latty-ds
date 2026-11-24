@@ -15,10 +15,10 @@ export function createAccordionContainerStyle(appearance: AccordionAppearance, t
   };
 
   const variants: Record<AccordionAppearance, ViewStyle> = {
-    filled: { backgroundColor: theme.semantic.bg.subtle },
-    outlined: { borderWidth: 1, borderColor: theme.semantic.border.default },
-    default: { backgroundColor: theme.semantic.bg.subtle, borderWidth: 1, borderColor: theme.semantic.border.subtle },
-    clean: {}
+    default: { backgroundColor: theme.semantic.bg.subtle, borderWidth: 1, borderColor: theme.semantic.border.default },
+    filled: { backgroundColor: theme.semantic.bg.surface },
+    outlined: { backgroundColor: 'transparent', borderWidth: 1, borderColor: theme.semantic.border.default },
+    clean: { backgroundColor: 'transparent' }
   };
 
   return { ...base, ...variants[appearance] };
@@ -36,22 +36,54 @@ export function createAccordionHeaderStyle(disabled: boolean, theme: LattyTheme)
     alignItems: 'center',
     padding: theme.spacing['4'],
     gap: theme.spacing['3'],
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? 0.6 : 1
   };
 }
 
 /**
  * Creates the accordion label TextStyle.
+ * @param uppercase - Whether to render in small caps style.
  * @param theme - Active Latty theme.
  * @returns Label text style object.
  */
-export function createAccordionLabelStyle(theme: LattyTheme): TextStyle {
+export function createAccordionLabelStyle(uppercase: boolean, theme: LattyTheme): TextStyle {
   return {
     flex: 1,
-    fontSize: 15,
-    fontWeight: '500',
+    fontSize: 16,
+    fontWeight: '600',
     fontFamily: theme.typography.fontFamily,
-    color: theme.semantic.text.default
+    color: theme.semantic.text.default,
+    ...(uppercase && { textTransform: 'uppercase' as const, letterSpacing: 0.8 })
+  };
+}
+
+/**
+ * Creates the pressed-state overrides for the accordion container (ports web hover).
+ * @param appearance - Visual appearance variant.
+ * @param theme - Active Latty theme.
+ * @returns Pressed container style overrides.
+ */
+export function createAccordionPressedStyle(appearance: AccordionAppearance, theme: LattyTheme): ViewStyle {
+  const variants: Record<AccordionAppearance, ViewStyle> = {
+    default: { borderColor: theme.semantic.border.strong },
+    filled: { backgroundColor: theme.semantic.bg.overlay },
+    outlined: { borderColor: theme.semantic.border.strong },
+    clean: {}
+  };
+  return variants[appearance];
+}
+
+/**
+ * Creates the accordion body content TextStyle.
+ * @param theme - Active Latty theme.
+ * @returns Body text style object.
+ */
+export function createAccordionContentStyle(theme: LattyTheme): TextStyle {
+  return {
+    fontSize: 15,
+    lineHeight: 24,
+    fontFamily: theme.typography.fontFamily,
+    color: theme.semantic.text.subtle
   };
 }
 
