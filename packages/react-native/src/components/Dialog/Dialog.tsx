@@ -1,20 +1,19 @@
-import { useMemo } from 'react';
-import { Modal, Pressable, View, Text } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Animated, Modal, Pressable, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
 import {
-  createBackdropStyle,
   createDialogPanelStyle,
   createDialogHeaderStyle,
-  createDialogHeadingStyle
+  createDialogHeadingStyle,
+  createDialogBodyStyle
 } from './Dialog.styles';
 import type { DialogProps } from './Dialog.types';
 
 /**
- * Renders a modal dialog overlay with heading, close button, and body content.
- * Uses React Native `Modal` for proper layering and back-button handling.
+ * Renders a modal dialog with backdrop, animated enter/exit, and optional close button.
  * @param props - Dialog configuration.
- * @returns Modal dialog element.
+ * @returns Styled dialog modal element.
  */
 export function Dialog({
   open = false,
@@ -28,16 +27,67 @@ export function Dialog({
   testID
 }: DialogProps) {
   const { theme } = useLatty();
+  const [visible, setVisible] = useState(open);
+  const anim = useRef(new Animated.Value(0)).current;
 
-  const backdropStyle = useMemo(() => createBackdropStyle(theme), [theme]);
+  useEffect(() => {
+    if (open) {
+      setVisible(true);
+      Animated.timing(anim, {
+        toValue: 1,
+        duration: 250,
+        useNativeDriver: true
+      }).start();
+    } else {
+      Animated.timing(anim, {
+        toValue: 0,
+        duration: 200,
+        useNativeDriver: true
+      }).start(({ finished }) => {
+        if (finished) setVisible(false);
+      });
+    }
+  }, [open, anim]);
+
   const panelStyle = useMemo(() => createDialogPanelStyle(size, theme), [size, theme]);
-  const headerStyle = useMemo(() => createDialogHeaderStyle(), []);
+  const headerStyle = useMemo(() => createDialogHeaderStyle(theme), [theme]);
   const headingStyle = useMemo(() => createDialogHeadingStyle(theme), [theme]);
+  const bodyStyle = useMemo(() => createDialogBodyStyle(theme), [theme]);
+
+  const handleBackdropPress = useCallback(() => {
+    if (closeOnBackdropPress) onClose?.();
+  }, [closeOnBackdropPress, onClose]);
+
+  const backdropOpacity = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 0.5]
+  });
+
+  const panelTranslateY = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [16, 0]
+  });
 
   return (
-    <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} testID={testID}>
-      <Pressable style={backdropStyle} onPress={closeOnBackdropPress ? onClose : undefined} accessibilityRole="none">
-        <Pressable style={[panelStyle, style]} onPress={undefined} accessibilityRole="none">
+    <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} testID={testID}>
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <Animated.View
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: '#000',
+            opacity: backdropOpacity
+          }}
+        />
+        <Pressable
+          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+          onPress={handleBackdropPress}
+          accessibilityRole="none"
+        />
+        <Animated.View style={[panelStyle, { opacity: anim, transform: [{ translateY: panelTranslateY }] }, style]}>
           {(heading || closeButton) && (
             <View style={headerStyle}>
               {heading ? <Text style={headingStyle}>{heading}</Text> : <View style={{ flex: 1 }} />}
@@ -48,9 +98,9 @@ export function Dialog({
               )}
             </View>
           )}
-          {children}
-        </Pressable>
-      </Pressable>
+          <View style={bodyStyle}>{children}</View>
+        </Animated.View>
+      </View>
     </Modal>
   );
 }

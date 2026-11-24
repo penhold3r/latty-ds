@@ -41,7 +41,7 @@ export function getBadgeColors(
 }
 
 const SIZE_MAP: Record<BadgeSize, { paddingH: number; paddingV: number; fontSize: number; lineHeight: number }> = {
-  sm: { paddingH: 6, paddingV: 1, fontSize: 10, lineHeight: 14 },
+  sm: { paddingH: 6, paddingV: 2, fontSize: 11, lineHeight: 14 },
   md: { paddingH: 8, paddingV: 2, fontSize: 12, lineHeight: 16 },
   lg: { paddingH: 10, paddingV: 3, fontSize: 14, lineHeight: 18 }
 };

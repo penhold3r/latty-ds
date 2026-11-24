@@ -33,6 +33,7 @@ export function mapAlign(align: CellAlign | undefined): TextStyle['textAlign'] {
  */
 export function createTableContainerStyle(theme: LattyTheme): ViewStyle {
   return {
+    width: '100%',
     borderRadius: theme.border.radius,
     overflow: 'hidden',
     backgroundColor: theme.semantic.bg.default
@@ -81,8 +82,9 @@ export function createHeaderCellStyle(
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    ...(width != null ? { width } : { flex: 1 }),
+    ...(width != null ? { width } : { width: 0, flexGrow: 1 }),
     ...(minWidth != null && { minWidth }),
+    overflow: 'hidden',
     ...(bordered && {
       borderRightWidth: 1,
       borderRightColor: theme.semantic.border.subtle
@@ -152,9 +154,11 @@ export function createDataCellStyle(
   return {
     paddingVertical: pad.v,
     paddingHorizontal: pad.h,
-    justifyContent: 'center',
-    ...(width != null ? { width } : { flex: 1 }),
+    flexDirection: 'row',
+    alignItems: 'center',
+    ...(width != null ? { width } : { width: 0, flexGrow: 1 }),
     ...(minWidth != null && { minWidth }),
+    overflow: 'hidden',
     ...(bordered && {
       borderRightWidth: 1,
       borderRightColor: theme.semantic.border.subtle
@@ -170,6 +174,7 @@ export function createDataCellStyle(
  */
 export function createCellTextStyle(align: CellAlign | undefined, theme: LattyTheme): TextStyle {
   return {
+    flex: 1,
     fontSize: 14,
     fontFamily: theme.typography.fontFamily,
     color: theme.semantic.text.default,

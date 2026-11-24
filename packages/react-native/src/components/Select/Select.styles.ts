@@ -141,7 +141,6 @@ export function createSelectListStyle(theme: LattyTheme): ViewStyle {
     borderRadius: theme.border.radius,
     paddingVertical: theme.spacing['2'],
     maxHeight: 320,
-    width: '85%',
     elevation: 6,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 3 },

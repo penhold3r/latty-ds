@@ -2,20 +2,6 @@ import type { TextStyle, ViewStyle } from 'react-native';
 import type { LattyTheme } from '../../tokens/theme';
 
 /**
- * Creates the dropdown menu overlay ViewStyle.
- * @param theme - Active Latty theme.
- * @returns Overlay backdrop style object.
- */
-export function createDropdownOverlayStyle(theme: LattyTheme): ViewStyle {
-  return {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: theme.semantic.bg.overlay
-  };
-}
-
-/**
  * Creates the dropdown menu panel ViewStyle.
  * @param theme - Active Latty theme.
  * @returns Menu panel style object.
@@ -25,8 +11,7 @@ export function createDropdownMenuStyle(theme: LattyTheme): ViewStyle {
     backgroundColor: theme.semantic.bg.surface,
     borderRadius: theme.border.radius,
     paddingVertical: theme.spacing['2'],
-    minWidth: 180,
-    maxWidth: 320,
+    maxHeight: 320,
     elevation: 6,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 3 },

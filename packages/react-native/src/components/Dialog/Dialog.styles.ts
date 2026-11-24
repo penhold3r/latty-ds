@@ -11,34 +11,19 @@ const WIDTH_MAP: Record<DialogSize, number | undefined> = {
 };
 
 /**
- * Returns the max-width for a given dialog size, or undefined for fullscreen.
- * @param size - Dialog size key.
- * @returns Max-width in pixels, or undefined.
+ * Returns the max width for a dialog size.
+ * @param size - Dialog size variant.
+ * @returns Width in pixels or undefined for fullscreen.
  */
 export function getDialogWidth(size: DialogSize): number | undefined {
   return WIDTH_MAP[size];
 }
 
 /**
- * Creates the backdrop overlay ViewStyle.
- * @param theme - Active Latty theme.
- * @returns Backdrop style object.
- */
-export function createBackdropStyle(theme: LattyTheme): ViewStyle {
-  return {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: theme.semantic.bg.overlay,
-    padding: theme.spacing['6']
-  };
-}
-
-/**
  * Creates the dialog panel ViewStyle.
- * @param size - Dialog size key.
+ * @param size - Dialog size variant.
  * @param theme - Active Latty theme.
- * @returns Dialog panel style object.
+ * @returns Panel style object.
  */
 export function createDialogPanelStyle(size: DialogSize, theme: LattyTheme): ViewStyle {
   const width = WIDTH_MAP[size];
@@ -47,8 +32,7 @@ export function createDialogPanelStyle(size: DialogSize, theme: LattyTheme): Vie
   return {
     backgroundColor: theme.semantic.bg.surface,
     borderRadius: isFullscreen ? 0 : theme.border.radius,
-    padding: theme.spacing['6'],
-    width: isFullscreen ? '100%' : '100%',
+    width: isFullscreen ? '100%' : '90%',
     maxWidth: width,
     ...(isFullscreen && { flex: 1 }),
     elevation: 8,
@@ -61,14 +45,17 @@ export function createDialogPanelStyle(size: DialogSize, theme: LattyTheme): Vie
 
 /**
  * Creates the dialog header ViewStyle.
- * @returns Header row style object.
+ * @param theme - Active Latty theme.
+ * @returns Header style object.
  */
-export function createDialogHeaderStyle(): ViewStyle {
+export function createDialogHeaderStyle(theme: LattyTheme): ViewStyle {
   return {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 16
+    padding: theme.spacing['5'],
+    borderBottomWidth: 1,
+    borderBottomColor: theme.semantic.border.default
   };
 }
 
@@ -84,5 +71,16 @@ export function createDialogHeadingStyle(theme: LattyTheme): TextStyle {
     fontFamily: theme.typography.fontFamily,
     color: theme.semantic.text.default,
     flex: 1
+  };
+}
+
+/**
+ * Creates the dialog body ViewStyle.
+ * @param theme - Active Latty theme.
+ * @returns Body style object.
+ */
+export function createDialogBodyStyle(theme: LattyTheme): ViewStyle {
+  return {
+    padding: theme.spacing['5']
   };
 }

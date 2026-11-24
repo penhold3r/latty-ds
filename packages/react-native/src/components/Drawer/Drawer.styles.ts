@@ -3,18 +3,6 @@ import type { LattyTheme } from '../../tokens/theme';
 import type { DrawerAnchor } from './Drawer.types';
 
 /**
- * Creates the drawer overlay backdrop ViewStyle.
- * @param theme - Active Latty theme.
- * @returns Overlay backdrop style object.
- */
-export function createDrawerOverlayStyle(theme: LattyTheme): ViewStyle {
-  return {
-    flex: 1,
-    backgroundColor: theme.semantic.bg.overlay
-  };
-}
-
-/**
  * Creates the drawer panel ViewStyle.
  * @param anchor - Edge the drawer slides in from.
  * @param width - Drawer width in pixels.

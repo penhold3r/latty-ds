@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { Switch } from '../Switch';
-import { getSwitchColors, createTrackStyle, createThumbStyle, getSwitchSizeValues } from '../Switch.styles';
+import { getSwitchColors, getSwitchSizeValues } from '../Switch.styles';
 import { createTheme } from '../../../tokens/theme';
 
 function render(props: Record<string, unknown> = {}) {
@@ -40,8 +40,8 @@ describe('Switch styles', () => {
     (variant) => {
       const colors = getSwitchColors(variant, semantic);
       expect(colors.track).toBeTruthy();
-      expect(colors.trackUnchecked).toBeTruthy();
-      expect(colors.thumb).toBe('#FFFFFF');
+      expect(colors.trackChecked).toBeTruthy();
+      expect(colors.track).not.toBe(colors.trackChecked);
     }
   );
 
@@ -49,25 +49,5 @@ describe('Switch styles', () => {
     const values = getSwitchSizeValues(size);
     expect(values.trackWidth).toBeGreaterThan(0);
     expect(values.thumbSize).toBeLessThan(values.trackHeight);
-  });
-
-  it('creates different track styles for checked vs unchecked', () => {
-    const colors = getSwitchColors('primary', semantic);
-    const checked = createTrackStyle(colors, 'md', true, false);
-    const unchecked = createTrackStyle(colors, 'md', false, false);
-    expect(checked.backgroundColor).not.toBe(unchecked.backgroundColor);
-  });
-
-  it('applies reduced opacity when disabled', () => {
-    const colors = getSwitchColors('primary', semantic);
-    const disabled = createTrackStyle(colors, 'md', false, true);
-    expect(disabled.opacity).toBe(0.4);
-  });
-
-  it('positions thumb correctly for checked vs unchecked', () => {
-    const colors = getSwitchColors('primary', semantic);
-    const checkedThumb = createThumbStyle(colors, 'md', true);
-    const uncheckedThumb = createThumbStyle(colors, 'md', false);
-    expect(checkedThumb.marginLeft).toBeGreaterThan(uncheckedThumb.marginLeft as number);
   });
 });

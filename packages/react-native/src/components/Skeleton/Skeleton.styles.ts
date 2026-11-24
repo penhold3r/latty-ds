@@ -38,7 +38,7 @@ export function createSkeletonStyle(
   return {
     width: w,
     height: h,
-    backgroundColor: theme.semantic.bg.subtle,
+    backgroundColor: theme.semantic.bg.overlay,
     borderRadius: shape === 'circle' ? w / 2 : shape === 'text' ? 4 : theme.border.radius,
     overflow: 'hidden'
   };

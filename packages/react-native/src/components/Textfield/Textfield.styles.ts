@@ -135,7 +135,7 @@ export function createInputRowStyle(
     flexDirection: 'row',
     alignItems: 'center',
     height: s.height,
-    paddingHorizontal: s.paddingHorizontal,
+    paddingHorizontal: focused ? s.paddingHorizontal - 1 : s.paddingHorizontal,
     borderRadius: theme.border.radius,
     borderWidth: focused ? 2 : 1,
     borderColor: focused ? colors.borderFocused : colors.border,

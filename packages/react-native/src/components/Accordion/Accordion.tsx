@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Pressable, View, Text } from 'react-native';
+import { useEffect, useMemo, useRef } from 'react';
+import { Animated, LayoutAnimation, Platform, Pressable, UIManager, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
 import {
@@ -10,8 +10,19 @@ import {
 } from './Accordion.styles';
 import type { AccordionProps } from './Accordion.types';
 
+if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+  UIManager.setLayoutAnimationEnabledExperimental(true);
+}
+
+const toggleAnimation = {
+  duration: 200,
+  update: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.scaleY },
+  create: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.opacity },
+  delete: { type: LayoutAnimation.Types.easeInEaseOut, property: LayoutAnimation.Properties.opacity }
+};
+
 /**
- * Renders a collapsible accordion panel with a header label and expandable body.
+ * Renders an expandable/collapsible content panel with animated transitions.
  * @param props - Accordion configuration.
  * @returns Styled accordion element.
  */
@@ -27,11 +38,24 @@ export function Accordion({
   testID
 }: AccordionProps) {
   const { theme } = useLatty();
+  const chevronAnim = useRef(new Animated.Value(open ? 1 : 0)).current;
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    LayoutAnimation.configureNext(toggleAnimation);
+    Animated.timing(chevronAnim, { toValue: open ? 1 : 0, duration: 200, useNativeDriver: true }).start();
+  }, [open, chevronAnim]);
 
   const containerStyle = useMemo(() => createAccordionContainerStyle(appearance, theme), [appearance, theme]);
   const headerStyle = useMemo(() => createAccordionHeaderStyle(disabled, theme), [disabled, theme]);
   const labelStyle = useMemo(() => createAccordionLabelStyle(theme), [theme]);
   const bodyStyle = useMemo(() => createAccordionBodyStyle(theme), [theme]);
+
+  const chevronRotation = chevronAnim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
 
   return (
     <View style={[containerStyle, style]} testID={testID}>
@@ -44,7 +68,9 @@ export function Accordion({
       >
         {iconStart && <LattyIcon name={iconStart} size={18} color={theme.semantic.text.muted} />}
         <Text style={labelStyle}>{label}</Text>
-        <LattyIcon name={open ? 'arrow-up' : 'arrow-down'} size={18} color={theme.semantic.text.muted} />
+        <Animated.View style={{ transform: [{ rotate: chevronRotation }] }}>
+          <LattyIcon name="caret-down" size={18} color={theme.semantic.text.muted} />
+        </Animated.View>
       </Pressable>
       {open && <View style={bodyStyle}>{children}</View>}
     </View>

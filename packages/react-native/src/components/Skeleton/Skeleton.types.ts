@@ -11,6 +11,8 @@ export interface SkeletonProps {
   width?: number;
   /** Explicit height in pixels. */
   height?: number;
+  /** Whether the skeleton pulses. Defaults to `true`. */
+  animated?: boolean;
   /** Additional style applied to the skeleton container. */
   style?: ViewStyle;
   /** Test identifier for end-to-end testing. */

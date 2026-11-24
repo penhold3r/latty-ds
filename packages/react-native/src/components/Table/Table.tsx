@@ -70,87 +70,89 @@ export function Table<T = Record<string, unknown>>({
 
   return (
     <View style={[containerStyle, style]} testID={testID}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <View>
-          {/* Header */}
-          <View style={headerRowStyle} accessibilityRole="none">
-            {columns.map((col, ci) => {
-              const cellStyle = createHeaderCellStyle(
-                density,
-                col.width,
-                col.minWidth,
-                bordered && ci < columns.length - 1,
-                theme
-              );
-              const labelStyle = createHeaderLabelStyle(col.align, theme);
-              const isActive = sort?.key === col.key;
-              const sortStyle = createSortIndicatorStyle(isActive, theme);
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ minWidth: '100%', flexDirection: 'column' }}
+      >
+        {/* Header */}
+        <View style={headerRowStyle} accessibilityRole="none">
+          {columns.map((col, ci) => {
+            const cellStyle = createHeaderCellStyle(
+              density,
+              col.width,
+              col.minWidth,
+              bordered && ci < columns.length - 1,
+              theme
+            );
+            const labelStyle = createHeaderLabelStyle(col.align, theme);
+            const isActive = sort?.key === col.key;
+            const sortStyle = createSortIndicatorStyle(isActive, theme);
 
+            return (
+              <Pressable
+                key={col.key}
+                style={cellStyle}
+                onPress={col.sortable ? () => handleSort(col) : undefined}
+                disabled={!col.sortable}
+                accessibilityRole={col.sortable ? 'button' : 'none'}
+                accessibilityLabel={col.sortable ? `Sort by ${col.label}` : col.label}
+              >
+                <Text style={labelStyle}>{col.label}</Text>
+                {col.sortable && (
+                  <Text style={sortStyle}>{isActive ? (sort!.direction === 'asc' ? '▲' : '▼') : '⇅'}</Text>
+                )}
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Body */}
+        {data.length === 0 && !loading ? (
+          <View style={emptyContainerStyle}>
+            <Text style={emptyTextStyle}>{emptyMessage}</Text>
+          </View>
+        ) : (
+          data.map((row, ri) => {
+            const key = extractKey(row, ri, rowKey);
+            const rowStyle = createDataRowStyle(ri, striped, bordered, theme);
+            const rowContent = (
+              <View style={rowStyle} key={key}>
+                {columns.map((col, ci) => {
+                  const cellStyle = createDataCellStyle(
+                    density,
+                    col.width,
+                    col.minWidth,
+                    bordered && ci < columns.length - 1,
+                    theme
+                  );
+                  const textStyle = createCellTextStyle(col.align, theme);
+                  const value = (row as Record<string, unknown>)[col.key];
+
+                  return (
+                    <View key={col.key} style={cellStyle}>
+                      {col.renderCell ? (
+                        col.renderCell(value, row, ri)
+                      ) : (
+                        <Text style={textStyle}>{value != null ? String(value) : ''}</Text>
+                      )}
+                    </View>
+                  );
+                })}
+              </View>
+            );
+
+            if (onRowPress) {
               return (
-                <Pressable
-                  key={col.key}
-                  style={cellStyle}
-                  onPress={col.sortable ? () => handleSort(col) : undefined}
-                  disabled={!col.sortable}
-                  accessibilityRole={col.sortable ? 'button' : 'none'}
-                  accessibilityLabel={col.sortable ? `Sort by ${col.label}` : col.label}
-                >
-                  <Text style={labelStyle}>{col.label}</Text>
-                  {col.sortable && (
-                    <Text style={sortStyle}>{isActive ? (sort!.direction === 'asc' ? '▲' : '▼') : '⇅'}</Text>
-                  )}
+                <Pressable key={key} onPress={() => onRowPress(row, ri)} accessibilityRole="button">
+                  {rowContent}
                 </Pressable>
               );
-            })}
-          </View>
+            }
 
-          {/* Body */}
-          {data.length === 0 && !loading ? (
-            <View style={emptyContainerStyle}>
-              <Text style={emptyTextStyle}>{emptyMessage}</Text>
-            </View>
-          ) : (
-            data.map((row, ri) => {
-              const key = extractKey(row, ri, rowKey);
-              const rowStyle = createDataRowStyle(ri, striped, bordered, theme);
-              const rowContent = (
-                <View style={rowStyle} key={key}>
-                  {columns.map((col, ci) => {
-                    const cellStyle = createDataCellStyle(
-                      density,
-                      col.width,
-                      col.minWidth,
-                      bordered && ci < columns.length - 1,
-                      theme
-                    );
-                    const textStyle = createCellTextStyle(col.align, theme);
-                    const value = (row as Record<string, unknown>)[col.key];
-
-                    return (
-                      <View key={col.key} style={cellStyle}>
-                        {col.renderCell ? (
-                          col.renderCell(value, row, ri)
-                        ) : (
-                          <Text style={textStyle}>{value != null ? String(value) : ''}</Text>
-                        )}
-                      </View>
-                    );
-                  })}
-                </View>
-              );
-
-              if (onRowPress) {
-                return (
-                  <Pressable key={key} onPress={() => onRowPress(row, ri)} accessibilityRole="button">
-                    {rowContent}
-                  </Pressable>
-                );
-              }
-
-              return rowContent;
-            })
-          )}
-        </View>
+            return rowContent;
+          })
+        )}
       </ScrollView>
 
       {loading && (

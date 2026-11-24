@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo } from 'react';
-import { Pressable, ScrollView, Text } from 'react-native';
+import { Platform, Pressable, ScrollView, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
 import { getTabSizeValues, createTabBarStyle, createTabStyle, createTabLabelStyle } from './Tab.styles';
@@ -80,8 +80,12 @@ export function Tab({ value, label, icon, disabled = false, style, testID }: Tab
     if (!disabled) group?.onValueChange?.(value);
   }, [disabled, value, group]);
 
+  const isPills = appearance === 'pills';
+  const needsRemount = isPills && Platform.OS === 'android';
+
   return (
     <Pressable
+      key={needsRemount ? (active ? 'active' : 'inactive') : undefined}
       onPress={handlePress}
       disabled={disabled}
       style={[tabStyle, style]}
