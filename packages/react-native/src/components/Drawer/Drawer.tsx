@@ -1,17 +1,31 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Modal, Pressable, View, Text } from 'react-native';
+import { Animated, Modal, Platform, Pressable, StatusBar, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
 import {
   createDrawerPanelStyle,
   createDrawerHeaderStyle,
   createDrawerLabelStyle,
-  createDrawerBodyStyle
+  createDrawerBodyStyle,
+  createDrawerHandleStyle
 } from './Drawer.styles';
 import type { DrawerProps } from './Drawer.types';
 
+const DEFAULT_SIZE = 300;
+
 /**
- * Renders a slide-in panel overlay from the screen edge.
+ * Returns the top safe-area inset for the status bar.
+ * @returns Top inset in pixels.
+ */
+function getTopInset(): number {
+  if (Platform.OS === 'android') {
+    return StatusBar.currentHeight ?? 0;
+  }
+  return 44;
+}
+
+/**
+ * Renders a slide-in panel overlay from any screen edge.
  * @param props - Drawer configuration.
  * @returns Styled drawer modal element.
  */
@@ -19,7 +33,7 @@ export function Drawer({
   open = false,
   onClose,
   anchor = 'start',
-  width = 300,
+  size = DEFAULT_SIZE,
   label,
   closeButton = true,
   children,
@@ -29,30 +43,36 @@ export function Drawer({
   const { theme } = useLatty();
   const [visible, setVisible] = useState(open);
   const anim = useRef(new Animated.Value(0)).current;
+  const isHorizontal = anchor === 'start' || anchor === 'end';
+  const topInset = anchor === 'bottom' ? 0 : getTopInset();
 
   useEffect(() => {
     if (open) {
       setVisible(true);
       Animated.timing(anim, {
         toValue: 1,
-        duration: 300,
+        duration: theme.duration.slow,
         useNativeDriver: true
       }).start();
     } else {
       Animated.timing(anim, {
         toValue: 0,
-        duration: 250,
+        duration: theme.duration.moderate,
         useNativeDriver: true
       }).start(({ finished }) => {
         if (finished) setVisible(false);
       });
     }
-  }, [open, anim]);
+  }, [open, anim, theme.duration.slow, theme.duration.moderate]);
 
-  const panelStyle = useMemo(() => createDrawerPanelStyle(anchor, width, theme), [anchor, width, theme]);
+  const panelStyle = useMemo(
+    () => createDrawerPanelStyle(anchor, size, topInset, theme),
+    [anchor, size, topInset, theme]
+  );
   const headerStyle = useMemo(() => createDrawerHeaderStyle(theme), [theme]);
   const labelStyle = useMemo(() => createDrawerLabelStyle(theme), [theme]);
   const bodyStyle = useMemo(() => createDrawerBodyStyle(theme), [theme]);
+  const handleStyle = useMemo(() => createDrawerHandleStyle(theme), [theme]);
 
   const handleOverlayPress = useCallback(() => {
     onClose?.();
@@ -60,14 +80,24 @@ export function Drawer({
 
   const backdropOpacity = anim.interpolate({
     inputRange: [0, 1],
-    outputRange: [0, 0.5]
+    outputRange: [0, 0.45]
   });
 
-  const slideFrom = anchor === 'start' ? -width : width;
-  const translateX = anim.interpolate({
-    inputRange: [0, 1],
-    outputRange: [slideFrom, 0]
-  });
+  const getTransform = () => {
+    if (isHorizontal) {
+      const slideFrom = anchor === 'start' ? -size : size;
+      return { translateX: anim.interpolate({ inputRange: [0, 1], outputRange: [slideFrom, 0] }) };
+    }
+    const panelHeight = anchor === 'top' ? size + topInset : size;
+    const slideFrom = anchor === 'top' ? -panelHeight : panelHeight;
+    return { translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [slideFrom, 0] }) };
+  };
+
+  const transform = getTransform();
+  const transformStyle =
+    'translateX' in transform
+      ? { transform: [{ translateX: transform.translateX }] }
+      : { transform: [{ translateY: transform.translateY }] };
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} testID={testID}>
@@ -88,7 +118,8 @@ export function Drawer({
           onPress={handleOverlayPress}
           accessibilityRole="none"
         />
-        <Animated.View style={[panelStyle, { transform: [{ translateX }] }, style]}>
+        <Animated.View style={[panelStyle, transformStyle, style]}>
+          {anchor === 'bottom' && <View style={handleStyle} />}
           {(label || closeButton) && (
             <View style={headerStyle}>
               {label ? <Text style={labelStyle}>{label}</Text> : <View style={{ flex: 1 }} />}

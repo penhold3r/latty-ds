@@ -1,7 +1,7 @@
 import type { ViewStyle } from 'react-native';
 
 /** Edge the drawer slides in from. */
-export type DrawerAnchor = 'start' | 'end';
+export type DrawerAnchor = 'start' | 'end' | 'top' | 'bottom';
 
 /** Props for the {@link Drawer} component. */
 export interface DrawerProps {
@@ -11,8 +11,8 @@ export interface DrawerProps {
   onClose?: () => void;
   /** Edge to slide in from. Defaults to `"start"` (left in LTR). */
   anchor?: DrawerAnchor;
-  /** Width of the drawer panel in pixels. Defaults to `300`. */
-  width?: number;
+  /** Panel size in pixels — width for start/end, height for top/bottom. Defaults to `300`. */
+  size?: number;
   /** Header label displayed at the top of the drawer. */
   label?: string;
   /** Whether to show a close button. Defaults to `true`. */
