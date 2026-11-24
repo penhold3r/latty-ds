@@ -13,8 +13,6 @@ interface CheckboxColors {
 
 interface CheckboxSizeValues {
   box: number;
-  borderRadius: number;
-  checkStroke: number;
   fontSize: number;
   lineHeight: number;
   minHeight: number;
@@ -25,14 +23,14 @@ interface CheckboxSizeValues {
 const SIZE_MAP: Record<CheckboxSize, CheckboxSizeValues> =
   Platform.OS === 'ios'
     ? {
-        sm: { box: 18, borderRadius: 4, checkStroke: 2, fontSize: 15, lineHeight: 20, minHeight: 36 },
-        md: { box: 22, borderRadius: 5, checkStroke: 2.5, fontSize: 17, lineHeight: 22, minHeight: 44 },
-        lg: { box: 26, borderRadius: 6, checkStroke: 3, fontSize: 17, lineHeight: 22, minHeight: 44 }
+        sm: { box: 18, fontSize: 15, lineHeight: 20, minHeight: 36 },
+        md: { box: 22, fontSize: 17, lineHeight: 22, minHeight: 44 },
+        lg: { box: 26, fontSize: 17, lineHeight: 22, minHeight: 44 }
       }
     : {
-        sm: { box: 18, borderRadius: 4, checkStroke: 2, fontSize: 14, lineHeight: 20, minHeight: 40 },
-        md: { box: 22, borderRadius: 5, checkStroke: 2.5, fontSize: 16, lineHeight: 24, minHeight: 48 },
-        lg: { box: 26, borderRadius: 6, checkStroke: 3, fontSize: 16, lineHeight: 24, minHeight: 48 }
+        sm: { box: 18, fontSize: 14, lineHeight: 20, minHeight: 40 },
+        md: { box: 22, fontSize: 16, lineHeight: 24, minHeight: 48 },
+        lg: { box: 26, fontSize: 16, lineHeight: 24, minHeight: 48 }
       };
 
 /**
@@ -68,19 +66,21 @@ export function getCheckboxSizeValues(size: CheckboxSize) {
  * @param size - Checkbox size key.
  * @param checked - Whether the checkbox is checked or indeterminate.
  * @param disabled - Whether the checkbox is disabled.
+ * @param theme - Active Latty theme.
  * @returns Checkbox box style object.
  */
 export function createBoxStyle(
   colors: CheckboxColors,
   size: CheckboxSize,
   checked: boolean,
-  disabled: boolean
+  disabled: boolean,
+  theme: LattyTheme
 ): ViewStyle {
   const s = SIZE_MAP[size];
   return {
     width: s.box,
     height: s.box,
-    borderRadius: s.borderRadius,
+    borderRadius: theme.border.radius * 0.5,
     backgroundColor: checked ? colors.bg : colors.bgUnchecked,
     borderWidth: 2,
     borderColor: checked ? colors.bg : colors.borderUnchecked,

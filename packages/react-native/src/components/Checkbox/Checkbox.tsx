@@ -36,8 +36,8 @@ export function Checkbox({
   const isChecked = indeterminate || checked;
   const rootStyle = useMemo(() => createCheckboxRootStyle(labelPosition, size), [labelPosition, size]);
   const boxStyle = useMemo(
-    () => createBoxStyle(colors, size, isChecked, disabled),
-    [colors, size, isChecked, disabled]
+    () => createBoxStyle(colors, size, isChecked, disabled, theme),
+    [colors, size, isChecked, disabled, theme]
   );
   const labelStyle = useMemo(
     () => (label ? createCheckboxLabelStyle(size, disabled, theme) : undefined),
@@ -48,7 +48,7 @@ export function Checkbox({
     if (!disabled) onCheckedChange?.(!checked);
   }, [disabled, checked, onCheckedChange]);
 
-  const iconSize = sizeValues.box * 0.65;
+  const iconSize = sizeValues.box - 4;
 
   return (
     <Pressable
@@ -63,12 +63,12 @@ export function Checkbox({
         {isChecked && (
           <Svg width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none">
             {indeterminate ? (
-              <Path d="M5 12H19" stroke={colors.check} strokeWidth={sizeValues.checkStroke} strokeLinecap="round" />
+              <Path d="M4 12H20" stroke={colors.check} strokeWidth={2} strokeLinecap="round" />
             ) : (
               <Path
                 d="M4 12L10 18L20 6"
                 stroke={colors.check}
-                strokeWidth={sizeValues.checkStroke}
+                strokeWidth={2}
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
