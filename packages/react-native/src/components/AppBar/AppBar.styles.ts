@@ -58,6 +58,7 @@ export function getAppBarColors(background: AppBarBackground, theme: LattyTheme)
  * @param colors - Resolved app bar colors.
  * @param bordered - Whether to show a bottom border.
  * @param elevated - Whether to show elevation shadow.
+ * @param topInset - Safe area top inset for the status bar.
  * @param theme - Active Latty theme.
  * @returns App bar container style object.
  */
@@ -66,13 +67,15 @@ export function createAppBarContainerStyle(
   colors: AppBarColors,
   bordered: boolean,
   elevated: boolean,
+  topInset: number,
   theme: LattyTheme
 ): ViewStyle {
   const s = SIZE_MAP[size];
   return {
     flexDirection: 'row',
     alignItems: 'center',
-    height: s.height,
+    height: s.height + topInset,
+    paddingTop: topInset,
     paddingHorizontal: s.paddingH,
     backgroundColor: colors.bg,
     gap: theme.spacing['3'],

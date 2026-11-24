@@ -1,8 +1,17 @@
 import { useMemo } from 'react';
-import { View, Text } from 'react-native';
+import { Platform, StatusBar, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { getAppBarColors, createAppBarContainerStyle, createAppBarTitleStyle } from './AppBar.styles';
 import type { AppBarProps } from './AppBar.types';
+
+/**
+ * Returns the top safe-area inset for the status bar.
+ * @returns Top inset in pixels.
+ */
+function getTopInset(): number {
+  if (Platform.OS === 'android') return StatusBar.currentHeight ?? 0;
+  return 44;
+}
 
 /**
  * Renders a top app bar with title, leading, and trailing content.
@@ -25,10 +34,11 @@ export function AppBar({
 }: AppBarProps) {
   const { theme } = useLatty();
 
+  const topInset = getTopInset();
   const colors = useMemo(() => getAppBarColors(background, theme), [background, theme]);
   const containerStyle = useMemo(
-    () => createAppBarContainerStyle(size, colors, bordered, elevated, theme),
-    [size, colors, bordered, elevated, theme]
+    () => createAppBarContainerStyle(size, colors, bordered, elevated, topInset, theme),
+    [size, colors, bordered, elevated, topInset, theme]
   );
   const titleStyle = useMemo(
     () => createAppBarTitleStyle(size, colors, centerTitle, theme),
