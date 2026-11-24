@@ -72,25 +72,122 @@ describe('Table', () => {
     expect(html).toContain('ActivityIndicator');
   });
 
-  it('renders sort indicator on sortable columns', () => {
+  it('renders ascending sort SVG path on active asc column', () => {
     const sortableColumns = [{ key: 'name', label: 'Name', sortable: true }];
     const html = render({ columns: sortableColumns, data, sort: { key: 'name', direction: 'asc' } });
-    expect(html).toContain('▲');
+    expect(html).toContain('M12 20V4');
   });
 
-  it('renders desc sort indicator', () => {
+  it('renders descending sort SVG path on active desc column', () => {
     const sortableColumns = [{ key: 'name', label: 'Name', sortable: true }];
     const html = render({ columns: sortableColumns, data, sort: { key: 'name', direction: 'desc' } });
-    expect(html).toContain('▼');
+    expect(html).toContain('M12 4V20');
   });
 
-  it('renders unsorted indicator on inactive sortable column', () => {
+  it('renders ascending SVG path on inactive sortable column', () => {
     const sortableColumns = [
       { key: 'name', label: 'Name', sortable: true },
       { key: 'age', label: 'Age', sortable: true }
     ];
     const html = render({ columns: sortableColumns, data, sort: { key: 'name', direction: 'asc' } });
-    expect(html).toContain('⇅');
+    const paths = [...html.matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
+    expect(paths).toHaveLength(2);
+    expect(paths[1]).toContain('M12 20V4');
+  });
+
+  it('uses primary color for active sort icon', () => {
+    const sortableColumns = [{ key: 'name', label: 'Name', sortable: true }];
+    const html = render({ columns: sortableColumns, data, sort: { key: 'name', direction: 'asc' } });
+    const theme = createTheme().light;
+    expect(html).toContain(`stroke="${theme.semantic.interactive.primaryBg}"`);
+  });
+
+  it('uses muted color for inactive sort icon', () => {
+    const sortableColumns = [
+      { key: 'name', label: 'Name', sortable: true },
+      { key: 'age', label: 'Age', sortable: true }
+    ];
+    const html = render({ columns: sortableColumns, data, sort: { key: 'name', direction: 'asc' } });
+    const theme = createTheme().light;
+    expect(html).toContain(`stroke="${theme.semantic.text.muted}"`);
+  });
+
+  it('sorts data ascending by string column', () => {
+    const sortableColumns: TableColumn<Person>[] = [{ key: 'name', label: 'Name', sortable: true }];
+    const unsorted: Person[] = [
+      { name: 'Carol', age: 35, city: 'Chicago' },
+      { name: 'Alice', age: 30, city: 'NYC' },
+      { name: 'Bob', age: 25, city: 'LA' }
+    ];
+    const html = render({ columns: sortableColumns, data: unsorted, sort: { key: 'name', direction: 'asc' } });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(cells).toEqual(['Alice', 'Bob', 'Carol']);
+  });
+
+  it('sorts data descending by string column', () => {
+    const sortableColumns: TableColumn<Person>[] = [{ key: 'name', label: 'Name', sortable: true }];
+    const unsorted: Person[] = [
+      { name: 'Alice', age: 30, city: 'NYC' },
+      { name: 'Carol', age: 35, city: 'Chicago' },
+      { name: 'Bob', age: 25, city: 'LA' }
+    ];
+    const html = render({ columns: sortableColumns, data: unsorted, sort: { key: 'name', direction: 'desc' } });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(cells).toEqual(['Carol', 'Bob', 'Alice']);
+  });
+
+  it('sorts data ascending by numeric column', () => {
+    const sortableColumns: TableColumn<Person>[] = [{ key: 'age', label: 'Age', sortable: true }];
+    const unsorted: Person[] = [
+      { name: 'Carol', age: 35, city: 'Chicago' },
+      { name: 'Bob', age: 25, city: 'LA' },
+      { name: 'Alice', age: 30, city: 'NYC' }
+    ];
+    const html = render({ columns: sortableColumns, data: unsorted, sort: { key: 'age', direction: 'asc' } });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]+)</g)].map((m) => Number(m[1]));
+    expect(cells).toEqual([25, 30, 35]);
+  });
+
+  it('sorts data descending by numeric column', () => {
+    const sortableColumns: TableColumn<Person>[] = [{ key: 'age', label: 'Age', sortable: true }];
+    const unsorted: Person[] = [
+      { name: 'Carol', age: 35, city: 'Chicago' },
+      { name: 'Bob', age: 25, city: 'LA' },
+      { name: 'Alice', age: 30, city: 'NYC' }
+    ];
+    const html = render({ columns: sortableColumns, data: unsorted, sort: { key: 'age', direction: 'desc' } });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]+)</g)].map((m) => Number(m[1]));
+    expect(cells).toEqual([35, 30, 25]);
+  });
+
+  it('does not sort when no sort state provided', () => {
+    const sortableColumns: TableColumn<Person>[] = [{ key: 'name', label: 'Name', sortable: true }];
+    const unsorted: Person[] = [
+      { name: 'Carol', age: 35, city: 'Chicago' },
+      { name: 'Alice', age: 30, city: 'NYC' },
+      { name: 'Bob', age: 25, city: 'LA' }
+    ];
+    const html = render({ columns: sortableColumns, data: unsorted });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]+)</g)].map((m) => m[1]);
+    expect(cells).toEqual(['Carol', 'Alice', 'Bob']);
+  });
+
+  it('sorts null values last', () => {
+    interface NullablePerson {
+      name: string | null;
+      age: number;
+    }
+    const cols: TableColumn<NullablePerson>[] = [{ key: 'name', label: 'Name', sortable: true }];
+    const rows: NullablePerson[] = [
+      { name: null, age: 1 },
+      { name: 'Alice', age: 2 },
+      { name: 'Bob', age: 3 }
+    ];
+    const html = render({ columns: cols, data: rows, sort: { key: 'name', direction: 'asc' } });
+    const cells = [...html.matchAll(/font-size:14px[^>]*>([^<]*)</g)].map((m) => m[1]);
+    expect(cells[0]).toBe('Alice');
+    expect(cells[1]).toBe('Bob');
+    expect(cells[2]).toBe('');
   });
 
   it('renders custom cell content', () => {
