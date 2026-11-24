@@ -67,7 +67,7 @@ describe('Tab styles', () => {
 
   it('applies pill shape for pills appearance', () => {
     const tab = createTabStyle('md', true, 'pills', false, theme);
-    expect(tab.borderRadius).toBe(20);
+    expect(tab.borderRadius).toBe(theme.border.radius);
     expect(tab.backgroundColor).toBeTruthy();
   });
 

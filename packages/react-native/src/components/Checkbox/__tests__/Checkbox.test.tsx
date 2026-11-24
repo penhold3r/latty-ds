@@ -55,21 +55,23 @@ describe('Checkbox styles', () => {
   it.each(['sm', 'md', 'lg'] as const)('returns size values for %s', (size) => {
     const values = getCheckboxSizeValues(size);
     expect(values.box).toBeGreaterThan(0);
-    expect(values.borderRadius).toBeGreaterThan(0);
+    expect(values.fontSize).toBeGreaterThan(0);
   });
 
   it('creates different box styles for checked vs unchecked', () => {
     const colors = getCheckboxColors('primary', semantic);
-    const checked = createBoxStyle(colors, 'md', true, false);
-    const unchecked = createBoxStyle(colors, 'md', false, false);
+    const theme = themes.light;
+    const checked = createBoxStyle(colors, 'md', true, false, theme);
+    const unchecked = createBoxStyle(colors, 'md', false, false, theme);
     expect(checked.backgroundColor).not.toBe(unchecked.backgroundColor);
-    expect(checked.borderWidth).toBe(0);
-    expect(unchecked.borderWidth).toBe(1.5);
+    expect(checked.borderColor).toBe(colors.bg);
+    expect(unchecked.borderColor).toBe(colors.borderUnchecked);
   });
 
   it('applies reduced opacity when disabled', () => {
     const colors = getCheckboxColors('primary', semantic);
-    const disabled = createBoxStyle(colors, 'md', false, true);
-    expect(disabled.opacity).toBe(0.4);
+    const theme = themes.light;
+    const disabled = createBoxStyle(colors, 'md', false, true, theme);
+    expect(disabled.opacity).toBe(0.6);
   });
 });

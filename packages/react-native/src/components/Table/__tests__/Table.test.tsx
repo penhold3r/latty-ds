@@ -271,7 +271,7 @@ describe('Table styles', () => {
 
   it('uses flex when no width', () => {
     const style = createDataCellStyle('normal', undefined, undefined, false, theme);
-    expect(style.flex).toBe(1);
+    expect(style.flexGrow).toBe(1);
   });
 
   it('applies minWidth', () => {

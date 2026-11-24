@@ -83,7 +83,7 @@ describe('Radio styles', () => {
   it('applies reduced opacity when disabled', () => {
     const colors = getRadioColors('primary', semantic);
     const disabled = createOuterRingStyle(colors, 'md', false, true);
-    expect(disabled.opacity).toBe(0.4);
+    expect(disabled.opacity).toBe(0.6);
   });
 
   it('creates a circular dot style', () => {

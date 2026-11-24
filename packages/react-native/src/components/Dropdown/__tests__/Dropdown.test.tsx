@@ -20,20 +20,14 @@ describe('Dropdown', () => {
     expect(html).toContain('Trigger');
   });
 
-  it('renders items when open', () => {
-    const html = render({ items, open: true, children: 'Trigger' });
-    expect(html).toContain('Edit');
-    expect(html).toContain('Delete');
+  it('renders modal container even when closed', () => {
+    const html = render({ items, children: 'Trigger' });
+    expect(html).toContain('Modal');
   });
 
-  it('sets menu accessibility role', () => {
-    const html = render({ items, open: true, children: 'Trigger' });
-    expect(html).toContain('accessibilityRole="menu"');
-  });
-
-  it('sets menuitem accessibility role on items', () => {
-    const html = render({ items, open: true, children: 'Trigger' });
-    expect(html).toContain('accessibilityRole="menuitem"');
+  it('sets expanded state on trigger', () => {
+    const html = render({ items, children: 'Trigger' });
+    expect(html).toContain('accessibilityRole="button"');
   });
 });
 

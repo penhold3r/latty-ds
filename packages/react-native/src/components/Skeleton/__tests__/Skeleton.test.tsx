@@ -47,8 +47,8 @@ describe('Skeleton styles', () => {
     expect(style.borderRadius).toBe(theme.border.radius);
   });
 
-  it('uses subtle background color', () => {
+  it('uses overlay background color', () => {
     const style = createSkeletonStyle('rect', undefined, undefined, theme);
-    expect(style.backgroundColor).toBe(theme.semantic.bg.subtle);
+    expect(style.backgroundColor).toBe(theme.semantic.bg.overlay);
   });
 });

@@ -37,7 +37,7 @@ describe('Accordion', () => {
 
   it('renders with disabled opacity', () => {
     const html = render({ label: 'Section', disabled: true, children: 'Body' });
-    expect(html).toContain('opacity:0.4');
+    expect(html).toContain('opacity:0.6');
   });
 });
 
@@ -47,19 +47,18 @@ describe('Accordion styles', () => {
 
   it('applies filled background', () => {
     const style = createAccordionContainerStyle('filled', theme);
-    expect(style.backgroundColor).toBe(theme.semantic.bg.subtle);
-    expect(style.borderWidth).toBeUndefined();
+    expect(style.backgroundColor).toBe(theme.semantic.bg.surface);
   });
 
   it('applies outlined border', () => {
     const style = createAccordionContainerStyle('outlined', theme);
     expect(style.borderWidth).toBe(1);
-    expect(style.backgroundColor).toBeUndefined();
+    expect(style.backgroundColor).toBe('transparent');
   });
 
   it('applies no decoration for clean', () => {
     const style = createAccordionContainerStyle('clean', theme);
-    expect(style.backgroundColor).toBeUndefined();
+    expect(style.backgroundColor).toBe('transparent');
     expect(style.borderWidth).toBeUndefined();
   });
 });

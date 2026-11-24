@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { Drawer } from '../Drawer';
-import { createDrawerPanelStyle, createDrawerOverlayStyle } from '../Drawer.styles';
+import { createDrawerPanelStyle } from '../Drawer.styles';
 import { createTheme } from '../../../tokens/theme';
 
 function render(props: Record<string, unknown>) {
@@ -41,29 +41,24 @@ describe('Drawer styles', () => {
   const theme = themes.light;
 
   it('positions panel on left for start anchor', () => {
-    const style = createDrawerPanelStyle('start', 300, theme);
+    const style = createDrawerPanelStyle('start', 300, 0, theme);
     expect(style.left).toBe(0);
     expect(style.right).toBeUndefined();
   });
 
   it('positions panel on right for end anchor', () => {
-    const style = createDrawerPanelStyle('end', 300, theme);
+    const style = createDrawerPanelStyle('end', 300, 0, theme);
     expect(style.right).toBe(0);
     expect(style.left).toBeUndefined();
   });
 
   it('applies custom width', () => {
-    const style = createDrawerPanelStyle('start', 250, theme);
+    const style = createDrawerPanelStyle('start', 250, 0, theme);
     expect(style.width).toBe(250);
   });
 
   it('applies surface background to panel', () => {
-    const style = createDrawerPanelStyle('start', 300, theme);
+    const style = createDrawerPanelStyle('start', 300, 0, theme);
     expect(style.backgroundColor).toBe(theme.semantic.bg.surface);
-  });
-
-  it('applies overlay background', () => {
-    const style = createDrawerOverlayStyle(theme);
-    expect(style.backgroundColor).toBe(theme.semantic.bg.overlay);
   });
 });

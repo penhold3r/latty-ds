@@ -2,7 +2,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { Dialog } from '../Dialog';
-import { createDialogPanelStyle, createBackdropStyle, getDialogWidth } from '../Dialog.styles';
+import { createDialogPanelStyle, getDialogWidth } from '../Dialog.styles';
 import { createTheme } from '../../../tokens/theme';
 
 function render(props: Record<string, unknown>) {
@@ -47,11 +47,6 @@ describe('Dialog styles', () => {
 
   it('returns undefined width for fullscreen', () => {
     expect(getDialogWidth('fullscreen')).toBeUndefined();
-  });
-
-  it('applies overlay background to backdrop', () => {
-    const backdrop = createBackdropStyle(theme);
-    expect(backdrop.backgroundColor).toBe(theme.semantic.bg.overlay);
   });
 
   it('applies surface background to panel', () => {

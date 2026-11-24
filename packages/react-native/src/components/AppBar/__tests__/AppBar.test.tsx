@@ -70,19 +70,19 @@ describe('AppBar styles', () => {
 
   it('applies border when bordered and surface', () => {
     const colors = getAppBarColors('surface', theme);
-    const style = createAppBarContainerStyle('md', colors, true, false, theme);
+    const style = createAppBarContainerStyle('md', colors, true, false, 0, theme);
     expect(style.borderBottomWidth).toBe(1);
   });
 
   it('skips border for primary background', () => {
     const colors = getAppBarColors('primary', theme);
-    const style = createAppBarContainerStyle('md', colors, true, false, theme);
+    const style = createAppBarContainerStyle('md', colors, true, false, 0, theme);
     expect(style.borderBottomWidth).toBeUndefined();
   });
 
   it('applies elevation when elevated', () => {
     const colors = getAppBarColors('surface', theme);
-    const style = createAppBarContainerStyle('md', colors, false, true, theme);
+    const style = createAppBarContainerStyle('md', colors, false, true, 0, theme);
     expect(style.elevation).toBe(4);
   });
 
