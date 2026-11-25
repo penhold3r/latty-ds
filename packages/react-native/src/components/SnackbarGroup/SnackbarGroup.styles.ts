@@ -1,18 +1,20 @@
 import type { ViewStyle } from 'react-native';
+import type { LattyTheme } from '../../tokens/theme';
 
 /**
  * Creates the snackbar group container ViewStyle.
- * Positioned at the bottom of the screen with a gap between entries.
- * @returns Container style object.
+ * @param theme - Active Latty theme.
+ * @returns Container style positioned at the bottom of the screen.
  */
-export function createSnackbarGroupContainerStyle(): ViewStyle {
+export function createSnackbarGroupContainerStyle(theme: LattyTheme): ViewStyle {
   return {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
-    paddingHorizontal: 16,
-    paddingBottom: 16,
-    gap: 8
+    alignItems: 'center',
+    paddingHorizontal: theme.spacing['4'],
+    paddingBottom: theme.spacing['6'],
+    gap: theme.spacing['2']
   };
 }

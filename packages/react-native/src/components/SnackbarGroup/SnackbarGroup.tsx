@@ -1,19 +1,66 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { View } from 'react-native';
+import { Animated, View } from 'react-native';
+import { useLatty } from '../../provider/LattyProvider';
 import { Snackbar } from '../Snackbar';
 import { createSnackbarGroupContainerStyle } from './SnackbarGroup.styles';
-import type { SnackbarGroupProps } from './SnackbarGroup.types';
+import type { SnackbarGroupProps, SnackbarEntry } from './SnackbarGroup.types';
 
 const DEFAULT_DURATION = 4000;
+const SLIDE_DISTANCE = 8;
 
 /**
- * Manages a queue of snackbar notifications, showing up to `maxVisible`
- * at a time with auto-dismiss support.
+ * Wraps a Snackbar with a fade+slide-up enter animation.
+ * @param props - Entry data, dismiss callback, and animation duration.
+ * @returns Animated snackbar element.
+ */
+function AnimatedEntry({
+  entry,
+  onDismiss,
+  duration
+}: {
+  entry: SnackbarEntry;
+  onDismiss: (key: string) => void;
+  duration: number;
+}) {
+  const anim = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    Animated.timing(anim, {
+      toValue: 1,
+      duration,
+      useNativeDriver: true
+    }).start();
+  }, [anim, duration]);
+
+  const translateY = anim.interpolate({
+    inputRange: [0, 1],
+    outputRange: [SLIDE_DISTANCE, 0]
+  });
+
+  return (
+    <Animated.View style={{ opacity: anim, transform: [{ translateY }], alignSelf: 'stretch' }}>
+      <Snackbar
+        message={entry.message}
+        variant={entry.variant}
+        icon={entry.icon}
+        closable={entry.closable}
+        visible
+        actionLabel={entry.actionLabel}
+        onAction={entry.onAction}
+        onDismiss={() => onDismiss(entry.key)}
+      />
+    </Animated.View>
+  );
+}
+
+/**
+ * Manages a queue of snackbar notifications with animated entry and auto-dismiss.
  * @param props - SnackbarGroup configuration.
- * @returns Stacked snackbar container.
+ * @returns Stacked snackbar container, or null when empty.
  */
 export function SnackbarGroup({ entries, onDismiss, maxVisible = 1, style, testID }: SnackbarGroupProps) {
-  const containerStyle = useMemo(() => createSnackbarGroupContainerStyle(), []);
+  const { theme } = useLatty();
+  const containerStyle = useMemo(() => createSnackbarGroupContainerStyle(theme), [theme]);
   const timersRef = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
   const visible = entries.slice(0, maxVisible);
@@ -46,24 +93,16 @@ export function SnackbarGroup({ entries, onDismiss, maxVisible = 1, style, testI
       for (const timer of timersRef.current.values()) {
         clearTimeout(timer);
       }
+      timersRef.current.clear();
     };
   }, [visible, onDismiss]);
 
   if (visible.length === 0) return null;
 
   return (
-    <View style={[containerStyle, style]} testID={testID} pointerEvents="box-none">
+    <View style={[containerStyle, style]} pointerEvents="box-none" testID={testID}>
       {visible.map((entry) => (
-        <Snackbar
-          key={entry.key}
-          message={entry.message}
-          variant={entry.variant}
-          icon={entry.icon}
-          visible
-          actionLabel={entry.actionLabel}
-          onAction={entry.onAction}
-          onDismiss={() => dismiss(entry.key)}
-        />
+        <AnimatedEntry key={entry.key} entry={entry} onDismiss={dismiss} duration={theme.duration.moderate} />
       ))}
     </View>
   );

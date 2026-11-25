@@ -48,11 +48,11 @@ export function createSnackbarContainerStyle(colors: SnackbarColors, theme: Latt
   return {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: theme.spacing['4'],
+    paddingVertical: theme.spacing['3'],
+    paddingHorizontal: theme.spacing['4'],
     borderRadius: theme.border.radius,
     backgroundColor: colors.bg,
-    gap: theme.spacing['3'],
-    marginHorizontal: theme.spacing['4'],
+    gap: theme.spacing['2'],
     elevation: 6,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 3 },
@@ -85,10 +85,26 @@ export function createSnackbarMessageStyle(colors: SnackbarColors, theme: LattyT
  */
 export function createSnackbarActionStyle(colors: SnackbarColors, theme: LattyTheme): TextStyle {
   return {
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 20,
     fontWeight: '600',
     fontFamily: theme.typography.fontFamily,
-    color: colors.action
+    color: colors.action,
+    textTransform: 'uppercase',
+    letterSpacing: 0.65
+  };
+}
+
+/**
+ * Creates the close button ViewStyle for the snackbar.
+ * @returns Close button style object.
+ */
+export function createSnackbarCloseStyle(): ViewStyle {
+  return {
+    opacity: 0.7,
+    minWidth: 24,
+    minHeight: 24,
+    alignItems: 'center',
+    justifyContent: 'center'
   };
 }

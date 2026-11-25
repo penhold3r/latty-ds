@@ -9,8 +9,10 @@ export interface SnackbarEntry {
   message: string;
   /** Semantic color variant. */
   variant?: SnackbarVariant;
-  /** Icon name. */
+  /** Icon name. Leave empty for auto (variant icon), set to `"none"` to suppress. */
   icon?: string;
+  /** Whether a close button is shown. Defaults to `true`. */
+  closable?: boolean;
   /** Action button label. */
   actionLabel?: string;
   /** Action button callback. */

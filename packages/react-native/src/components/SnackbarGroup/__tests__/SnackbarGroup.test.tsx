@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { SnackbarGroup } from '../SnackbarGroup';
 import { createSnackbarGroupContainerStyle } from '../SnackbarGroup.styles';
+import { createTheme } from '../../../tokens/theme';
 import type { SnackbarEntry } from '../SnackbarGroup.types';
 
 const entries: SnackbarEntry[] = [
@@ -45,22 +46,46 @@ describe('SnackbarGroup', () => {
     const html = render({ entries: actionEntries, onDismiss: () => {} });
     expect(html).toContain('Undo');
   });
+
+  it('passes closable to snackbar', () => {
+    const closableEntries = [{ key: 'c', message: 'No close', closable: false }];
+    const html = render({ entries: closableEntries, onDismiss: () => {} });
+    expect(html).not.toContain('accessibilityLabel="Dismiss"');
+  });
+
+  it('auto-resolves variant icons in entries', () => {
+    const iconEntries = [{ key: 's', message: 'Saved', variant: 'success' }];
+    const html = render({ entries: iconEntries, onDismiss: () => {} });
+    const svgCount = (html.match(/<svg/g) || []).length;
+    expect(svgCount).toBe(2);
+  });
 });
 
 describe('SnackbarGroup styles', () => {
-  it('creates container at bottom with absolute positioning', () => {
-    const style = createSnackbarGroupContainerStyle();
+  const themes = createTheme();
+  const theme = themes.light;
+
+  it('positions container as absolute overlay at bottom', () => {
+    const style = createSnackbarGroupContainerStyle(theme);
     expect(style.position).toBe('absolute');
     expect(style.bottom).toBe(0);
+    expect(style.left).toBe(0);
+    expect(style.right).toBe(0);
   });
 
-  it('has horizontal padding', () => {
-    const style = createSnackbarGroupContainerStyle();
-    expect(style.paddingHorizontal).toBeGreaterThan(0);
+  it('uses theme tokens for padding', () => {
+    const style = createSnackbarGroupContainerStyle(theme);
+    expect(style.paddingHorizontal).toBe(theme.spacing['4']);
+    expect(style.paddingBottom).toBe(theme.spacing['6']);
   });
 
-  it('has gap between snackbars', () => {
-    const style = createSnackbarGroupContainerStyle();
-    expect(style.gap).toBeGreaterThan(0);
+  it('uses theme spacing-2 for gap', () => {
+    const style = createSnackbarGroupContainerStyle(theme);
+    expect(style.gap).toBe(theme.spacing['2']);
+  });
+
+  it('centers items horizontally', () => {
+    const style = createSnackbarGroupContainerStyle(theme);
+    expect(style.alignItems).toBe('center');
   });
 });

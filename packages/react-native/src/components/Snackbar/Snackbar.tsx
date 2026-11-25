@@ -6,13 +6,33 @@ import {
   getSnackbarColors,
   createSnackbarContainerStyle,
   createSnackbarMessageStyle,
-  createSnackbarActionStyle
+  createSnackbarActionStyle,
+  createSnackbarCloseStyle
 } from './Snackbar.styles';
-import type { SnackbarProps } from './Snackbar.types';
+import type { SnackbarProps, SnackbarVariant } from './Snackbar.types';
+
+const VARIANT_ICON_MAP: Partial<Record<SnackbarVariant, string>> = {
+  success: 'check-circle',
+  warning: 'warning-triangle',
+  error: 'xmark-circle',
+  info: 'info-circle'
+};
 
 /**
- * Renders a themed snackbar notification with message, optional icon, action button, and close button.
- * Controlled visibility — the consumer manages show/hide via the `visible` prop.
+ * Resolves the icon name for a snackbar based on explicit prop or variant.
+ * @param icon - Explicit icon name, or `"none"` to suppress.
+ * @param variant - Semantic variant for auto-resolution.
+ * @returns Resolved icon name, or empty string for no icon.
+ */
+function resolveIcon(icon: string | undefined, variant: SnackbarVariant): string {
+  if (icon === 'none') return '';
+  if (icon) return icon;
+  if (variant === 'default') return '';
+  return VARIANT_ICON_MAP[variant] ?? '';
+}
+
+/**
+ * Renders a themed snackbar notification with optional icon, action, and close button.
  * @param props - Snackbar configuration.
  * @returns Styled snackbar element, or null when not visible.
  */
@@ -34,12 +54,15 @@ export function Snackbar({
   const containerStyle = useMemo(() => createSnackbarContainerStyle(colors, theme), [colors, theme]);
   const messageStyle = useMemo(() => createSnackbarMessageStyle(colors, theme), [colors, theme]);
   const actionStyle = useMemo(() => createSnackbarActionStyle(colors, theme), [colors, theme]);
+  const closeStyle = useMemo(() => createSnackbarCloseStyle(), []);
+
+  const resolvedIcon = resolveIcon(icon, variant);
 
   if (!visible) return null;
 
   return (
     <View style={[containerStyle, style]} accessibilityRole="alert" testID={testID}>
-      {icon && <LattyIcon name={icon} size={20} color={colors.icon} />}
+      {resolvedIcon !== '' && <LattyIcon name={resolvedIcon} size={18} color={colors.icon} />}
       <Text style={messageStyle}>{message}</Text>
       {actionLabel && (
         <Pressable onPress={onAction} accessibilityRole="button">
@@ -47,7 +70,7 @@ export function Snackbar({
         </Pressable>
       )}
       {closable && (
-        <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Dismiss">
+        <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Dismiss" style={closeStyle}>
           <LattyIcon name="xmark" size={18} color={colors.text} />
         </Pressable>
       )}
