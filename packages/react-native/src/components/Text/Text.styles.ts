@@ -69,6 +69,6 @@ export function createTextStyle(theme: LattyTheme, params: TextStyleParams): Tex
     letterSpacing: v.letterSpacing,
     textTransform: v.textTransform,
     textAlign: params.align,
-    color: params.color ? theme.semantic.text[COLOR_MAP[params.color]] : undefined
+    color: theme.semantic.text[COLOR_MAP[params.color ?? 'default']]
   };
 }
