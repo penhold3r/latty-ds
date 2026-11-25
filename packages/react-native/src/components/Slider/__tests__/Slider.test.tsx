@@ -1,5 +1,13 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+vi.mock('react-native', async () => {
+  const actual = await vi.importActual<Record<string, unknown>>('react-native');
+  return {
+    ...actual,
+    PanResponder: { create: () => ({ panHandlers: {} }) }
+  };
+});
+
 import { LattyProvider } from '../../../provider/LattyProvider';
 import { Slider } from '../Slider';
 import { getSliderSizeValues, createSliderFillStyle, createSliderThumbStyle } from '../Slider.styles';
@@ -44,7 +52,7 @@ describe('Slider styles', () => {
 
   it('applies disabled opacity to thumb', () => {
     const thumb = createSliderThumbStyle(50, 'md', true, theme);
-    expect(thumb.opacity).toBe(0.4);
+    expect(thumb.opacity).toBe(0.5);
   });
 
   it('positions thumb at percentage', () => {

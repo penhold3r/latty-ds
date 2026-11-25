@@ -64,13 +64,8 @@ export function Accordion({
   const chevronRotation = progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
   const chevronColor = pressed ? theme.semantic.text.default : theme.semantic.text.subtle;
 
-  const wrapperStyle =
-    bodyHeight > 0
-      ? {
-          overflow: 'hidden' as const,
-          height: progress.interpolate({ inputRange: [0, 1], outputRange: [0, bodyHeight] })
-        }
-      : { overflow: 'hidden' as const };
+  const animatedHeight =
+    bodyHeight > 0 ? progress.interpolate({ inputRange: [0, 1], outputRange: [0, bodyHeight] }) : undefined;
 
   return (
     <View style={[containerStyle, pressed && pressedStyle, style]} testID={testID}>
@@ -89,8 +84,8 @@ export function Accordion({
           <LattyIcon name="caret-down" size={20} color={chevronColor} />
         </Animated.View>
       </Pressable>
-      <Animated.View style={wrapperStyle}>
-        <View onLayout={onContentLayout} style={bodyStyle}>
+      <Animated.View style={{ overflow: 'hidden', height: animatedHeight }}>
+        <View onLayout={onContentLayout} style={[bodyStyle, { position: 'absolute', top: 0, left: 0, right: 0 }]}>
           {children}
         </View>
       </Animated.View>

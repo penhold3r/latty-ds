@@ -8,9 +8,9 @@ interface SliderSizeValues {
 }
 
 const SIZE_MAP: Record<SliderSize, SliderSizeValues> = {
-  sm: { trackHeight: 4, thumbSize: 16 },
-  md: { trackHeight: 6, thumbSize: 20 },
-  lg: { trackHeight: 8, thumbSize: 24 }
+  sm: { trackHeight: 4, thumbSize: 14 },
+  md: { trackHeight: 6, thumbSize: 18 },
+  lg: { trackHeight: 8, thumbSize: 22 }
 };
 
 /**
@@ -30,7 +30,7 @@ export function getSliderSizeValues(size: SliderSize): SliderSizeValues {
 export function createSliderRootStyle(size: SliderSize): ViewStyle {
   const s = SIZE_MAP[size];
   return {
-    height: s.thumbSize + 8,
+    height: s.thumbSize + 16,
     justifyContent: 'center'
   };
 }
@@ -46,7 +46,7 @@ export function createSliderTrackStyle(size: SliderSize, theme: LattyTheme): Vie
   return {
     height: s.trackHeight,
     borderRadius: s.trackHeight / 2,
-    backgroundColor: theme.semantic.bg.subtle,
+    backgroundColor: theme.semantic.border.strong,
     width: '100%'
   };
 }
@@ -91,14 +91,13 @@ export function createSliderThumbStyle(
     height: s.thumbSize,
     borderRadius: s.thumbSize / 2,
     backgroundColor: theme.semantic.interactive.primaryBg,
+    borderWidth: 2,
+    borderColor: theme.semantic.bg.surface,
     left: `${percentage}%`,
     marginLeft: -(s.thumbSize / 2),
-    marginTop: -(s.thumbSize / 2) + s.trackHeight / 2,
-    opacity: disabled ? 0.4 : 1,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.2,
-    shadowRadius: 2
+    top: '50%',
+    marginTop: -(s.thumbSize / 2),
+    opacity: disabled ? 0.5 : 1,
+    ...theme.elevation[2]
   };
 }
