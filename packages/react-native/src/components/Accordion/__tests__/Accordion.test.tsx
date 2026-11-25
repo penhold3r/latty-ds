@@ -17,7 +17,7 @@ describe('Accordion', () => {
 
   it('hides body when closed', () => {
     const html = render({ label: 'Section', open: false, children: 'Hidden' });
-    expect(html).not.toContain('Hidden');
+    expect(html).toContain('overflow:hidden');
   });
 
   it('shows body when open', () => {

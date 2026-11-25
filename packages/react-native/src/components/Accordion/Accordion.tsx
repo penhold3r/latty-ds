@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Pressable, View, Text } from 'react-native';
 import { useLatty } from '../../provider/LattyProvider';
 import { LattyIcon } from '../../icons/LattyIcon';
@@ -29,14 +29,10 @@ export function Accordion({
   testID
 }: AccordionProps) {
   const { theme } = useLatty();
-  const heightAnim = useRef(new Animated.Value(open ? 1 : 0)).current;
-  const chevronAnim = useRef(new Animated.Value(open ? 1 : 0)).current;
-  const contentHeight = useRef(0);
-  const [shouldRender, setShouldRender] = useState(open);
-  const [measured, setMeasured] = useState(false);
+  const progress = useRef(new Animated.Value(open ? 1 : 0)).current;
+  const [bodyHeight, setBodyHeight] = useState(0);
   const [pressed, setPressed] = useState(false);
   const isFirstRender = useRef(true);
-  const pendingOpen = useRef(false);
   const duration = theme.duration.moderate;
 
   useEffect(() => {
@@ -45,41 +41,19 @@ export function Accordion({
       return;
     }
 
-    if (open) {
-      setShouldRender(true);
-      pendingOpen.current = true;
-      Animated.timing(chevronAnim, { toValue: 1, duration, useNativeDriver: true }).start();
-    } else {
-      pendingOpen.current = false;
-      Animated.parallel([
-        Animated.timing(heightAnim, { toValue: 0, duration, useNativeDriver: false }),
-        Animated.timing(chevronAnim, { toValue: 0, duration, useNativeDriver: true })
-      ]).start(({ finished }) => {
-        if (finished) {
-          setShouldRender(false);
-          setMeasured(false);
-        }
-      });
-    }
-  }, [open, heightAnim, chevronAnim, duration]);
+    Animated.timing(progress, {
+      toValue: open ? 1 : 0,
+      duration,
+      useNativeDriver: false
+    }).start();
+  }, [open, progress, duration]);
 
-  const onContentLayout = useCallback(
-    (e: { nativeEvent: { layout: { height: number } } }) => {
-      const h = e.nativeEvent.layout.height;
-      if (h > 0) {
-        contentHeight.current = h;
-        if (pendingOpen.current) {
-          pendingOpen.current = false;
-          heightAnim.setValue(0);
-          setMeasured(true);
-          Animated.timing(heightAnim, { toValue: 1, duration, useNativeDriver: false }).start();
-        } else if (!measured) {
-          setMeasured(true);
-        }
-      }
-    },
-    [heightAnim, duration, measured]
-  );
+  const onContentLayout = (e: { nativeEvent: { layout: { height: number } } }) => {
+    const h = Math.round(e.nativeEvent.layout.height);
+    if (h > bodyHeight) {
+      setBodyHeight(h);
+    }
+  };
 
   const containerStyle = useMemo(() => createAccordionContainerStyle(appearance, theme), [appearance, theme]);
   const pressedStyle = useMemo(() => createAccordionPressedStyle(appearance, theme), [appearance, theme]);
@@ -87,33 +61,16 @@ export function Accordion({
   const labelStyle = useMemo(() => createAccordionLabelStyle(uppercase, theme), [uppercase, theme]);
   const bodyStyle = useMemo(() => createAccordionBodyStyle(theme), [theme]);
 
-  const chevronRotation = chevronAnim.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
+  const chevronRotation = progress.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] });
   const chevronColor = pressed ? theme.semantic.text.default : theme.semantic.text.subtle;
 
-  const renderBody = () => {
-    if (!shouldRender) return null;
-
-    const inner = (
-      <View onLayout={onContentLayout} style={bodyStyle}>
-        {children}
-      </View>
-    );
-
-    if (!measured && !pendingOpen.current) {
-      return inner;
-    }
-
-    if (!measured && pendingOpen.current) {
-      return <View style={{ position: 'absolute', opacity: 0, zIndex: -1 }}>{inner}</View>;
-    }
-
-    const animatedHeight = heightAnim.interpolate({
-      inputRange: [0, 1],
-      outputRange: [0, contentHeight.current]
-    });
-
-    return <Animated.View style={{ height: animatedHeight, overflow: 'hidden' }}>{inner}</Animated.View>;
-  };
+  const wrapperStyle =
+    bodyHeight > 0
+      ? {
+          overflow: 'hidden' as const,
+          height: progress.interpolate({ inputRange: [0, 1], outputRange: [0, bodyHeight] })
+        }
+      : { overflow: 'hidden' as const };
 
   return (
     <View style={[containerStyle, pressed && pressedStyle, style]} testID={testID}>
@@ -132,7 +89,11 @@ export function Accordion({
           <LattyIcon name="caret-down" size={20} color={chevronColor} />
         </Animated.View>
       </Pressable>
-      {renderBody()}
+      <Animated.View style={wrapperStyle}>
+        <View onLayout={onContentLayout} style={bodyStyle}>
+          {children}
+        </View>
+      </Animated.View>
     </View>
   );
 }
