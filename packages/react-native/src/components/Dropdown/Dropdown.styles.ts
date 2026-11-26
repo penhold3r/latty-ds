@@ -12,11 +12,7 @@ export function createDropdownMenuStyle(theme: LattyTheme): ViewStyle {
     borderRadius: theme.border.radius,
     paddingVertical: theme.spacing['2'],
     maxHeight: 320,
-    elevation: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4
+    ...theme.elevation[5]
   };
 }
 
@@ -33,7 +29,7 @@ export function createDropdownItemStyle(disabled: boolean, theme: LattyTheme): V
     paddingVertical: theme.spacing['3'],
     paddingHorizontal: theme.spacing['4'],
     gap: theme.spacing['3'],
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

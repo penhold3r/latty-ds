@@ -52,7 +52,7 @@ describe('Slider styles', () => {
 
   it('applies disabled opacity to thumb', () => {
     const thumb = createSliderThumbStyle(50, 'md', true, theme);
-    expect(thumb.opacity).toBe(0.5);
+    expect(thumb.opacity).toBe(theme.state.disabledOpacity);
   });
 
   it('positions thumb at percentage', () => {

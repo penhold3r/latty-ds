@@ -52,7 +52,7 @@ export function createPaginationButtonStyle(
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: active ? theme.semantic.interactive.primaryBg : 'transparent',
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

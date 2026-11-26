@@ -95,7 +95,7 @@ describe('Snackbar styles', () => {
   it('applies elevation shadow', () => {
     const colors = getSnackbarColors('default', semantic);
     const container = createSnackbarContainerStyle(colors, theme);
-    expect(container.elevation).toBe(6);
+    expect(container.elevation).toBe(5);
     expect(container.shadowColor).toBeTruthy();
   });
 

@@ -24,5 +24,17 @@ export default defineConfig([
     splitting: false,
     sourcemap: false,
     dts: true
+  },
+  {
+    // Platform-agnostic core — token generation pipeline without DOM or CSS serialization.
+    // Consumed by @latty-ds/react-native and any other non-browser consumer.
+    entry: { 'core-entry': 'src/core-entry.ts' },
+    outDir: 'dist',
+    format: ['esm'],
+    platform: 'neutral',
+    bundle: true,
+    splitting: false,
+    sourcemap: false,
+    dts: true
   }
 ]);

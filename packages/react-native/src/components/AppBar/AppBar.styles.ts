@@ -5,7 +5,6 @@ import type { AppBarBackground, AppBarSize } from './AppBar.types';
 interface SizeValues {
   height: number;
   fontSize: number;
-  paddingH: number;
 }
 
 // Material 3 top app bar: Small/CenterAligned 64dp (Title Large 22sp),
@@ -16,14 +15,14 @@ interface SizeValues {
 const SIZE_MAP: Record<AppBarSize, SizeValues> =
   Platform.OS === 'ios'
     ? {
-        sm: { height: 44, fontSize: 17, paddingH: 16 },
-        md: { height: 44, fontSize: 17, paddingH: 16 },
-        lg: { height: 96, fontSize: 34, paddingH: 16 }
+        sm: { height: 44, fontSize: 17 },
+        md: { height: 44, fontSize: 17 },
+        lg: { height: 96, fontSize: 34 }
       }
     : {
-        sm: { height: 64, fontSize: 22, paddingH: 16 },
-        md: { height: 64, fontSize: 22, paddingH: 16 },
-        lg: { height: 112, fontSize: 28, paddingH: 16 }
+        sm: { height: 64, fontSize: 22 },
+        md: { height: 64, fontSize: 22 },
+        lg: { height: 112, fontSize: 28 }
       };
 
 /**
@@ -96,7 +95,7 @@ export function createAppBarContainerStyle(
     justifyContent: isLargeIOS ? 'flex-end' : undefined,
     height: s.height + topInset,
     paddingTop: topInset,
-    paddingHorizontal: isLargeIOS ? 0 : s.paddingH,
+    paddingHorizontal: isLargeIOS ? 0 : theme.layout.screenPadding,
     backgroundColor: colors.bg,
     gap: isLargeIOS ? 0 : theme.spacing['3'],
     ...(bordered &&
@@ -104,13 +103,7 @@ export function createAppBarContainerStyle(
         borderBottomWidth: 1,
         borderBottomColor: colors.border
       }),
-    ...(elevated && {
-      elevation: 4,
-      shadowColor: '#000',
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: 0.15,
-      shadowRadius: 3
-    })
+    ...(elevated && theme.elevation[3])
   };
 }
 
@@ -137,7 +130,7 @@ export function createAppBarTitleStyle(
     fontFamily: theme.typography.fontFamily,
     color: colors.text,
     textAlign: isLargeIOS ? 'left' : centerTitle ? 'center' : 'left',
-    paddingHorizontal: isLargeIOS ? 16 : undefined,
+    paddingHorizontal: isLargeIOS ? theme.layout.screenPadding : undefined,
     paddingBottom: isLargeIOS ? 8 : undefined
   };
 }

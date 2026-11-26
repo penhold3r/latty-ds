@@ -94,10 +94,10 @@ export function createDayCellStyle(day: CalendarDay, theme: LattyTheme): ViewSty
     aspectRatio: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 999,
+    borderRadius: theme.border.radiusScale.full,
     ...(day.isSelected && { backgroundColor: theme.semantic.interactive.primaryBg }),
     ...(!day.isSelected && day.isToday && { borderWidth: 1, borderColor: theme.semantic.interactive.primaryBg }),
-    ...((day.isDisabled || !day.isCurrentMonth) && { opacity: day.isCurrentMonth ? 0.4 : 0.2 })
+    ...((day.isDisabled || !day.isCurrentMonth) && { opacity: day.isCurrentMonth ? theme.state.disabledOpacity : 0.2 })
   };
 }
 

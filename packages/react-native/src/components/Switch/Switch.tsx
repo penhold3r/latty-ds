@@ -88,11 +88,7 @@ export function Switch({
             height: s.thumbSize,
             borderRadius: s.thumbSize / 2,
             backgroundColor: '#FFFFFF',
-            elevation: 3,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4
+            ...theme.elevation[2]
           }}
         />
       </View>

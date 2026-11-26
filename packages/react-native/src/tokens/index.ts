@@ -13,6 +13,12 @@ export {
   type ResolvedBorder,
   type ResolvedTypography,
   type ResolvedDuration,
+  type ResolvedEasing,
+  type RadiusScale,
+  type TypographyScale,
+  type TypeVariantStyle,
+  type LayoutTokens,
+  type StateTokens,
   type NativeShadow
 } from './resolve';
 

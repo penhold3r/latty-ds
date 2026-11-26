@@ -50,7 +50,7 @@ export function AppBar({
   if (isLargeIOS) {
     return (
       <View style={[containerStyle, style]} accessibilityRole="header" testID={testID}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: theme.layout.screenPadding }}>
           {leading && <View>{leading}</View>}
           <View style={{ flex: 1 }} />
           {trailing && <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>{trailing}</View>}

@@ -184,7 +184,7 @@ export function createInputRowStyle(
     borderColor: focused ? colors.borderFocused : colors.border,
     backgroundColor: colors.bg,
     gap: 8,
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

@@ -1,55 +1,8 @@
-import tokens from '@latty-ds/tokens/tokens.json';
-
-interface TokensJson {
-  color: Record<string, string | Record<string, string>>;
-  semantic: Record<string, string>;
-  semanticDark: Record<string, string>;
-}
-
-const t = tokens as unknown as TokensJson;
-
-/**
- * Recursively resolves a semantic token reference to its final hex color.
- * @param ref - Token reference key (e.g. `"color-primary-500"` or `"text-default"`).
- * @param semanticMap - Semantic token mapping for the current scheme.
- * @returns Resolved hex color value.
- */
-function resolveRef(ref: string, semanticMap: Record<string, string>): string {
-  if (ref.startsWith('color-')) {
-    return resolveColorRef(ref);
-  }
-
-  const fromSemantic = semanticMap[ref];
-  if (fromSemantic) return resolveRef(fromSemantic, semanticMap);
-
-  return resolveColorRef(ref);
-}
-
-/**
- * Resolves a color reference to its hex value from the primitive palette.
- * @param ref - Color reference key, optionally prefixed with `"color-"`.
- * @returns Hex color value, or `"#000000"` if unresolvable.
- */
-function resolveColorRef(ref: string): string {
-  const stripped = ref.replace(/^color-/, '');
-
-  const direct = t.color[stripped];
-  if (typeof direct === 'string') return direct;
-
-  const lastDash = stripped.lastIndexOf('-');
-  if (lastDash === -1) return '#000000';
-
-  const paletteName = stripped.substring(0, lastDash);
-  const step = stripped.substring(lastDash + 1);
-  const palette = t.color[paletteName];
-  if (!palette || typeof palette === 'string') return '#000000';
-
-  return palette[step] ?? '#000000';
-}
+import { buildSemanticTokens, type SemanticTokenMap, type Tokens } from '@latty-ds/tokens/core';
+import { buildFromConfig } from './resolve';
 
 /** Fully resolved semantic color tokens organized by role. */
 export interface SemanticTokens {
-  /** Text color tokens for content hierarchy and states. */
   text: {
     default: string;
     subtle: string;
@@ -71,7 +24,6 @@ export interface SemanticTokens {
     onInfo: string;
     onNeutral: string;
   };
-  /** Background color tokens for surfaces and status areas. */
   bg: {
     default: string;
     subtle: string;
@@ -92,7 +44,6 @@ export interface SemanticTokens {
     infoSubtle: string;
     neutralSubtle: string;
   };
-  /** Border color tokens for dividers and input boundaries. */
   border: {
     default: string;
     subtle: string;
@@ -112,7 +63,6 @@ export interface SemanticTokens {
     info: string;
     infoStrong: string;
   };
-  /** Interactive state tokens for buttons and controls. */
   interactive: {
     primaryBg: string;
     primaryBgHover: string;
@@ -139,12 +89,57 @@ export interface SemanticTokens {
 }
 
 /**
- * Builds a fully resolved semantic token set from a raw semantic mapping.
- * @param map - Raw semantic token reference map.
- * @returns All semantic tokens resolved to hex colors.
+ * Resolves a color reference token to its final hex value.
+ * @param ref - Color reference string (e.g. "color-primary-500").
+ * @param colors - Color palette to look up values from.
+ * @returns Resolved hex color string.
  */
-function buildSemanticTokens(map: Record<string, string>): SemanticTokens {
-  const r = (key: string) => resolveRef(map[key], map);
+function resolveColorRef(ref: string, colors: Record<string, string | Record<string, string>>): string {
+  const stripped = ref.replace(/^color-/, '');
+
+  const direct = colors[stripped];
+  if (typeof direct === 'string') return direct;
+
+  const lastDash = stripped.lastIndexOf('-');
+  if (lastDash === -1) return '#000000';
+
+  const paletteName = stripped.substring(0, lastDash);
+  const step = stripped.substring(lastDash + 1);
+  const palette = colors[paletteName];
+  if (!palette || typeof palette === 'string') return '#000000';
+
+  return palette[step] ?? '#000000';
+}
+
+/**
+ * Recursively resolves a semantic token reference to a final hex color.
+ * @param ref - Token reference key (semantic or color).
+ * @param semanticMap - Flat semantic token map for indirect lookups.
+ * @param colors - Color palette for terminal color resolution.
+ * @returns Resolved hex color string.
+ */
+function resolveRef(
+  ref: string,
+  semanticMap: SemanticTokenMap,
+  colors: Record<string, string | Record<string, string>>
+): string {
+  if (ref.startsWith('color-')) return resolveColorRef(ref, colors);
+  const fromSemantic = semanticMap[ref];
+  if (fromSemantic) return resolveRef(fromSemantic, semanticMap, colors);
+  return resolveColorRef(ref, colors);
+}
+
+/**
+ * Maps a flat semantic token map into a structured SemanticTokens object.
+ * @param map - Flat semantic token map from the core pipeline.
+ * @param colors - Color palette for resolving token references to hex.
+ * @returns Structured semantic tokens organized by role (text, bg, border, interactive).
+ */
+function buildStructuredSemanticTokens(
+  map: SemanticTokenMap,
+  colors: Record<string, string | Record<string, string>>
+): SemanticTokens {
+  const r = (key: string) => resolveRef(map[key], map, colors);
 
   return {
     text: {
@@ -234,12 +229,26 @@ function buildSemanticTokens(map: Record<string, string>): SemanticTokens {
 }
 
 /**
- * Resolves all semantic tokens for both light and dark color schemes.
+ * Resolves semantic tokens for both schemes from a pre-built Tokens object.
+ * @param tokens - Generated token set containing color palettes.
  * @returns Light and dark semantic token sets.
  */
-export function resolveSemanticTokens(): { light: SemanticTokens; dark: SemanticTokens } {
+export function resolveSemanticTokensFrom(tokens: Tokens): { light: SemanticTokens; dark: SemanticTokens } {
+  const palettes = tokens.color;
+  const lightMap = buildSemanticTokens('light', { palettes });
+  const darkMap = buildSemanticTokens('dark', { palettes });
+
   return {
-    light: buildSemanticTokens(t.semantic),
-    dark: buildSemanticTokens(t.semanticDark)
+    light: buildStructuredSemanticTokens(lightMap, palettes),
+    dark: buildStructuredSemanticTokens(darkMap, palettes)
   };
+}
+
+/**
+ * Backward-compatible no-arg resolver: builds default tokens and resolves semantics.
+ * @returns Light and dark semantic token sets from the default palette.
+ */
+export function resolveSemanticTokens(): { light: SemanticTokens; dark: SemanticTokens } {
+  const tokens = buildFromConfig();
+  return resolveSemanticTokensFrom(tokens);
 }

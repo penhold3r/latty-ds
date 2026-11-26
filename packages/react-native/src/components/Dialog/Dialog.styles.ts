@@ -35,11 +35,7 @@ export function createDialogPanelStyle(size: DialogSize, theme: LattyTheme): Vie
     width: isFullscreen ? '100%' : '90%',
     maxWidth: width,
     ...(isFullscreen && { flex: 1 }),
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.3,
-    shadowRadius: 8
+    ...theme.elevation[5]
   };
 }
 

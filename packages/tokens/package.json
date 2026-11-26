@@ -40,6 +40,10 @@
       "types": "./dist/configure.d.ts",
       "default": "./dist/configure.js"
     },
+    "./core": {
+      "types": "./dist/core-entry.d.ts",
+      "default": "./dist/core-entry.js"
+    },
     "./tokens.css": "./dist/tokens.css",
     "./semantic.css": "./dist/semantic.css",
     "./tokens.json": "./dist/tokens.json"

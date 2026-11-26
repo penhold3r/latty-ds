@@ -87,7 +87,7 @@ export function createChipContainerStyle(
     borderRadius: s.height / 2,
     backgroundColor: colors.bg,
     gap: 6,
-    opacity: disabled ? 0.4 : 1,
+    opacity: disabled ? theme.state.disabledOpacity : 1,
     ...(colors.border !== 'transparent' && {
       borderWidth: theme.border.width,
       borderColor: colors.border

@@ -83,7 +83,7 @@ export function createSelectTriggerStyle(
     borderRadius: theme.border.radius,
     backgroundColor: theme.semantic.bg.subtle,
     gap: 8,
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 
@@ -149,11 +149,7 @@ export function createSelectListStyle(theme: LattyTheme): ViewStyle {
     borderRadius: theme.border.radius,
     paddingVertical: theme.spacing['2'],
     maxHeight: 320,
-    elevation: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4
+    ...theme.elevation[5]
   };
 }
 
@@ -172,7 +168,7 @@ export function createSelectOptionStyle(selected: boolean, disabled: boolean, th
     paddingHorizontal: theme.spacing['4'],
     gap: theme.spacing['3'],
     backgroundColor: selected ? theme.semantic.bg.primarySubtle : 'transparent',
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

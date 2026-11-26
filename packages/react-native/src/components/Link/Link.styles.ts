@@ -49,6 +49,6 @@ export function createLinkTextStyle(
     fontFamily: theme.typography.fontFamily,
     color: disabled ? theme.semantic.text.muted : theme.semantic.interactive.primaryBg,
     textDecorationLine: underline === 'always' ? 'underline' : 'none',
-    opacity: disabled ? 0.5 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }

@@ -39,7 +39,7 @@ export function createSkeletonStyle(
     width: w,
     height: h,
     backgroundColor: theme.semantic.bg.overlay,
-    borderRadius: shape === 'circle' ? w / 2 : shape === 'text' ? 4 : theme.border.radius,
+    borderRadius: shape === 'circle' ? w / 2 : shape === 'text' ? theme.border.radiusScale.sm : theme.border.radius,
     overflow: 'hidden'
   };
 }

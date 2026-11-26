@@ -83,7 +83,7 @@ describe('AppBar styles', () => {
   it('applies elevation when elevated', () => {
     const colors = getAppBarColors('surface', theme);
     const style = createAppBarContainerStyle('md', colors, false, true, 0, theme);
-    expect(style.elevation).toBe(4);
+    expect(style.elevation).toBe(3);
   });
 
   it('centers title text when centerTitle', () => {

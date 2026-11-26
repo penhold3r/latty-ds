@@ -85,3 +85,25 @@ export const Linking = {
 export const StatusBar = {
   currentHeight: 24
 };
+
+export const Easing = {
+  bezier: (x1: number, y1: number, x2: number, y2: number) => {
+    return (t: number): number => {
+      if (t === 0 || t === 1) return t;
+      const cx = 3 * x1;
+      const bx = 3 * (x2 - x1) - cx;
+      const ax = 1 - cx - bx;
+      const cy = 3 * y1;
+      const by = 3 * (y2 - y1) - cy;
+      const ay = 1 - cy - by;
+      let guess = t;
+      for (let i = 0; i < 8; i++) {
+        const xGuess = ((ax * guess + bx) * guess + cx) * guess - t;
+        const dxGuess = (3 * ax * guess + 2 * bx) * guess + cx;
+        if (Math.abs(dxGuess) < 1e-6) break;
+        guess -= xGuess / dxGuess;
+      }
+      return ((ay * guess + by) * guess + cy) * guess;
+    };
+  }
+};

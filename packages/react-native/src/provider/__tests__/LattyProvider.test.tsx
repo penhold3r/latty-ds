@@ -10,9 +10,9 @@ function Probe() {
   return null;
 }
 
-function render(colorScheme?: 'light' | 'dark' | 'system') {
+function render(colorScheme?: 'light' | 'dark' | 'system', config?: Parameters<typeof LattyProvider>[0]['config']) {
   captured = null;
-  renderToStaticMarkup(createElement(LattyProvider, { colorScheme }, createElement(Probe)));
+  renderToStaticMarkup(createElement(LattyProvider, { colorScheme, config }, createElement(Probe)));
   return captured!;
 }
 
@@ -74,5 +74,30 @@ describe('useLatty', () => {
     expect(() => {
       renderToStaticMarkup(createElement(Probe));
     }).toThrow('useLatty must be used within a <LattyProvider>');
+  });
+});
+
+describe('LattyProvider with config', () => {
+  it('applies custom primary color', () => {
+    const defaultResult = render('light');
+    const customResult = render('light', { colors: { primary: '#4F46E5' } });
+    expect(customResult.theme.semantic.text.primary).not.toBe(defaultResult.theme.semantic.text.primary);
+  });
+
+  it('preserves non-overridden semantic tokens', () => {
+    const defaultResult = render('light');
+    const customResult = render('light', { colors: { primary: '#4F46E5' } });
+    expect(customResult.theme.semantic.text.error).toBe(defaultResult.theme.semantic.text.error);
+  });
+
+  it('produces valid theme structure with config', () => {
+    const result = render('light', { colors: { primary: '#4F46E5' } });
+    expect(result.theme.colors).toBeDefined();
+    expect(result.theme.spacing).toBeDefined();
+    expect(result.theme.border.radiusScale).toBeDefined();
+    expect(result.theme.typography.scale).toBeDefined();
+    expect(result.theme.layout).toBeDefined();
+    expect(result.theme.state).toBeDefined();
+    expect(result.theme.ease).toBeDefined();
   });
 });

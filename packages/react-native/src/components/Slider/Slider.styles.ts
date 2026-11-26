@@ -97,7 +97,7 @@ export function createSliderThumbStyle(
     marginLeft: -(s.thumbSize / 2),
     top: '50%',
     marginTop: -(s.thumbSize / 2),
-    opacity: disabled ? 0.5 : 1,
+    opacity: disabled ? theme.state.disabledOpacity : 1,
     ...theme.elevation[2]
   };
 }

@@ -79,7 +79,7 @@ export function createBoxStyle(
   return {
     width: s.box,
     height: s.box,
-    borderRadius: theme.border.radius * 0.5,
+    borderRadius: theme.border.radiusScale.sm,
     backgroundColor: checked ? colors.bg : colors.bgUnchecked,
     borderWidth: 2,
     borderColor: checked ? colors.bg : colors.borderUnchecked,

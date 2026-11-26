@@ -43,7 +43,7 @@ export function createListItemRowStyle(size: ListSize, disabled: boolean, theme:
     gap: SIZE_MAP[size].gap,
     paddingVertical: theme.spacing['2'],
     paddingHorizontal: theme.spacing['3'],
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

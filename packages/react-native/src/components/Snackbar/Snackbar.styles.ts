@@ -53,11 +53,7 @@ export function createSnackbarContainerStyle(colors: SnackbarColors, theme: Latt
     borderRadius: theme.border.radius,
     backgroundColor: colors.bg,
     gap: theme.spacing['2'],
-    elevation: 6,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4
+    ...theme.elevation[5]
   };
 }
 

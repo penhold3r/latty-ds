@@ -19,10 +19,7 @@ export function createDrawerPanelStyle(
   const base: ViewStyle = {
     position: 'absolute',
     backgroundColor: theme.semantic.bg.surface,
-    elevation: 8,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 8
+    ...theme.elevation[5]
   };
 
   const isHorizontal = anchor === 'start' || anchor === 'end';
@@ -116,7 +113,7 @@ export function createDrawerHandleStyle(theme: LattyTheme): ViewStyle {
   return {
     width: 36,
     height: 4,
-    borderRadius: 2,
+    borderRadius: theme.border.radiusScale.xs,
     backgroundColor: theme.semantic.border.default,
     alignSelf: 'center',
     marginTop: theme.spacing['2'],

@@ -63,7 +63,7 @@ describe('Link styles', () => {
 
   it('reduces opacity when disabled', () => {
     const style = createLinkTextStyle('md', 'always', true, theme);
-    expect(style.opacity).toBe(0.5);
+    expect(style.opacity).toBe(theme.state.disabledOpacity);
   });
 
   it('creates container with row direction', () => {

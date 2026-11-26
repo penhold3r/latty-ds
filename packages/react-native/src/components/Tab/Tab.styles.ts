@@ -62,20 +62,12 @@ export function createTabStyle(
     height: s.height,
     paddingHorizontal: s.paddingH,
     gap: 6,
-    opacity: disabled ? 0.4 : 1,
+    opacity: disabled ? theme.state.disabledOpacity : 1,
     ...(appearance === 'pills'
       ? {
           borderRadius: theme.border.radius,
           backgroundColor: active ? theme.semantic.bg.default : 'transparent',
-          ...(active
-            ? {
-                elevation: 2,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.1,
-                shadowRadius: 3
-              }
-            : {})
+          ...(active ? theme.elevation[2] : {})
         }
       : {
           borderBottomWidth: active ? 2 : 0,

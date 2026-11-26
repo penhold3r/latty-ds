@@ -60,7 +60,7 @@ export function createBadgeContainerStyle(colors: BadgeColors, size: BadgeSize, 
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.bg,
-    borderRadius: 999,
+    borderRadius: theme.border.radiusScale.full,
     paddingHorizontal: s.paddingH,
     paddingVertical: s.paddingV,
     ...(colors.border !== 'transparent' && {

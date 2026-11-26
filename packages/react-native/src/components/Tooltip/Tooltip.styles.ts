@@ -12,15 +12,11 @@ export function createTooltipBubbleStyle(theme: LattyTheme): ViewStyle {
     bottom: '100%',
     alignSelf: 'center',
     backgroundColor: theme.semantic.bg.inverse,
-    borderRadius: 6,
+    borderRadius: theme.border.radiusScale.sm,
     paddingVertical: 6,
     paddingHorizontal: 10,
     marginBottom: 4,
-    elevation: 4,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 3
+    ...theme.elevation[3]
   };
 }
 

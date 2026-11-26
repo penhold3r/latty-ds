@@ -83,7 +83,7 @@ export function createComboboxTriggerStyle(
     borderRadius: theme.border.radius,
     backgroundColor: theme.semantic.bg.subtle,
     gap: 8,
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 

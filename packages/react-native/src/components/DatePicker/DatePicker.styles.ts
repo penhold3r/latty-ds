@@ -75,7 +75,7 @@ export function createDatePickerInputStyle(
     borderRadius: theme.border.radius,
     backgroundColor: theme.semantic.bg.default,
     gap: 8,
-    opacity: disabled ? 0.4 : 1
+    opacity: disabled ? theme.state.disabledOpacity : 1
   };
 }
 
