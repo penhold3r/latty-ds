@@ -22,6 +22,7 @@
   },
   "files": [
     "dist",
+    "tokens.config.json",
     "README.md",
     "LICENSE"
   ],
@@ -46,7 +47,8 @@
     },
     "./tokens.css": "./dist/tokens.css",
     "./semantic.css": "./dist/semantic.css",
-    "./tokens.json": "./dist/tokens.json"
+    "./tokens.json": "./dist/tokens.json",
+    "./tokens.config.json": "./tokens.config.json"
   },
   "scripts": {
     "build": "pnpm run build:scripts && pnpm run build:tokens && pnpm run build:types",

@@ -1,6 +1,6 @@
 import { Easing, Platform } from 'react-native';
 import { buildTokens, SPACE_BASE_PX, SPACE_STEPS, type Tokens, type LattyConfig } from '@latty-ds/tokens/core';
-import defaultConfig from '@latty-ds/tokens/tokens.json';
+import defaultConfig from '@latty-ds/tokens/tokens.config.json';
 
 const REM_BASE = 16;
 
