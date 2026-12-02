@@ -138,9 +138,12 @@ Web Components work natively in Svelte. Import tokens and components in your roo
 
 <CodeBlock language="svelte">{`<script>
   let value = '';
+  function onInput(e) {
+    value = e.detail.value;
+  }
 </script>
 
-<lt-textfield label="Name" bind:value></lt-textfield>
+<lt-textfield label="Name" on:change={onInput}></lt-textfield>
 <lt-button variant="primary" on:click={() => console.log(value)}>Submit</lt-button>`}</CodeBlock>
 
 ## Slots
@@ -181,9 +184,9 @@ its own value, and <code>lt-tab-panel</code> elements hold the corresponding con
   <lt-tab label="Settings" value="settings" icon-start="settings"></lt-tab>
   <lt-tab label="Billing" value="billing" icon-start="credit-card"></lt-tab>
 
-  <lt-tab-panel value="profile">Profile content here</lt-tab-panel>
-  <lt-tab-panel value="settings">Settings content here</lt-tab-panel>
-  <lt-tab-panel value="billing">Billing content here</lt-tab-panel>
+  <lt-tab-panel slot="panel" value="profile">Profile content here</lt-tab-panel>
+  <lt-tab-panel slot="panel" value="settings">Settings content here</lt-tab-panel>
+  <lt-tab-panel slot="panel" value="billing">Billing content here</lt-tab-panel>
 </lt-tab-group>
 
 <script type="module">
@@ -325,5 +328,8 @@ See <a href="/components/common-props#native-form-association">Common Props — 
   </lt-list-item>
   <lt-list-item>
     <a href="/components/introduction">Components</a> — explore the full component catalog
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/react-native/installation">React Native</a> — build native mobile apps with Latty
   </lt-list-item>
 </lt-list>
