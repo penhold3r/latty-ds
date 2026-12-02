@@ -1,0 +1,160 @@
+---
+title: Theming
+description: Customize Latty's look and feel in React Native
+sidebar_label: Theming
+sidebar_position: 3
+slug: /react-native/theming
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Theming
+
+Latty's React Native theming uses the same <code>configure()</code> shape as the web — pass a <code>config</code> prop to <code>LattyProvider</code> and the full color pipeline runs at mount time in pure JavaScript.
+
+## Brand customization
+
+Override brand colors by passing a <code>config</code> to <code>LattyProvider</code>:
+
+<CodeBlock language="tsx">{`import { LattyProvider } from '@latty-ds/react-native';
+
+<LattyProvider config={{ colors: { primary: '#4F46E5' } }}>
+  {/* all components now use indigo as primary */}
+</LattyProvider>`}</CodeBlock>
+
+You can override any named color — <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>error</code>, <code>info</code>, <code>neutral</code>:
+
+<CodeBlock language="tsx">{`<LattyProvider
+  config={{
+    colors: {
+      primary: '#4F46E5',
+      secondary: '#607D8B',
+      success: '#16a34a',
+    },
+  }}
+>`}</CodeBlock>
+
+## How the color pipeline works
+
+When you provide a config, the provider:
+
+1. Merges your color overrides with the defaults from <code>tokens.config.json</code>
+2. Generates a full OKLCH palette for each color using <code>culori</code> (pure JS — works in Hermes and JSC, no native deps)
+3. Builds tint/shade steps, contrast-aware text-on-fill colors, and interactive state fills
+4. Resolves semantic tokens for both light and dark schemes
+5. Memoizes the result — regeneration only happens when <code>config</code> changes by reference
+
+## Readable text on fills
+
+Just like on the web, you never have to pick label colors. The theme engine tests white, lightest tint, deepest shade, near-black, and pure black against the fill, and uses the first that clears 3.5:1 contrast. Buttons, badges, alerts, and all other filled surfaces get readable text automatically.
+
+## Theme structure
+
+The <code>theme</code> object from <code>useLatty()</code> contains:
+
+| Key | What it holds |
+|---|---|
+| <code>colors</code> | Full color palettes with tint/shade steps |
+| <code>spacing</code> | Spacing scale in pixels (0–25) |
+| <code>border</code> | <code>radius</code>, <code>width</code>, <code>focusRingWidth</code>, and <code>radiusScale</code> (xs/sm/md/lg/xl/full) |
+| <code>typography</code> | <code>fontFamily</code> and <code>scale</code> (15 type variants from display-2xl to label) |
+| <code>duration</code> | Animation durations: instant, fast, moderate, slow (in ms) |
+| <code>ease</code> | Easing functions for <code>Animated</code>: standard, emphasized |
+| <code>elevation</code> | Shadow presets (levels 0–5) as native shadow properties |
+| <code>layout</code> | Mobile constants: screenPadding, cardPadding, sectionGap, minTouchTarget |
+| <code>state</code> | Opacity tokens: disabledOpacity, pressedOpacity, scrimOpacity |
+| <code>semantic</code> | Role-based colors: text, bg, border, interactive — all resolved to hex |
+
+## Using theme values in styles
+
+<CodeBlock language="tsx">{`import { StyleSheet, View } from 'react-native';
+import { useLatty, Text } from '@latty-ds/react-native';
+
+function Header() {
+  const { theme } = useLatty();
+
+  const styles = StyleSheet.create({
+    container: {
+      backgroundColor: theme.semantic.bg.primary,
+      paddingHorizontal: theme.layout.screenPadding,
+      paddingVertical: Number(theme.spacing['3']),
+    },
+    title: {
+      color: theme.semantic.text.onPrimary,
+    },
+  });
+
+  return (
+    <View style={styles.container}>
+      <Text variant="h4" style={styles.title}>My App</Text>
+    </View>
+  );
+}`}</CodeBlock>
+
+## Elevation and shadows
+
+Elevation tokens resolve to native shadow properties that work on both iOS and Android:
+
+<CodeBlock language="tsx">{`import { View } from 'react-native';
+import { useLatty } from '@latty-ds/react-native';
+
+function FloatingCard({ children }) {
+  const { theme } = useLatty();
+
+  return (
+    <View
+      style={{
+        backgroundColor: theme.semantic.bg.surface,
+        borderRadius: theme.border.radiusScale.lg,
+        padding: theme.layout.cardPadding,
+        ...theme.elevation[3],
+        // Spreads: shadowColor, shadowOffset, shadowOpacity, shadowRadius, elevation
+      }}
+    >
+      {children}
+    </View>
+  );
+}`}</CodeBlock>
+
+## Dynamic theming
+
+Since <code>config</code> is a prop, you can change the theme at runtime:
+
+<CodeBlock language="tsx">{`const [brand, setBrand] = useState({ colors: { primary: '#4F46E5' } });
+
+<LattyProvider config={brand}>
+  <Button onPress={() => setBrand({ colors: { primary: '#dc2626' } })}>
+    Switch to red
+  </Button>
+</LattyProvider>`}</CodeBlock>
+
+The theme is memoized — it only regenerates when the config object reference changes. For best performance, define your config outside the component or memoize it with <code>useMemo</code>:
+
+<CodeBlock language="tsx">{`// Good — stable reference
+const config = { colors: { primary: '#4F46E5' } };
+
+function App() {
+  return <LattyProvider config={config}>...</LattyProvider>;
+}`}</CodeBlock>
+
+## Differences from web theming
+
+| | Web | React Native |
+|---|---|---|
+| **Entry point** | `configure()` or `createStyleSheet()` | `LattyProvider` config prop |
+| **Token format** | CSS custom properties | JavaScript objects with numeric values |
+| **Font loading** | URL auto-import in `configure()` | Use `expo-font` or native linking |
+| **Shadows** | CSS `box-shadow` | Native shadow props + Android elevation |
+| **Spacing** | rem values (`var(--lt-spacing-4)`) | Pixel numbers (`theme.spacing['4']`) |
+| **CSS overrides** | `:root` with `--lt-*` overrides | Not applicable — use `config` prop |
+
+## Next steps
+
+<lt-list>
+  <lt-list-item>
+    <a href="/react-native/components">Components</a> — browse the full React Native component catalog
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/getting-started/theming">Web theming</a> — compare with the web configure() API
+  </lt-list-item>
+</lt-list>

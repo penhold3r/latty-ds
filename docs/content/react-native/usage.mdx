@@ -1,0 +1,128 @@
+---
+title: Usage
+description: Set up LattyProvider and use components in React Native
+sidebar_label: Usage
+sidebar_position: 2
+slug: /react-native/usage
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Usage
+
+## Wrap your app in LattyProvider
+
+Every Latty component reads its theme from context. Wrap your root component in <code>LattyProvider</code>:
+
+<CodeBlock language="tsx" title="App.tsx">{`import { LattyProvider } from '@latty-ds/react-native';
+
+export default function App() {
+  return (
+    <LattyProvider>
+      {/* your app */}
+    </LattyProvider>
+  );
+}`}</CodeBlock>
+
+With React Navigation:
+
+<CodeBlock language="tsx" title="App.tsx">{`import { LattyProvider } from '@latty-ds/react-native';
+import { NavigationContainer } from '@react-navigation/native';
+
+export default function App() {
+  return (
+    <LattyProvider>
+      <NavigationContainer>
+        {/* navigators and screens */}
+      </NavigationContainer>
+    </LattyProvider>
+  );
+}`}</CodeBlock>
+
+## Using components
+
+Import components directly from the package:
+
+<CodeBlock language="tsx">{`import { Button, Text, Textfield, Badge, Surface } from '@latty-ds/react-native';
+
+function SignUp() {
+  return (
+    <Surface elevation={1} style={{ padding: 24 }}>
+      <Text variant="h3">Create account</Text>
+      <Textfield label="Email" size="md" />
+      <Button variant="primary" onPress={() => {}}>
+        Sign up
+      </Button>
+      <Badge variant="success">New</Badge>
+    </Surface>
+  );
+}`}</CodeBlock>
+
+## Accessing the theme
+
+Use the <code>useLatty()</code> hook inside any component under the provider to read theme values directly:
+
+<CodeBlock language="tsx">{`import { View } from 'react-native';
+import { useLatty, Text } from '@latty-ds/react-native';
+
+function Card({ children }: { children: React.ReactNode }) {
+  const { theme, colorScheme } = useLatty();
+
+  return (
+    <View
+      style={{
+        backgroundColor: theme.semantic.bg.surface,
+        borderRadius: theme.border.radiusScale.md,
+        padding: theme.layout.cardPadding,
+        ...theme.elevation[2],
+      }}
+    >
+      {children}
+    </View>
+  );
+}`}</CodeBlock>
+
+<code>useLatty()</code> returns:
+
+<lt-list>
+  <lt-list-item><strong><code>theme</code></strong> — the fully resolved <code>LattyTheme</code> for the active color scheme</lt-list-item>
+  <lt-list-item><strong><code>colorScheme</code></strong> — the resolved scheme: <code>'light'</code> or <code>'dark'</code></lt-list-item>
+</lt-list>
+
+## Color scheme
+
+By default, <code>LattyProvider</code> follows the device's system preference. Pin it to a specific scheme with the <code>colorScheme</code> prop:
+
+<CodeBlock language="tsx">{`// Always dark
+<LattyProvider colorScheme="dark">
+
+// Always light
+<LattyProvider colorScheme="light">
+
+// Follow device (default)
+<LattyProvider colorScheme="system">`}</CodeBlock>
+
+## Typography
+
+Use the <code>Text</code> component with a <code>variant</code> prop for consistent type hierarchy:
+
+<CodeBlock language="tsx">{`import { Text } from '@latty-ds/react-native';
+
+<Text variant="display-xl">Hero</Text>
+<Text variant="h1">Page Title</Text>
+<Text variant="body">Paragraph text</Text>
+<Text variant="caption">Fine print</Text>
+<Text variant="overline">Section Label</Text>`}</CodeBlock>
+
+Available variants: <code>display-2xl</code>, <code>display-xl</code>, <code>display-lg</code>, <code>h1</code>–<code>h6</code>, <code>lead</code>, <code>body</code>, <code>body-sm</code>, <code>caption</code>, <code>overline</code>, <code>label</code>.
+
+## Next steps
+
+<lt-list>
+  <lt-list-item>
+    <a href="/react-native/theming">Theming</a> — customize brand colors and the color pipeline
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/react-native/components">Components</a> — browse the full component catalog
+  </lt-list-item>
+</lt-list>

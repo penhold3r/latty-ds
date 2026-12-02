@@ -1,0 +1,178 @@
+---
+title: Components
+description: Full catalog of React Native components in Latty
+sidebar_label: Components
+sidebar_position: 4
+slug: /react-native/components
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Components
+
+The <code>@latty-ds/react-native</code> package ships 40+ components that mirror the web component library. All components consume the theme from <code>LattyProvider</code> context and adapt to the active color scheme automatically.
+
+## Prop conventions
+
+React Native components follow the same naming patterns as their web counterparts:
+
+| Prop | Type | Used by |
+|---|---|---|
+| <code>variant</code> | Color intent: <code>primary</code>, <code>secondary</code>, <code>success</code>, <code>warning</code>, <code>error</code>, <code>info</code>, <code>neutral</code> | Button, Badge, Alert, Chip, Progress, Spinner, Switch, Checkbox, Radio |
+| <code>appearance</code> | Visual weight: <code>filled</code>, <code>outlined</code>, <code>ghost</code>, <code>soft</code> | Button, Badge, Alert, Chip, Accordion, Surface |
+| <code>size</code> | Dimension: <code>sm</code>, <code>md</code>, <code>lg</code> | Button, Textfield, Badge, Chip, Select, etc. |
+| <code>disabled</code> | Boolean — disables interaction | All interactive components |
+
+### Key differences from web
+
+<lt-list>
+  <lt-list-item><strong>Events</strong> — React Native uses <code>onPress</code> instead of <code>onClick</code>, <code>onValueChange</code> instead of <code>onChange</code> for toggles.</lt-list-item>
+  <lt-list-item><strong>No slots</strong> — where web components use named slots, RN components use render props or dedicated props (e.g. <code>icon</code>, <code>leading</code>, <code>trailing</code>).</lt-list-item>
+  <lt-list-item><strong>Style prop</strong> — every component accepts a <code>style</code> prop for layout overrides (<code>ViewStyle</code>).</lt-list-item>
+  <lt-list-item><strong>No CSS custom properties</strong> — styling is controlled through the theme context, component props, and the <code>style</code> prop.</lt-list-item>
+</lt-list>
+
+## Component catalog
+
+### Layout
+
+| Component | Description |
+|---|---|
+| <code>Surface</code> | Themed container with background, elevation, and border radius |
+| <code>Divider</code> | Horizontal or vertical separator line |
+| <code>AppBar</code> | Top navigation bar with title, actions, and back button |
+| <code>Drawer</code> | Slide-in panel from any edge of the screen |
+
+### Actions
+
+| Component | Description |
+|---|---|
+| <code>Button</code> | Primary interactive element with variants, sizes, loading state, and icons |
+| <code>IconButton</code> | Icon-only button for toolbar actions |
+| <code>Link</code> | Inline text link with underline options |
+| <code>Chip</code> | Compact label for tags, filters, or selections |
+
+### Forms
+
+| Component | Description |
+|---|---|
+| <code>Textfield</code> | Text input with label, helper text, and validation states |
+| <code>Select</code> | Single-value picker from a list of options |
+| <code>Combobox</code> | Searchable select with autocomplete |
+| <code>Checkbox</code> | Boolean toggle with label |
+| <code>Switch</code> | On/off toggle control |
+| <code>Radio</code> + <code>RadioGroup</code> | Single selection from a group |
+| <code>Slider</code> | Range value selector |
+| <code>DatePicker</code> | Date selection with calendar popup |
+| <code>Calendar</code> | Full month calendar view |
+
+### Data display
+
+| Component | Description |
+|---|---|
+| <code>Text</code> | Typography component with 15 variants |
+| <code>Badge</code> | Status indicator or count label |
+| <code>Avatar</code> + <code>AvatarGroup</code> | User photo or initials with stacking |
+| <code>Table</code> | Data table with sorting and density options |
+| <code>List</code> + <code>ListItem</code> + <code>ListDivider</code> | Structured vertical list |
+| <code>LtImage</code> | Image with loading state and fallback |
+| <code>Skeleton</code> | Placeholder shimmer for loading states |
+| <code>Progress</code> | Determinate or indeterminate progress bar |
+| <code>Spinner</code> | Loading indicator |
+
+### Feedback
+
+| Component | Description |
+|---|---|
+| <code>Alert</code> | Inline message with variant coloring and optional close |
+| <code>Snackbar</code> + <code>SnackbarGroup</code> | Toast notification at the bottom of the screen |
+| <code>Dialog</code> | Modal overlay for confirmations and forms |
+| <code>Tooltip</code> | Contextual hint on long press |
+
+### Navigation
+
+| Component | Description |
+|---|---|
+| <code>TabGroup</code> + <code>Tab</code> | Tabbed content switching |
+| <code>Pagination</code> | Page navigation controls |
+| <code>Dropdown</code> | Action menu triggered by a button or long press |
+| <code>Accordion</code> + <code>AccordionGroup</code> | Collapsible content panels |
+
+### Icons
+
+| Component | Description |
+|---|---|
+| <code>LattyIcon</code> | Icon renderer using the Latty icon set |
+
+## Example
+
+A complete screen using multiple components:
+
+<CodeBlock language="tsx">{`import { ScrollView } from 'react-native';
+import {
+  LattyProvider,
+  AppBar,
+  Surface,
+  Text,
+  Textfield,
+  Button,
+  Badge,
+  Divider,
+  Alert,
+  useLatty,
+} from '@latty-ds/react-native';
+
+function ProfileScreen() {
+  const { theme } = useLatty();
+
+  return (
+    <>
+      <AppBar title="Profile" />
+      <ScrollView
+        style={{ flex: 1, backgroundColor: theme.semantic.bg.base }}
+        contentContainerStyle={{ padding: theme.layout.screenPadding, gap: theme.spacing['4'] }}
+      >
+        <Alert variant="info">Complete your profile to unlock all features.</Alert>
+
+        <Surface elevation={1} appearance="outlined" style={{ gap: 16, padding: 16 }}>
+          <Text variant="h4">Personal info</Text>
+          <Textfield label="Full name" size="md" />
+          <Textfield label="Email" size="md" />
+          <Divider />
+          <Button variant="primary">Save changes</Button>
+        </Surface>
+
+        <Badge variant="success" appearance="soft">Profile 80% complete</Badge>
+      </ScrollView>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <LattyProvider config={{ colors: { primary: '#4F46E5' } }}>
+      <ProfileScreen />
+    </LattyProvider>
+  );
+}`}</CodeBlock>
+
+## TypeScript
+
+All component props, theme types, and utilities are exported:
+
+<CodeBlock language="tsx">{`import type {
+  LattyTheme,
+  LattyProviderProps,
+  SemanticTokens,
+  ColorScheme,
+  ColorPalette,
+  ButtonProps,
+  ButtonVariant,
+  TextProps,
+  TextVariant,
+  TextColor,
+  SurfaceProps,
+  BadgeProps,
+  AlertProps,
+  NativeShadow,
+} from '@latty-ds/react-native';`}</CodeBlock>

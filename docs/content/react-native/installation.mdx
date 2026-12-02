@@ -1,0 +1,50 @@
+---
+title: Installation
+description: Add Latty's React Native components to your mobile app
+sidebar_label: Installation
+sidebar_position: 1
+slug: /react-native/installation
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Installation
+
+## Requirements
+
+<lt-list>
+  <lt-list-item>React Native 0.76+</lt-list-item>
+  <lt-list-item>React 18 or 19</lt-list-item>
+  <lt-list-item>Hermes or JavaScriptCore (no native modules required)</lt-list-item>
+</lt-list>
+
+## Install packages
+
+<CodeBlock language="bash" title="pnpm">{`pnpm add @latty-ds/react-native @latty-ds/tokens`}</CodeBlock>
+<CodeBlock language="bash" title="npm">{`npm install @latty-ds/react-native @latty-ds/tokens`}</CodeBlock>
+<CodeBlock language="bash" title="yarn">{`yarn add @latty-ds/react-native @latty-ds/tokens`}</CodeBlock>
+
+<code>@latty-ds/tokens</code> is a peer dependency — it provides the token generation engine that the React Native package uses at runtime to build palettes and semantic colors.
+
+## No native linking
+
+The package is pure JavaScript — no <code>pod install</code>, no native rebuild. It works on both iOS and Android out of the box.
+
+## Expo
+
+Latty works with Expo managed and bare workflows. No additional configuration or plugins are needed.
+
+## TypeScript
+
+All components and theme types ship as <code>.d.ts</code> files — no extra setup needed.
+
+## Next steps
+
+<lt-list>
+  <lt-list-item>
+    <a href="/react-native/usage">Usage</a> — wrap your app in LattyProvider and start using components
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/react-native/theming">Theming</a> — customize brand colors and color scheme
+  </lt-list-item>
+</lt-list>
