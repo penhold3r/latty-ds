@@ -1,6 +1,6 @@
 {
   "name": "@latty-ds/react-native",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "description": "React Native components for the Latty design system — native UI backed by @latty-ds/tokens",
   "license": "MIT",
   "repository": {

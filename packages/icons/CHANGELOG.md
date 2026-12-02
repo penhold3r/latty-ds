@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.7.0](https://github.com/penhold3r/latty-ds/compare/v1.6.1...v1.7.0) (2026-12-02)
+
+### Features
+
+- **icons:** add Lit-free export paths for cross-platform consumption ([7c89033](https://github.com/penhold3r/latty-ds/commit/7c890331d31ce9b6bf111bdc7458aa3705aa00db))
+
 ## [1.6.1](https://github.com/penhold3r/latty-ds/compare/v1.6.0...v1.6.1) (2026-11-16)
 
 **Note:** Version bump only for package @latty-ds/icons

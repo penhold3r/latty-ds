@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [1.7.0](https://github.com/penhold3r/latty-ds/compare/v1.6.1...v1.7.0) (2026-12-02)
+
+### Bug Fixes
+
+- **react:** use tokens.config.json for base color config in RN resolve ([c8f9baf](https://github.com/penhold3r/latty-ds/commit/c8f9baf7ae558c30be8cb898af1d07ab3fe1fd8a))
+
+### Features
+
+- **react:** add configure() support to @latty-ds/react-native ([fe70929](https://github.com/penhold3r/latty-ds/commit/fe70929680525bb50b148181c50f985eb37b689a))
+
 # [1.5.0](https://github.com/penhold3r/latty-ds/compare/v1.4.0...v1.5.0) (2026-10-28)
 
 ### Bug Fixes
