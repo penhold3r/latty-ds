@@ -222,6 +222,19 @@ lt-snackbar > p {
   margin: 0;
 }
 
+/* The swizzled Heading renders <lt-text> + <a class="hash-link"> as siblings
+   inside the heading tag. Without this, lt-text (display: inline-block by
+   default) takes the full width and pushes the anchor onto its own line,
+   creating visible extra vertical space below every heading. */
+:is(h2, h3, h4, h5, h6).anchor {
+  display: flex;
+  align-items: baseline;
+}
+
+:is(h2, h3, h4, h5, h6).anchor > .hash-link {
+  flex-shrink: 0;
+}
+
 /* ── Navbar Right Items Layout ───────────────────────────────────────────── */
 
 .navbar__items--right {
