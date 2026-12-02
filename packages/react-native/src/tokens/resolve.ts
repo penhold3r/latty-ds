@@ -123,11 +123,9 @@ export function resolveColorsFrom(tokens: Tokens): ColorPalette {
 
 /**
  * Builds the spacing scale as pixel values from constants.
- * @param _tokens - Generated token set (unused; spacing is derived from constants).
  * @returns Spacing map keyed by step number.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-export function resolveSpacingFrom(_tokens: Tokens): ResolvedSpacing {
+export function resolveSpacingFrom(): ResolvedSpacing {
   const result: ResolvedSpacing = {};
   for (let i = 0; i <= SPACE_STEPS; i++) {
     result[String(i)] = i * SPACE_BASE_PX;
@@ -401,7 +399,7 @@ export function resolveColors(): ColorPalette {
  * @returns Spacing map keyed by step number.
  */
 export function resolveSpacing(): ResolvedSpacing {
-  return resolveSpacingFrom(getDefaultTokens());
+  return resolveSpacingFrom();
 }
 
 /**

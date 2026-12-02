@@ -85,7 +85,7 @@ export function createTheme(config?: LattyConfig): { light: LattyTheme; dark: La
   const tokens = buildFromConfig(config);
 
   const colors = resolveColorsFrom(tokens);
-  const spacing = resolveSpacingFrom(tokens);
+  const spacing = resolveSpacingFrom();
   const baseBorder = resolveBorderFrom(tokens);
   const border = { ...baseBorder, radiusScale: resolveRadiusScale(baseBorder.radius) };
   const baseTypography = resolveTypographyFrom(tokens);
