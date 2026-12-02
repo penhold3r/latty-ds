@@ -10,3 +10,4 @@ pa11y-ci-report
 playwright-a11y-report
 test-results
 lerna-debug.log
+.impeccable
