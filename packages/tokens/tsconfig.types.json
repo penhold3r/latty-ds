@@ -11,5 +11,5 @@
     "target": "ES2020",
     "moduleResolution": "Bundler"
   },
-  "include": ["src/types/public-types.ts"]
+  "include": ["src/types/public-types.ts", "src/core-entry.ts"]
 }

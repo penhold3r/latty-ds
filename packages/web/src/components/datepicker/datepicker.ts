@@ -38,9 +38,11 @@ export class Datepicker extends FormControlElement {
   /** Native input type. */
   @property({ reflect: true }) type: DatepickerType = 'date';
 
-  /** Current value in the format required by the native input (`YYYY-MM-DD`, `HH:MM`, or `YYYY-MM-DDTHH:MM`).
+  /**
+   * Current value in the format required by the native input (`YYYY-MM-DD`, `HH:MM`, or `YYYY-MM-DDTHH:MM`).
    * Not reflected as an attribute — read the property, or the `change` event's `detail.value`, instead of
-   * `getAttribute('value')`/`[value]`. */
+   * `getAttribute('value')`/`[value]`.
+   */
   @property() value = '';
 
   /** Field label displayed above the input. */
@@ -88,7 +90,7 @@ export class Datepicker extends FormControlElement {
   /**
    * A text-like control's value is its `value` — what a form reset restores and what a browser
    * state-restore repopulates.
-   * @returns {string} The form value.
+   * @returns The form value.
    */
   protected override get _formValue(): string {
     return this.value;

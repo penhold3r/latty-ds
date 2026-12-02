@@ -9,8 +9,8 @@ import '../text/text';
 
 /**
  * Color conversion helpers.
- * @param {string} hex - The hex color string.
- * @returns {[number, number, number] | null} The RGB tuple or null.
+ * @param hex - The hex color string.
+ * @returns The RGB tuple or null.
  */
 function hexToRgbTuple(hex: string): [number, number, number] | null {
   const m = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
@@ -49,10 +49,10 @@ function hslToHex(h: number, s: number, l: number): string {
 
 /**
  * Clamps a number between min and max inclusive.
- * @param {number} n - The value to clamp.
- * @param {number} min - Lower bound.
- * @param {number} max - Upper bound.
- * @returns {number} The clamped value.
+ * @param n - The value to clamp.
+ * @param min - Lower bound.
+ * @param max - Upper bound.
+ * @returns The clamped value.
  */
 function clamp(n: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, n));
@@ -91,9 +91,10 @@ function resolveViaCanvas(value: string): string {
   return rgbStringToHex(resolved);
 }
 
-/** Normalise any supported color string to `#rrggbb`. Returns `''` if unrecognised.
- * @param {string} value - The color value.
- * @returns {string} The normalized hex string.
+/**
+ * Normalise any supported color string to `#rrggbb`. Returns `''` if unrecognised.
+ * @param value - The color value.
+ * @returns The normalized hex string.
  */
 function toHex(value: string): string {
   value = value.trim();
@@ -117,10 +118,11 @@ function toHex(value: string): string {
   return resolveViaCanvas(value);
 }
 
-/** Format a `#rrggbb` hex string into the requested display format.
- * @param {string} hex - The hex color string.
- * @param {ColorInputFormat} format - The output format.
- * @returns {string} The formatted color string.
+/**
+ * Format a `#rrggbb` hex string into the requested display format.
+ * @param hex - The hex color string.
+ * @param format - The output format.
+ * @returns The formatted color string.
  */
 function formatColor(hex: string, format: ColorInputFormat): string {
   if (format === 'rgb') {
@@ -222,7 +224,7 @@ export class ColorInput extends FormControlElement {
   /**
    * A text-like control's value is its `value` — what a form reset restores and what a browser
    * state-restore repopulates.
-   * @returns {string} The form value.
+   * @returns The form value.
    */
   protected override get _formValue(): string {
     return this.value;

@@ -38,8 +38,10 @@ export class Link extends ThemeableElement {
   /** Destination URL forwarded to the underlying `<a>` element. */
   @property({ reflect: true }) href = '';
 
-  /** Opens the link in a new tab and appends an external-link icon. Equivalent to `target="_blank"` with safe
-   * `rel` defaults, plus the icon — set `target` directly for a new tab without the icon. */
+  /**
+   * Opens the link in a new tab and appends an external-link icon. Equivalent to `target="_blank"` with safe
+   * `rel` defaults, plus the icon — set `target` directly for a new tab without the icon.
+   */
   @property({ type: Boolean, reflect: true }) external = false;
 
   /** Controls when the underline shows. @default 'hover'. */

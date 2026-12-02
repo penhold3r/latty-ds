@@ -12,20 +12,21 @@ Framework-agnostic design system built on design tokens and Web Components. One 
 ## Highlights
 
 - **Token-first** — a single `tokens.config.json` drives CSS variables, JSON, and JS exports; full OKLCH colour palettes generated automatically.
-- **Any framework** — components ship as standard Web Components (`lt-*`); React wrappers are auto-generated from the same manifest.
-- **Themeable at runtime or build time** — call `configure()` in the browser to swap palettes on the fly, or use `createStyleSheet()` at build time to inject tokens with zero flash of unstyled content.
+- **Any framework** — components ship as standard Web Components (`lt-*`); React wrappers are auto-generated from the same manifest; React Native components consume the same tokens natively.
+- **Themeable at runtime or build time** — call `configure()` in the browser to swap palettes on the fly, use `createStyleSheet()` at build time for zero FOUC, or pass a `config` prop to `LattyProvider` in React Native.
 - **Accessible by default** — every component is tested with axe-core and validated with markuplint.
 - **Monorepo, batteries included** — tokens, web components, icons, React wrappers, utilities, and a live documentation site all in one repo.
 
 ## Packages
 
-| Package                               | Description                                         |
-| ------------------------------------- | --------------------------------------------------- |
-| [`@latty-ds/tokens`](packages/tokens) | Design tokens → CSS variables, JSON, and JS exports |
-| [`@latty-ds/web`](packages/web)       | Web Components (`lt-` prefix, built with Lit)       |
-| [`@latty-ds/icons`](packages/icons)   | Icon components with pluggable provider system      |
-| [`@latty-ds/react`](packages/react)   | React wrappers auto-generated from the web manifest |
-| [`@latty-ds/utils`](packages/utils)   | Shared internal utilities                           |
+| Package                                           | Description                                                    |
+| ------------------------------------------------- | -------------------------------------------------------------- |
+| [`@latty-ds/tokens`](packages/tokens)             | Design tokens → CSS variables, JSON, and JS exports            |
+| [`@latty-ds/web`](packages/web)                   | Web Components (`lt-` prefix, built with Lit)                  |
+| [`@latty-ds/icons`](packages/icons)               | Icon components with pluggable provider system                 |
+| [`@latty-ds/react`](packages/react)               | React wrappers auto-generated from the web manifest            |
+| [`@latty-ds/react-native`](packages/react-native) | Native React Native components backed by the same token system |
+| [`@latty-ds/utils`](packages/utils)               | Shared internal utilities                                      |
 
 ## Installation
 
@@ -63,6 +64,28 @@ import { Button, Textfield, Badge } from '@latty-ds/react';
 <Badge variant="success">Active</Badge>
 ```
 
+### React Native
+
+```bash
+pnpm add @latty-ds/react-native @latty-ds/tokens
+```
+
+```tsx
+import { LattyProvider, Button, Text, Badge } from '@latty-ds/react-native';
+
+function App() {
+  return (
+    <LattyProvider config={{ colors: { primary: '#4F46E5' } }}>
+      <Text variant="h3">Hello Latty</Text>
+      <Button variant="primary" onPress={() => {}}>
+        Save changes
+      </Button>
+      <Badge variant="success">Active</Badge>
+    </LattyProvider>
+  );
+}
+```
+
 ### Vue
 
 Web Components work natively in Vue — no extra package needed:
@@ -95,6 +118,12 @@ import { createStyleSheet } from '@latty-ds/tokens/configure';
 
 const css = createStyleSheet({ colors: { primary: '#7c3aed' } });
 // inject as <style> in <head>
+```
+
+For **React Native**, pass the same config shape to `LattyProvider` — OKLCH palettes are generated at runtime in pure JS (no native deps):
+
+```tsx
+<LattyProvider config={{ colors: { primary: '#7c3aed' } }}>
 ```
 
 ## Working with agents
@@ -139,13 +168,14 @@ pnpm a11y             # Playwright + axe-core accessibility audit against the pr
 
 ```
 packages/
-  tokens/   # tokens.config.json → CSS vars, JSON, JS (OKLCH palette generation)
-  web/      # Lit-based Web Components; builds custom-elements.json manifest
-  icons/    # Iconoir-based icons with pluggable provider
-  react/    # React wrappers (auto-generated from custom-elements.json)
-  utils/    # shared utilities — no external deps
-docs/       # Docusaurus documentation site with live component demos
-scripts/    # codegen, bundle analysis, boundary checks
+  tokens/        # tokens.config.json → CSS vars, JSON, JS (OKLCH palette generation)
+  web/           # Lit-based Web Components; builds custom-elements.json manifest
+  icons/         # Iconoir-based icons with pluggable provider
+  react/         # React wrappers (auto-generated from custom-elements.json)
+  react-native/  # Native RN components consuming tokens via context
+  utils/         # shared utilities — no external deps
+docs/            # Docusaurus documentation site with live component demos
+scripts/         # codegen, bundle analysis, boundary checks
 ```
 
 Package boundary rule: within a package use relative imports; across packages use the declared `workspace:*` package name. A `check:boundaries` script (also runs on `git push`) enforces this.

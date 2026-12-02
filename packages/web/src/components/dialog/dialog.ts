@@ -88,7 +88,7 @@ export class Dialog extends ThemeableElement {
    * over the dialog show a browser tooltip, and assistive tech could read it as a duplicate description.
    * This alias keeps existing markup/JS working; the native `title` attribute is always stripped as soon as
    * it's read, so the tooltip never appears.
-   * @returns {string} The current heading value.
+   * @returns The current heading value.
    */
   get title(): string {
     return this.heading;
@@ -162,7 +162,6 @@ export class Dialog extends ThemeableElement {
 
   /**
    * Opens the dialog.
-   * @returns {void}
    */
   public show() {
     this.open = true;
@@ -170,7 +169,6 @@ export class Dialog extends ThemeableElement {
 
   /**
    * Closes the dialog.
-   * @returns {void}
    */
   public hide() {
     this.open = false;
@@ -178,7 +176,6 @@ export class Dialog extends ThemeableElement {
 
   /**
    * Toggles the dialog open/closed state.
-   * @returns {void}
    */
   public toggle() {
     this.open = !this.open;

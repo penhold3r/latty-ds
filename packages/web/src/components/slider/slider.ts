@@ -30,8 +30,10 @@ export class Slider extends FormControlElement {
   @property({ type: Number }) min = 0;
   @property({ type: Number }) max = 100;
   @property({ type: Number }) step = 1;
-  /** Not reflected as an attribute — read the property, or the `change` event's `detail.value`, instead of
-   * `getAttribute('value')`/`[value]`. */
+  /**
+   * Not reflected as an attribute — read the property, or the `change` event's `detail.value`, instead of
+   * `getAttribute('value')`/`[value]`.
+   */
   @property({ type: Number }) value = 0;
 
   /** Label displayed above the track. */
@@ -46,13 +48,14 @@ export class Slider extends FormControlElement {
     return (this.value - this.min) / (this.max - this.min);
   }
 
-  /** Clamps to [min, max] and snaps to the nearest step from min, matching how a native <input type="range">
+  /**
+   * Clamps to [min, max] and snaps to the nearest step from min, matching how a native <input type="range">
    * sanitizes its own value — including when `value`/`min`/`max`/`step` are set programmatically, which a native
    * range input clamps on its own internal value but this component didn't mirror onto its own `value` property.
    * Without this, `value=150` with `max=100` produced a 150% fill and submitted "150" to the form
    * even though the visible thumb was pinned at the end.
-   * @param {number} value - The value to sanitize.
-   * @returns {number} The sanitized value.
+   * @param value - The value to sanitize.
+   * @returns The sanitized value.
    */
   private _sanitize(value: number): number {
     if (this.min === this.max) return this.min;
@@ -78,7 +81,7 @@ export class Slider extends FormControlElement {
   /**
    * A slider's value is its number — what a form reset restores and what a browser state-restore
    * repopulates.
-   * @returns {number} The form value.
+   * @returns The form value.
    */
   protected override get _formValue(): number {
     return this.value;
