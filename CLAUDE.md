@@ -77,6 +77,8 @@ pnpm clean                  # Remove all dist directories
 
 ```bash
 pnpm codegen:wrappers       # Regenerate React wrappers from custom-elements.json
+pnpm codegen:agents         # Regenerate agents/references/ (plugin contracts) + sync plugin version; needs a prior build
+pnpm check:agents           # Fail if agents/references/ or plugin versions are stale (runs in CI)
 ```
 
 Run this after adding or modifying web components so `@latty-ds/react` stays in sync.
@@ -133,7 +135,7 @@ Git hooks (husky):
 
 ### Releasing
 
-The four public packages (`@latty-ds/tokens`, `@latty-ds/web`, `@latty-ds/icons`, `@latty-ds/react`) are versioned together using Lerna with fixed versioning. `@latty-ds/utils` and `@latty-ds/docs` are `private: true` — they are excluded from versioning via `command.version.private: false` in `lerna.json`, so their commits (e.g. a `feat(docs):`) never drive a bump of the public version, and they are neither versioned nor published. `@latty-ds/utils` is consumed only at build time (inlined via `noExternal`), so freezing its version has no downstream effect.
+The five public packages (`@latty-ds/tokens`, `@latty-ds/web`, `@latty-ds/icons`, `@latty-ds/react`, `@latty-ds/react-native`) are versioned together using Lerna with fixed versioning. `@latty-ds/utils` and `@latty-ds/docs` are `private: true` — they are excluded from versioning via `command.version.private: false` in `lerna.json`, so their commits (e.g. a `feat(docs):`) never drive a bump of the public version, and they are neither versioned nor published. `@latty-ds/utils` is consumed only at build time (inlined via `noExternal`), so freezing its version has no downstream effect.
 
 ```bash
 pnpm release          # Bump versions via conventional commits, commit, and tag
@@ -163,6 +165,7 @@ This is a pnpm workspace monorepo with the following packages:
 - **@latty-ds/icons** - Icon components using Iconoir library with pluggable provider system
 - **@latty-ds/docs** - Docusaurus-based documentation site with MDX support and live component demos (lives at `docs/` in repo root, not `packages/`)
 - **@latty-ds/react** - React wrappers for web components (auto-generated from `custom-elements.json`)
+- **@latty-ds/react-native** - Native React Native components (not Web Components) backed by `@latty-ds/tokens`; has its own `tokens/`, `provider/`, `icons/` and `components/` under `src/`. Vitest aliases `react-native` and `react-native-svg` to mocks in `packages/react-native/__mocks__/` — add new native modules there when tests need them
 - **@latty-ds/utils** - Shared utilities
 
 ### Design Tokens Build Process
@@ -311,20 +314,29 @@ No per-page registration is needed — `src/clientModules/registerLatty.ts` regi
 
 **The docs site is a showcase of the design system.** Every docs page must use Latty components wherever possible — headings, body copy, buttons, badges, tables, alerts, links. Reach for `lt-text`, `lt-button`, `lt-badge`, `lt-alert`, `lt-link`, etc. before writing plain HTML or inline styles. Native HTML elements are only acceptable when no Latty component covers the use case. This rule applies to layout pages, overview pages, recipe pages, and getting-started guides — not just component demo pages. This extends to Docusaurus's own chrome, not just page content: headings, breadcrumbs, admonitions, pagination, the footer, and the table of contents all render through swizzled `@theme/*` overrides (`docs/src/theme/`) that use Latty components instead of Infima's defaults — the left sidebar and code blocks are the deliberate exceptions, left as Docusaurus's own.
 
-### Agent Context Pack (`agents/`)
+### Agent Plugin (`agents/`)
 
-`agents/` at the repo root is a **consumer-facing** deliverable, not contributor guidance (that's this file). It's a downloadable context pack for AI coding agents building apps _with_ Latty — mirrors the docs site's IA (installation, usage, theming, components, decision guide, patterns) but condensed for use as agent context, and is committed to git (unlike `PLANS/`). The root `README.md`'s "Working with agents" section links to it.
+`agents/` at the repo root is a **consumer-facing Claude Code plugin** (not contributor guidance — that's this file), installable via the root `.claude-plugin/marketplace.json` (`/plugin marketplace add penhold3r/latty-ds`). It gives agents building apps _with_ Latty full context. It is committed to git (unlike `PLANS/`).
 
-**Keep it in sync** — whenever a change would make one of these stale, update the corresponding `agents/*.md` file in the same change:
+- `agents/.claude-plugin/plugin.json` — manifest; `version` is **derived** (synced from `@latty-ds/web`'s version by the generator, as is the marketplace entry).
+- `agents/skills/{latty,latty-theming,latty-react-native}/` — hand-written skills + guides (rules, gotchas, decision guide, usage, patterns, theming).
+- `agents/commands/`, `agents/agents/` — slash commands (`/latty:component`, `/latty:theme`, `/latty:review`) and the `latty-ui-reviewer` subagent.
+- `agents/references/` — **generated, never hand-edit**: per-component contracts (`web/<tag>.md`), React Native prop types, `tokens.md`, `manifest.json`.
 
-- New component added (`/new-component`) → add a row to `agents/components.md`'s catalog table, and to `agents/decision-guide.md` if it fills a new UI-task category.
-- A shared prop convention changes (e.g. a new `variant`/`appearance`/`size` value used system-wide) → update `agents/components.md`'s prop-vocabulary table.
-- `configure()`/`createStyleSheet()` API changes, or a new themeable option is added → update `agents/theming.md`.
-- Install steps, framework support, or package structure changes → update `agents/installation.md` and/or `agents/usage.md`.
-- A new recipe pattern is added to `docs/content/recipes/` → consider a condensed version for `agents/patterns.md`.
-- Any of the above that changes the file list → update the table in the root `README.md`'s "Working with agents" section too.
+**Generation**: `pnpm codegen:agents` (`scripts/generate-agent-context.mjs`) reads `custom-elements.json`, `dist/manifest.json`, `tokens.json`, `semantic.css` and `packages/react-native/src/components/*/*.types.ts` — so run `pnpm build` first. CI runs `pnpm check:agents` and fails on drift. Run `pnpm codegen:agents` and commit after any component API, token, or release-version change. Contract detail comes from JSDoc: a missing `@slot`/`@csspart`/`@fires` tag in a component means it's missing from the reference.
 
-Per-component prop/slot/event detail is deliberately **not** duplicated in `agents/` — it's sourced from `custom-elements.json` at runtime by whoever installs the pack, so most day-to-day prop tweaks don't require an `agents/` update at all.
+**Hand-written content to keep in sync** — update the corresponding file in the same change:
+
+- New component → add to `skills/latty/guides/decision-guide.md` if it fills a new UI-task category (the catalog itself is generated).
+- Shared prop convention changes → `skills/latty/guides/prop-vocabulary.md`.
+- `configure()`/`createStyleSheet()` API or a new themeable option → `skills/latty-theming/theming.md`.
+- Install steps, framework support, package structure → `skills/latty/guides/installation.md` / `usage.md`; React Native provider/theme changes → `skills/latty-react-native/SKILL.md`.
+- New recipe in `docs/content/recipes/` → consider a condensed version in `skills/latty/guides/patterns.md`.
+- Skill/command/agent list changes → `agents/README.md` and the root `README.md` "Working with agents" section.
+
+## Sibling Agent Files
+
+`AGENTS.md` and `GEMINI.md` at the repo root are condensed contributor guides for other coding agents. When commands or conventions in this file change, keep them aligned (`AGENTS.md` says the same). They are distinct from `agents/`, which is the consumer-facing plugin.
 
 ## Naming Conventions
 

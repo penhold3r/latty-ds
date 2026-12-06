@@ -72,9 +72,3 @@ Importing any `@latty-ds/react` wrapper auto-registers all `lt-*` elements and i
 ## TypeScript
 
 All packages ship with `.d.ts` files — no extra setup needed.
-
-## Next
-
-- [`usage.md`](./usage.md) — start using components
-- [`theming.md`](./theming.md) — customize the look and feel
-- [`SKILL.md`](./SKILL.md) — review agent skill guidelines and gotchas

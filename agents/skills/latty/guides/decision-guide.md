@@ -1,6 +1,6 @@
 # Decision guide — which component for this task?
 
-Organized by UI intent rather than alphabetically. See [`components.md`](./components.md) for the full catalog and [`usage.md`](./usage.md) for how each interaction pattern (slots, events, forms) actually works.
+Organized by UI intent rather than alphabetically. See [`components.md`](../../../references/web/INDEX.md) for the full catalog and [`usage.md`](./usage.md) for how each interaction pattern (slots, events, forms) actually works.
 
 ## Getting input from the user
 
@@ -86,9 +86,3 @@ Organized by UI intent rather than alphabetically. See [`components.md`](./compo
 | ------------------- | ---------------- | ----------------------------------------------------------- |
 | A labeled action    | `lt-button`      | Participates in native form submission with `type="submit"` |
 | An icon-only action | `lt-icon-button` | Square or circular; always pair with an accessible `label`  |
-
-## Next
-
-- [`components.md`](./components.md) — see the full component catalog
-- [`patterns.md`](./patterns.md) — see real multi-component recipes
-- [`SKILL.md`](./SKILL.md) — review agent skill guidelines and gotchas

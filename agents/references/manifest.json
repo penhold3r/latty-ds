@@ -1,0 +1,3003 @@
+{
+  "version": "1.7.0",
+  "web": [
+    {
+      "tag": "lt-accordion",
+      "entry": "accordion",
+      "react": "Accordion",
+      "description": "An accordion component using native details/summary elements.",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "default",
+            "filled",
+            "outlined",
+            "clean"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "uppercase",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "toggle"
+      ],
+      "slots": [
+        "default",
+        "summary"
+      ]
+    },
+    {
+      "tag": "lt-accordion-group",
+      "entry": "accordion-group",
+      "react": "AccordionGroup",
+      "description": "A container that coordinates multiple `lt-accordion` children.",
+      "props": [
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-alert",
+      "entry": "alert",
+      "react": "Alert",
+      "description": "Inline notification for persistent contextual feedback.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined",
+            "solid"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "heading",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "background",
+          "type": "color",
+          "default": ""
+        },
+        {
+          "name": "uppercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "close"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-avatar",
+      "entry": "avatar",
+      "react": "Avatar",
+      "description": "Displays a user avatar — image, initials fallback, or icon fallback.",
+      "props": [
+        {
+          "name": "src",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "alt",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "options": [
+            "circle",
+            "square"
+          ],
+          "default": "circle"
+        },
+        {
+          "name": "color",
+          "type": "select",
+          "options": [
+            "neutral",
+            "primary",
+            "secondary",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "neutral"
+        },
+        {
+          "name": "status",
+          "type": "select",
+          "options": [
+            "online",
+            "offline",
+            "busy",
+            "away"
+          ],
+          "default": "online"
+        },
+        {
+          "name": "status-label",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-avatar-group",
+      "entry": "avatar-group",
+      "react": "AvatarGroup",
+      "description": "An overlapping stack of `lt-avatar` elements — e.g.",
+      "props": [
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "xs",
+            "sm",
+            "md",
+            "lg",
+            "xl"
+          ],
+          "default": "xs"
+        },
+        {
+          "name": "shape",
+          "type": "select",
+          "options": [
+            "circle",
+            "square"
+          ],
+          "default": "circle"
+        },
+        {
+          "name": "max",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "overflow-label",
+          "type": "text",
+          "default": "+{n} more"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-badge",
+      "entry": "badge",
+      "react": "Badge",
+      "description": "A compact status label for categories, counts, and states.",
+      "props": [
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined",
+            "solid"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "success",
+            "warning",
+            "error",
+            "neutral"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "content",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "max",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-breadcrumb",
+      "entry": "breadcrumb",
+      "react": "Breadcrumb",
+      "description": "Navigation breadcrumb trail container.",
+      "props": [
+        {
+          "name": "separator",
+          "type": "text",
+          "default": "/"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-breadcrumb-item",
+      "entry": "breadcrumb",
+      "react": "BreadcrumbItem",
+      "description": "A single step in a breadcrumb trail.",
+      "props": [
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "current",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "separator",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-button",
+      "entry": "button",
+      "react": "Button",
+      "description": "Button component with multiple variants, sizes, appearances, and loading state support.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "neutral",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined",
+            "ghost"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "loading-label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "toggle",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "icon-end",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "full-width",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "uppercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "type",
+          "type": "select",
+          "options": [
+            "button",
+            "submit",
+            "reset"
+          ],
+          "default": "button"
+        }
+      ],
+      "events": [
+        "toggle"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-calendar",
+      "entry": "calendar",
+      "react": "Calendar",
+      "description": "A visual calendar grid for single-date or date-range selection.",
+      "props": [
+        {
+          "name": "mode",
+          "type": "select",
+          "options": [
+            "single",
+            "range"
+          ],
+          "default": "single"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "value-start",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "value-end",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "min",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "max",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "default": "en-US"
+        },
+        {
+          "name": "week-start",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "default": "0"
+        },
+        {
+          "name": "show-outside-days",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "show-week-numbers",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "months",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "disabledDates",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        },
+        {
+          "name": "presets",
+          "type": "complex",
+          "default": "[]"
+        }
+      ],
+      "events": [
+        "change",
+        "monthchange"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-checkbox",
+      "entry": "checkbox",
+      "react": "Checkbox",
+      "description": "A customizable checkbox component with support for multiple variants and sizes.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "success",
+            "error",
+            "info"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label-position",
+          "type": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": "on"
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-chip",
+      "entry": "chip",
+      "react": "Chip",
+      "description": "Compact label element for tags, filters, and attributes.",
+      "props": [
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "neutral",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "deletable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "background",
+          "type": "color",
+          "default": ""
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "delete",
+        "change"
+      ],
+      "slots": [
+        "default",
+        "icon"
+      ]
+    },
+    {
+      "tag": "lt-color-input",
+      "entry": "color-input",
+      "react": "ColorInput",
+      "description": "A read-only textfield that opens the native browser color picker on click.",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "format",
+          "type": "select",
+          "options": [
+            "hex",
+            "rgb",
+            "hsl"
+          ],
+          "default": "hex"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "default": "Pick a color"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-combobox",
+      "entry": "combobox",
+      "react": "Combobox",
+      "description": "Searchable single-select combobox.",
+      "props": [
+        {
+          "name": "options",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "creatable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "value",
+          "type": "complex",
+          "default": ""
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "default": "Search…"
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change",
+        "create"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-date-input",
+      "entry": "date-input",
+      "react": "DateInput",
+      "description": "A text field that opens an `lt-calendar` popover for visual date selection.",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "min",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "max",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "locale",
+          "type": "text",
+          "default": "en-US"
+        },
+        {
+          "name": "format",
+          "type": "select",
+          "options": [
+            "short",
+            "medium",
+            "long",
+            "full"
+          ],
+          "default": "medium"
+        },
+        {
+          "name": "week-start",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "default": "0"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "default": "Select a date"
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabledDates",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-datepicker",
+      "entry": "datepicker",
+      "react": "Datepicker",
+      "description": "Date and time picker wrapping the native browser date/time input with design-system styling.",
+      "props": [
+        {
+          "name": "type",
+          "type": "select",
+          "options": [
+            "date",
+            "time",
+            "datetime-local"
+          ],
+          "default": "date"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "change",
+        "input"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-dialog",
+      "entry": "dialog",
+      "react": "Dialog",
+      "description": "Dialog component (modal) built on the native `<dialog>` element, with a backdrop, animations, and full accessibility features for free — top-layer stacking, a real focus trap, an inert page background, and Escape-to-close all come from the platform (`showModal()`), not from anything this component builds itself.",
+      "props": [
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "fullscreen"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "heading",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "no-close-button",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "close-on-backdrop-click",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "close-on-escape",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "uppercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backdrop-blur",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "elevation",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": "4"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "open",
+        "close"
+      ],
+      "slots": [
+        "default",
+        "header",
+        "footer"
+      ]
+    },
+    {
+      "tag": "lt-divider",
+      "entry": "divider",
+      "react": "Divider",
+      "description": "A visual separator between content sections.",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "select",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "solid",
+            "dashed",
+            "dotted"
+          ],
+          "default": "solid"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-dropdown",
+      "entry": "dropdown",
+      "react": "Dropdown",
+      "description": "A floating menu anchored to a trigger element.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "placement",
+          "type": "select",
+          "options": [
+            "bottom-start",
+            "bottom-end",
+            "bottom",
+            "top-start",
+            "top-end",
+            "top"
+          ],
+          "default": "bottom-start"
+        }
+      ],
+      "events": [
+        "open",
+        "close"
+      ],
+      "slots": [
+        "trigger",
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-dropdown-item",
+      "entry": "dropdown",
+      "react": "DropdownItem",
+      "description": "A menu item for use inside lt-dropdown.",
+      "props": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [
+        "select"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-header",
+      "entry": "header",
+      "react": "Header",
+      "description": "A layout component that organises content into a sticky app bar.",
+      "props": [
+        {
+          "name": "background",
+          "type": "select",
+          "options": [
+            "primary",
+            "surface"
+          ],
+          "default": "primary"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "before",
+        "logo",
+        "content",
+        "after"
+      ]
+    },
+    {
+      "tag": "lt-icon-button",
+      "entry": "icon-button",
+      "react": "IconButton",
+      "description": "Icon-only button.",
+      "props": [
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "neutral",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "neutral"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined",
+            "ghost"
+          ],
+          "default": "ghost"
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "round",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-image",
+      "entry": "image",
+      "react": "Image",
+      "description": "A thin wrapper around `<img>` with rounded corners, responsive fill support, native lazy loading, and an error fallback mechanism.",
+      "props": [
+        {
+          "name": "src",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "aspect-ratio",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "rounded",
+          "type": "text",
+          "default": "null"
+        },
+        {
+          "name": "responsive",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "load",
+        "error"
+      ],
+      "slots": [
+        "fallback"
+      ]
+    },
+    {
+      "tag": "lt-link",
+      "entry": "link",
+      "react": "Link",
+      "description": "A styled anchor element.",
+      "props": [
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "external",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "underline",
+          "type": "select",
+          "options": [
+            "always",
+            "hover",
+            "none"
+          ],
+          "default": "hover"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-list",
+      "entry": "list",
+      "react": "List",
+      "description": "A customizable list component supporting both ordered and unordered lists.",
+      "props": [
+        {
+          "name": "type",
+          "type": "select",
+          "options": [
+            "unordered",
+            "ordered"
+          ],
+          "default": "unordered"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "marker-color",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "divider",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "no-marker",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-list-item",
+      "entry": "list",
+      "react": "ListItem",
+      "description": "A list item that behaves like a native `<li>` without literally being one.",
+      "props": [
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "icon-end",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "clickable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-nav",
+      "entry": "nav",
+      "react": "Nav",
+      "description": "Navigation container.",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "orientation",
+          "type": "select",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "vertical"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-nav-item",
+      "entry": "nav",
+      "react": "NavItem",
+      "description": "A single navigation item.",
+      "props": [
+        {
+          "name": "href",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "orientation",
+          "type": "text",
+          "default": "vertical"
+        }
+      ],
+      "events": [
+        "toggle"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-pagination",
+      "entry": "pagination",
+      "react": "Pagination",
+      "description": "Page navigation control for paged data sets.",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "total-pages",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-progress",
+      "entry": "progress",
+      "react": "Progress",
+      "description": "A horizontal bar that shows how far along a process is.",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "success",
+            "warning",
+            "error",
+            "neutral"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "value-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-radio",
+      "entry": "radio",
+      "react": "Radio",
+      "description": "A customizable radio button component with support for multiple variants and sizes.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "success",
+            "error",
+            "info"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label-position",
+          "type": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "tabbable",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-radio-group",
+      "entry": "radio-group",
+      "react": "RadioGroup",
+      "description": "A container component that manages a group of radio buttons.",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "orientation",
+          "type": "select",
+          "options": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "error",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-select",
+      "entry": "select",
+      "react": "Select",
+      "description": "A customizable select dropdown component with support for multiple variants and sizes.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "value",
+          "type": "complex",
+          "default": ""
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "placeholder",
+          "type": "text",
+          "default": "Select an option"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "options",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-sidepanel",
+      "entry": "sidepanel",
+      "react": "Sidepanel",
+      "description": "A slide-in panel anchored to any edge of the viewport, built on the native `<dialog>` element — the same migration `lt-dialog` went through applied here to fix equivalent gaps: a closed panel is no longer just transformed off-screen while staying focusable and exposed to assistive tech (`display: none` when closed is native, automatic, and absolute); focus trap and restore on close both come from `showModal()`/`close()` for free — no manual focus-tracking code needed here at all; Escape closes only the panel that was actually focused, not every open panel on the page (no more `window`-level keydown listener); and `close` fires consistently from `updated()` whenever `open` becomes `false`, however it happened — not only when `hide()` was called directly.",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "anchor",
+          "type": "select",
+          "options": [
+            "start",
+            "end",
+            "top",
+            "bottom"
+          ],
+          "default": "start"
+        },
+        {
+          "name": "size",
+          "type": "text",
+          "default": "320px"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "no-close-button",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "backdrop-blur",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "overlay-opacity",
+          "type": "number",
+          "default": 0.45
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "open",
+        "close"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-skeleton",
+      "entry": "skeleton",
+      "react": "Skeleton",
+      "description": "A loading placeholder that mimics the shape of content while data is being fetched.",
+      "props": [
+        {
+          "name": "shape",
+          "type": "select",
+          "options": [
+            "text",
+            "circle",
+            "rect"
+          ],
+          "default": "rect"
+        },
+        {
+          "name": "width",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "height",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "default": true
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-slider",
+      "entry": "slider",
+      "react": "Slider",
+      "description": "A range slider component for selecting a numeric value within a range.",
+      "props": [
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "tooltip",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "default": 100
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [
+        "input",
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-snackbar",
+      "entry": "snackbar",
+      "react": "Snackbar",
+      "description": "Brief notification that appears temporarily at the bottom of the viewport.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error",
+            "info"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "default": 4000
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "action-label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "icon",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "elevation",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": "5"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        },
+        {
+          "name": "managed",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [
+        "show",
+        "hide",
+        "action"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-snackbar-group",
+      "entry": "snackbar-group",
+      "react": "SnackbarGroup",
+      "description": "Coordinates multiple `lt-snackbar`s shown imperatively: queues excess ones past `max-visible` instead of letting them overlap at the same spot, and stacks simultaneously-visible ones vertically.",
+      "props": [
+        {
+          "name": "max-visible",
+          "type": "number",
+          "default": 1
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-spinner",
+      "entry": "spinner",
+      "react": "Spinner",
+      "description": "Spinner component for indicating loading states.",
+      "props": [
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "neutral",
+            "current"
+          ],
+          "default": "current"
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-surface",
+      "entry": "surface",
+      "react": "Surface",
+      "description": "A container component that provides elevation and surface styling.",
+      "props": [
+        {
+          "name": "elevation",
+          "type": "select",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": "1"
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "filled",
+            "outlined"
+          ],
+          "default": "filled"
+        },
+        {
+          "name": "background",
+          "type": "color",
+          "default": ""
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-switch",
+      "entry": "switch",
+      "react": "Switch",
+      "description": "A toggle switch component with sliding animation.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "primary",
+            "secondary",
+            "success",
+            "error",
+            "info"
+          ],
+          "default": "primary"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label-position",
+          "type": "select",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default": "right"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": "on"
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-tab",
+      "entry": "tab",
+      "react": "Tab",
+      "description": "A tab component that represents a single tab within a tab group.",
+      "props": [
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "orientation",
+          "type": "select",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-tab-group",
+      "entry": "tab-group",
+      "react": "TabGroup",
+      "description": "A container component that manages a group of tabs.",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "appearance",
+          "type": "select",
+          "options": [
+            "default",
+            "pills"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "orientation",
+          "type": "select",
+          "options": [
+            "horizontal",
+            "vertical"
+          ],
+          "default": "horizontal"
+        },
+        {
+          "name": "activation",
+          "type": "select",
+          "options": [
+            "automatic",
+            "manual"
+          ],
+          "default": "automatic"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "change"
+      ],
+      "slots": [
+        "default",
+        "panel"
+      ]
+    },
+    {
+      "tag": "lt-tab-panel",
+      "entry": "tab",
+      "react": "TabPanel",
+      "description": "A panel associated with a tab.",
+      "props": [
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    },
+    {
+      "tag": "lt-table",
+      "entry": "table",
+      "react": "Table",
+      "description": "Table component with sorting, responsive modes, and extensive customization.",
+      "props": [
+        {
+          "name": "columns",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "data",
+          "type": "complex",
+          "default": "[]"
+        },
+        {
+          "name": "density",
+          "type": "select",
+          "options": [
+            "compact",
+            "normal",
+            "comfortable"
+          ],
+          "default": "normal"
+        },
+        {
+          "name": "responsive-mode",
+          "type": "select",
+          "options": [
+            "scroll",
+            "stack"
+          ],
+          "default": "scroll"
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "empty-message",
+          "type": "text",
+          "default": "No data available"
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "caption",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "caption-side",
+          "type": "text",
+          "default": "top"
+        },
+        {
+          "name": "sticky-header",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "height",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "virtualized",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "row-height",
+          "type": "text",
+          "default": "DEFAULT_ROW_HEIGHT"
+        },
+        {
+          "name": "row-key",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "selection-mode",
+          "type": "select",
+          "options": [
+            "none",
+            "single",
+            "multiple"
+          ],
+          "default": "none"
+        },
+        {
+          "name": "page-size",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "page",
+          "type": "number",
+          "default": 1
+        },
+        {
+          "name": "selected",
+          "type": "complex"
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        },
+        {
+          "name": "sort",
+          "type": "text",
+          "default": ""
+        }
+      ],
+      "events": [
+        "sortchange",
+        "columnresize",
+        "rowclick",
+        "selectionchange"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-text",
+      "entry": "text",
+      "react": "Text",
+      "description": "Renders text with a predefined typographic style.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "display-2xl",
+            "display-xl",
+            "display-lg",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "lead",
+            "body",
+            "body-sm",
+            "caption",
+            "overline",
+            "label"
+          ],
+          "default": "body"
+        },
+        {
+          "name": "as",
+          "type": "select",
+          "options": [
+            "",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5",
+            "h6",
+            "p",
+            "span",
+            "div",
+            "label",
+            "strong",
+            "em"
+          ],
+          "default": ""
+        }
+      ],
+      "events": [],
+      "slots": []
+    },
+    {
+      "tag": "lt-textfield",
+      "entry": "textfield",
+      "react": "Textfield",
+      "description": "A customizable text input component with support for multiple variants, sizes, and input types.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "select",
+          "options": [
+            "default",
+            "success",
+            "warning",
+            "error"
+          ],
+          "default": "default"
+        },
+        {
+          "name": "size",
+          "type": "select",
+          "options": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "type",
+          "type": "select",
+          "options": [
+            "text",
+            "email",
+            "password",
+            "tel",
+            "url",
+            "number",
+            "multiline"
+          ],
+          "default": "text"
+        },
+        {
+          "name": "value",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "label",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "helper-text",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "icon-start",
+          "type": "icon",
+          "default": ""
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "default": 3
+        },
+        {
+          "name": "autosize",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "uppercase",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "counter",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "prefix",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "suffix",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "labels",
+          "type": "complex",
+          "default": "{}"
+        }
+      ],
+      "events": [
+        "input",
+        "change"
+      ],
+      "slots": []
+    },
+    {
+      "tag": "lt-tooltip",
+      "entry": "tooltip",
+      "react": "Tooltip",
+      "description": "Floating label that appears on hover or focus of its trigger element.",
+      "props": [
+        {
+          "name": "content",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "name": "placement",
+          "type": "select",
+          "options": [
+            "top",
+            "bottom",
+            "start",
+            "end"
+          ],
+          "default": "top"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "background",
+          "type": "color",
+          "default": ""
+        },
+        {
+          "name": "color",
+          "type": "color",
+          "default": ""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "hoverable",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "touch",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "events": [],
+      "slots": [
+        "default"
+      ]
+    }
+  ],
+  "reactNative": [
+    {
+      "name": "Accordion",
+      "description": "Visual appearance of the accordion."
+    },
+    {
+      "name": "AccordionGroup",
+      "description": "Props for the {@link AccordionGroup} component."
+    },
+    {
+      "name": "Alert",
+      "description": "Semantic color variant for the alert."
+    },
+    {
+      "name": "AppBar",
+      "description": "Background appearance of the app bar."
+    },
+    {
+      "name": "Avatar",
+      "description": "Avatar size controlling dimensions."
+    },
+    {
+      "name": "AvatarGroup",
+      "description": "Props for the {@link AvatarGroup} component."
+    },
+    {
+      "name": "Badge",
+      "description": "Semantic color variant for the badge."
+    },
+    {
+      "name": "Button",
+      "description": "Semantic color variant for the button."
+    },
+    {
+      "name": "Calendar",
+      "description": "First day of the week: 0 = Sunday … 6 = Saturday."
+    },
+    {
+      "name": "Checkbox",
+      "description": "Semantic color variant for the checkbox when checked."
+    },
+    {
+      "name": "Chip",
+      "description": "Semantic color variant for the chip."
+    },
+    {
+      "name": "Combobox",
+      "description": "Size variant for the combobox trigger."
+    },
+    {
+      "name": "DatePicker",
+      "description": "Size variant for the date picker input."
+    },
+    {
+      "name": "Dialog",
+      "description": "Size variant controlling the dialog width."
+    },
+    {
+      "name": "Divider",
+      "description": "Layout direction of the divider line."
+    },
+    {
+      "name": "Drawer",
+      "description": "Edge the drawer slides in from."
+    },
+    {
+      "name": "Dropdown",
+      "description": "A single item in the dropdown menu."
+    },
+    {
+      "name": "IconButton",
+      "description": "Props for the {@link IconButton} component."
+    },
+    {
+      "name": "Image",
+      "description": "Props for the {@link LtImage} component."
+    },
+    {
+      "name": "Link",
+      "description": "Controls when the underline is visible."
+    },
+    {
+      "name": "List",
+      "description": "List size controlling font and spacing."
+    },
+    {
+      "name": "Pagination",
+      "description": "Size variant for the pagination controls."
+    },
+    {
+      "name": "Progress",
+      "description": "Semantic color variant for the progress bar."
+    },
+    {
+      "name": "Radio",
+      "description": "Semantic color variant for the radio when selected."
+    },
+    {
+      "name": "Select",
+      "description": "Size variant for the select trigger."
+    },
+    {
+      "name": "Skeleton",
+      "description": "Shape variant for the skeleton placeholder."
+    },
+    {
+      "name": "Slider",
+      "description": "Size variant for the slider."
+    },
+    {
+      "name": "Snackbar",
+      "description": "Semantic color variant for the snackbar."
+    },
+    {
+      "name": "SnackbarGroup",
+      "description": "A queued snackbar entry."
+    },
+    {
+      "name": "Spinner",
+      "description": "Spinner size controlling the indicator dimensions."
+    },
+    {
+      "name": "Surface",
+      "description": "Elevation level controlling shadow depth (0 = flat, 5 = maximum)."
+    },
+    {
+      "name": "Switch",
+      "description": "Semantic color variant for the switch track when checked."
+    },
+    {
+      "name": "Tab",
+      "description": "Visual appearance of the tab group."
+    },
+    {
+      "name": "Table",
+      "description": "Density variant affecting row padding."
+    },
+    {
+      "name": "Text",
+      "description": "Typography variant matching the Latty type scale."
+    },
+    {
+      "name": "Textfield",
+      "description": "Visual variant indicating the field's validation state."
+    },
+    {
+      "name": "Tooltip",
+      "description": "Props for the {@link Tooltip} component."
+    }
+  ]
+}

@@ -1,37 +1,46 @@
 ---
-name: latty-ds
+name: latty
 description: >-
-  Build, style, and integrate web applications using the Latty Design System (@latty-ds/*).
-  Use this skill whenever creating or modifying UI using Latty Web Components (lt-* custom elements),
-  using @latty-ds/react wrappers, configuring design tokens and themes with configure() or createStyleSheet(),
-  selecting appropriate Latty components, or composing multi-component layouts and forms.
+  Build UI with the Latty design system (@latty-ds/* — lt-* Web Components, @latty-ds/react wrappers, --lt-* tokens).
+  Use whenever writing or modifying UI that uses or should use Latty: choosing a component, looking up a component's
+  props/events/slots, composing forms/cards/dialogs, using Latty from HTML, React, Vue, or Svelte, or styling with
+  design tokens. For brand/theme/dark-mode work use latty-theming; for mobile use latty-react-native.
 ---
 
-# Latty Design System Skill
+# Latty Design System
 
-Latty is a framework-agnostic design system built on **design tokens first** and **Lit-based Web Components**. All components share a unified prop vocabulary, consume `--lt-*` CSS custom properties, and can be themed dynamically at runtime or build time.
+Latty is a framework-agnostic design system: **design tokens first, components second.** Tokens generate `--lt-*` CSS
+variables; `lt-*` Lit Web Components consume them; `@latty-ds/react` wraps them for React. Docs: https://latty-ds.com
 
----
+## How to use this skill (progressive disclosure)
 
-## Quick Reference & Progressive Disclosure
+**Never guess a component's API from memory.** Props, events, slots and CSS parts are generated from source and live in
+`references/`. Open the single file you need.
 
-Load these detailed context files when working on specific areas:
+| You need…                                                | Read                                                                                                       |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Which component fits a task ("let the user pick a date") | [`guides/decision-guide.md`](./guides/decision-guide.md)                                                   |
+| Exact props / events / slots / parts for one component   | `../../references/web/<tag>.md` (e.g. `lt-select.md`) — index: [`INDEX.md`](../../references/web/INDEX.md) |
+| Shared prop names (`variant`, `appearance`, `size`, …)   | [`guides/prop-vocabulary.md`](./guides/prop-vocabulary.md)                                                 |
+| Install + register                                       | [`guides/installation.md`](./guides/installation.md)                                                       |
+| HTML / React / Vue / Svelte usage, slots, events, forms  | [`guides/usage.md`](./guides/usage.md)                                                                     |
+| Multi-component compositions (forms, cards, empty state) | [`guides/patterns.md`](./guides/patterns.md)                                                               |
+| Token names/values (colors, spacing, radius, motion…)    | [`../../references/tokens.md`](../../references/tokens.md)                                                 |
+| Brand colors, fonts, dark mode, `configure()`            | the `latty-theming` skill                                                                                  |
+| React Native app                                         | the `latty-react-native` skill                                                                             |
 
-| Task                                         | Reference File                             |
-| -------------------------------------------- | ------------------------------------------ |
-| Installing packages, stylesheets, setup      | [`installation.md`](./installation.md)     |
-| Framework usage (HTML, React, Vue, Svelte)   | [`usage.md`](./usage.md)                   |
-| Theming, brand colors, typography, dark mode | [`theming.md`](./theming.md)               |
-| Component catalog & shared prop vocabulary   | [`components.md`](./components.md)         |
-| UI intent / which component to pick          | [`decision-guide.md`](./decision-guide.md) |
-| Real multi-component composition recipes     | [`patterns.md`](./patterns.md)             |
+If the installed package is newer than this plugin (check `node_modules/@latty-ds/web/package.json`), prefer
+`node_modules/@latty-ds/web/custom-elements.json` and `node_modules/@latty-ds/tokens/dist/tokens.json` — they are the
+source of truth these references are generated from.
 
-Authoritative runtime references:
+## Workflow
 
-- Component props, slots, CSS parts, events: `node_modules/@latty-ds/web/custom-elements.json`
-- Design tokens: `node_modules/@latty-ds/tokens/dist/tokens.json` & `tokens.css`
-
----
+1. Pick the component with the decision guide; don't build custom markup where a component exists
+   (cards → `lt-surface`, not a bordered `<div>`).
+2. Open that component's reference file and use only documented props/slots/events.
+3. Check complex (JS-only) props — `options`, `columns`, `data` are **properties, not attributes**.
+4. Style only with `--lt-*` semantic tokens; theme via `configure()` (see `latty-theming`), not by overriding components.
+5. Verify a11y basics (labels on icon-only controls, form labels) before finishing.
 
 ## Core Mandates & Rules
 

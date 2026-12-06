@@ -1,32 +1,49 @@
-# Latty — AI agent context pack
+# Latty plugin for AI coding agents
 
-This directory is a self-contained context pack for AI coding agents (Claude, Cursor, etc.) building applications **with** Latty — the framework-agnostic design system published as `@latty-ds/*` on npm. Download or copy this folder into a consuming project and point your agent's system prompt, rules file, or project instructions at `agents/README.md` as the entry point.
+Gives an agent full, accurate context for building with [Latty](https://latty-ds.com) (`@latty-ds/*`): every component's
+contract, the design tokens, theming, framework usage (HTML, React, Vue, Svelte) and React Native. This is for people
+building apps **with** Latty — not for contributing to Latty itself (see the repo's `CLAUDE.md`).
 
-This pack covers the design system from a **consumer's** perspective — installing, using, and theming Latty. It is not documentation for contributing to Latty itself.
+## Install (Claude Code)
 
-## Packages
+```text
+/plugin marketplace add penhold3r/latty-ds
+/plugin install latty@latty
+```
 
-- `@latty-ds/tokens` — design tokens (CSS variables, JSON, JS) and the `configure()`/`createStyleSheet()` theming API
-- `@latty-ds/web` — the Web Components themselves (Lit-based, `lt-*` custom elements)
-- `@latty-ds/icons` — icon components (`lt-icon` and icon registry)
-- `@latty-ds/react` — typed React wrappers around `@latty-ds/web`
+Or from a local checkout: `claude --plugin-dir ./agents`.
 
-## Files in this pack
+## What you get
 
-| File                                       | Load this when you need to...                                                                         |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| [`SKILL.md`](./SKILL.md)                   | Agent skill entry point with YAML frontmatter for agent skill discovery                               |
-| [`installation.md`](./installation.md)     | Add Latty to a project for the first time                                                             |
-| [`usage.md`](./usage.md)                   | Use components in vanilla HTML, a bundler, React, Vue, or Svelte; understand slots, events, forms     |
-| [`theming.md`](./theming.md)               | Change brand colors, fonts, border radius/width, or switch light/dark theme                           |
-| [`components.md`](./components.md)         | See the full component catalog and the shared prop vocabulary (`variant`, `appearance`, `size`, etc.) |
-| [`decision-guide.md`](./decision-guide.md) | Decide which component fits a UI task ("I need to let the user pick a date")                          |
-| [`patterns.md`](./patterns.md)             | See real multi-component composition examples (forms, cards, empty states)                            |
+| Piece                      | Purpose                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------- |
+| Skill `latty`              | Core rules, gotchas, component picker, install/usage/patterns guides, routing to exact contracts   |
+| Skill `latty-theming`      | Brand colors, fonts, dark mode, `configure()` / `createStyleSheet()`, SSR, token overrides         |
+| Skill `latty-react-native` | `LattyProvider`, `useLatty()`, native components and theming                                       |
+| `/latty:component <name>`  | Look up one component's exact props / events / slots / parts                                       |
+| `/latty:theme <brand>`     | Generate a `configure()` theme from a brand description                                            |
+| `/latty:review [path]`     | Audit code for nonexistent props, token violations, a11y gaps (runs the `latty-ui-reviewer` agent) |
+| Agent `latty-ui-reviewer`  | Read-only reviewer, grounded in the generated contracts                                            |
 
-## Beyond this pack
+## Layout
 
-This pack is orientation and decision-making context — it is deliberately not a full API reference, so it stays small enough to load as agent context. For exact, authoritative data once Latty is installed:
+```text
+agents/
+  .claude-plugin/plugin.json
+  skills/{latty,latty-theming,latty-react-native}/SKILL.md   # hand-written judgment + guides
+  commands/  agents/                                          # slash commands, subagent
+  references/                                                 # GENERATED — never edit by hand
+    web/INDEX.md, web/<lt-tag>.md      # props, events, slots, CSS parts/properties (48 elements)
+    react-native/INDEX.md, <Name>.md   # verbatim prop types (37 components)
+    tokens.md                          # semantic tokens, palette, spacing, radius, motion, z-index
+    manifest.json                      # machine-readable catalog for tooling
+```
 
-- **Per-component props, slots, and events**: `node_modules/@latty-ds/web/custom-elements.json` (Custom Elements Manifest format) ships with the package.
-- **Token names and values**: `node_modules/@latty-ds/tokens/dist/tokens.json` and `tokens.css`.
-- **Full docs site**: the published documentation site covers every component in depth with live examples (https://latty-ds.com).
+`references/` is generated from `custom-elements.json`, `manifest.json`, `tokens.json` and the React Native `*.types.ts`
+files by `pnpm codegen:agents` (run after `pnpm build`). CI fails on drift via `pnpm check:agents`, so contracts can't
+go stale. The plugin version is derived from the package version.
+
+## Other agents (Cursor, Codex, Gemini, …)
+
+The plugin is plain Markdown. Point your agent's rules/instructions at `skills/latty/SKILL.md`; it links to everything
+else by relative path.

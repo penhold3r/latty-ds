@@ -302,10 +302,3 @@ iconRegistry.registerProvider(myProvider, { priority: 'fallback' });
 Resolution order: override providers (default) → built-in/custom icons → fallback providers.
 
 Remove a provider with `iconRegistry.removeProvider('my-lib')`.
-
-## Next
-
-- [`components.md`](./components.md) — explore the full component catalog
-- [`decision-guide.md`](./decision-guide.md) — pick the right component for a task
-- [`patterns.md`](./patterns.md) — see multi-component composition examples
-- [`SKILL.md`](./SKILL.md) — review agent skill guidelines and gotchas

@@ -1,0 +1,19 @@
+{
+  "name": "latty",
+  "description": "Full Latty design system context for coding agents: component contracts (props, events, slots, parts), design tokens, theming, React/Vue/Svelte/React Native usage, a component picker, and a Latty-aware code reviewer.",
+  "version": "1.7.0",
+  "author": {
+    "name": "Latty"
+  },
+  "homepage": "https://latty-ds.com",
+  "repository": "https://github.com/penhold3r/latty-ds",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "web-components",
+    "lit",
+    "design-tokens",
+    "react",
+    "react-native"
+  ]
+}

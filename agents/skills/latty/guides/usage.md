@@ -346,10 +346,3 @@ A common gotcha: `element.setAttribute('disabled', false)` does not disable the 
   });
 </script>
 ```
-
-## Next
-
-- [`theming.md`](./theming.md) — customize tokens to match your brand
-- [`components.md`](./components.md) — explore the full component catalog
-- [`decision-guide.md`](./decision-guide.md) — pick the right component for a task
-- [`SKILL.md`](./SKILL.md) — review agent skill guidelines and gotchas

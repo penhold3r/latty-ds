@@ -19,6 +19,8 @@
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "check:esm-smoke": "node scripts/check-esm-smoke.mjs",
     "codegen:wrappers": "node scripts/codegen-wrappers.mjs",
+    "codegen:agents": "node scripts/generate-agent-context.mjs",
+    "check:agents": "node scripts/generate-agent-context.mjs --check",
     "bundle-size": "node scripts/bundle-size.mjs",
     "bundle-size:update": "node scripts/bundle-size.mjs --update",
     "typecheck": "pnpm -r --if-present run typecheck",

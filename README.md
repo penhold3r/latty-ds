@@ -128,20 +128,22 @@ For **React Native**, pass the same config shape to `LattyProvider` — OKLCH pa
 
 ## Working with agents
 
-The [`agents/`](agents) directory is a self-contained context pack for AI coding agents (Claude, Cursor, etc.) building applications **with** Latty. Download or copy it into a consuming project and point your agent's system prompt, rules file, or project instructions at `agents/README.md` — it covers installation, framework-specific usage, theming, the full component catalog, a task-to-component decision guide, and composition patterns, all written for a consumer's perspective rather than a Latty contributor's.
+The [`agents/`](agents) directory is a **Claude Code plugin** that gives AI coding agents full context for building applications **with** Latty — exact contracts for every component (props, events, slots, CSS parts), design tokens, theming, framework usage (HTML, React, Vue, Svelte), and React Native.
 
-| File                       | Covers                                                       |
-| -------------------------- | ------------------------------------------------------------ |
-| `agents/README.md`         | Entry point — what's in the pack and how to use it           |
-| `agents/SKILL.md`          | Agent skill entry point with YAML frontmatter                |
-| `agents/installation.md`   | Installing packages and registering components               |
-| `agents/usage.md`          | Vanilla/React/Vue/Svelte usage, slots, events, forms         |
-| `agents/theming.md`        | `configure()`/`createStyleSheet()`, colors, fonts, dark mode |
-| `agents/components.md`     | Full component catalog and shared prop vocabulary            |
-| `agents/decision-guide.md` | Which component fits a given UI task                         |
-| `agents/patterns.md`       | Real multi-component composition recipes                     |
+```text
+/plugin marketplace add penhold3r/latty-ds
+/plugin install latty@latty
+```
 
-It's deliberately not a full API reference — for exact per-component props/slots/events, agents are pointed at `custom-elements.json`, which ships with the published `@latty-ds/web` package.
+| Piece                                               | Covers                                                          |
+| --------------------------------------------------- | --------------------------------------------------------------- |
+| `latty` skill                                       | Core rules, gotchas, component picker, usage guides, patterns   |
+| `latty-theming` skill                               | `configure()`/`createStyleSheet()`, colors, fonts, dark mode    |
+| `latty-react-native` skill                          | `LattyProvider`, `useLatty()`, native components                |
+| `/latty:component`, `/latty:theme`, `/latty:review` | Look up a contract, generate a theme, audit Latty usage         |
+| `agents/references/`                                | Generated per-component contracts and tokens — never stale (CI) |
+
+Other agents (Cursor, Codex, Gemini) can point their rules at `agents/skills/latty/SKILL.md`. See [`agents/README.md`](agents/README.md).
 
 ## Development
 

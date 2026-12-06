@@ -1,0 +1,15 @@
+{
+  "name": "latty",
+  "owner": {
+    "name": "Latty"
+  },
+  "plugins": [
+    {
+      "name": "latty",
+      "source": "./agents",
+      "description": "Latty design system context for coding agents — component contracts, tokens, theming, patterns, reviewer.",
+      "version": "1.7.0",
+      "category": "development"
+    }
+  ]
+}
