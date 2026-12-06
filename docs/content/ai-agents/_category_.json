@@ -1,0 +1,8 @@
+{
+  "label": "AI Agents",
+  "position": 8,
+  "link": {
+    "type": "generated-index",
+    "description": "A Claude Code plugin that gives AI coding agents exact, always-current context for building with Latty."
+  }
+}

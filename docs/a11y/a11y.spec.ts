@@ -19,6 +19,7 @@ const routes = [
   '/category/tokens',
   '/category/recipes',
   '/category/examples',
+  '/category/ai-agents',
 
   '/getting-started/introduction',
   '/getting-started/installation',
@@ -50,6 +51,10 @@ const routes = [
   '/recipes/hero-banner',
   '/recipes/stats-widget',
   '/recipes/empty-state',
+
+  '/ai-agents',
+  '/ai-agents/installation',
+  '/ai-agents/usage',
 
   '/examples/introduction'
   // /examples/{coffee-shop,pulse-analytics,forma-studio} are standalone

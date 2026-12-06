@@ -1,0 +1,65 @@
+---
+title: Latty for AI agents
+description: What the Latty plugin is, what it gives coding agents, and how it stays accurate
+sidebar_label: Introduction
+sidebar_position: 1
+slug: /ai-agents
+---
+
+# Latty for AI agents
+
+The Latty plugin gives AI coding agents — Claude Code first, any Markdown-reading agent second — the context they need to build with Latty **correctly**: which component fits a task, the exact props, events and slots it accepts, which tokens to style with, and the gotchas that trip up first-time users.
+
+<lt-alert variant="info" appearance="outlined">
+  This plugin is for people building apps <strong>with</strong> Latty. It is not contributor documentation for the Latty
+  repository itself.
+</lt-alert>
+
+## Why it exists
+
+Agents guess. Without context they invent props that don't exist (`variant="danger"`), set boolean attributes to `"false"`, hardcode hex colors next to a token system, or hand-roll a bordered `<div>` where `lt-surface` exists. The plugin replaces guessing with lookup.
+
+## What's inside
+
+| Piece                          | What it does                                                                                                                             |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **`latty` skill**              | Core rules and gotchas, a task-to-component decision guide, install and framework usage (HTML, React, Vue, Svelte), composition patterns |
+| **`latty-theming` skill**      | Brand colors, fonts, border and elevation, light/dark/system mode, `configure()` and `createStyleSheet()`, SSR                           |
+| **`latty-react-native` skill** | `LattyProvider`, `useLatty()`, native components and theming                                                                             |
+| **Slash commands**             | `/latty:component`, `/latty:theme`, `/latty:review`                                                                                      |
+| **`latty-ui-reviewer` agent**  | A read-only reviewer that audits code against the real contracts                                                                         |
+| **Generated references**       | One contract file per component, React Native prop types, and the full token list                                                        |
+
+## Contracts that can't go stale
+
+The hand-written skills hold judgment: when to use what, and what to avoid. The facts are **generated**, not written:
+
+<lt-list>
+  <lt-list-item>
+    <strong>48 web components</strong> — props with types, allowed values and defaults; events with detail shapes;
+    slots; CSS parts and custom properties; the React wrapper name and import path.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>37 React Native components</strong> — prop types copied verbatim from the package source.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Design tokens</strong> — semantic tokens, palette, spacing, radius, motion and z-index.
+  </lt-list-item>
+</lt-list>
+
+They are produced from the same build outputs the docs and React wrappers use, and CI fails if they drift. The plugin version always matches the Latty package version.
+
+## Progressive disclosure
+
+Agents don't load everything. A skill's short entry file routes to one guide or one component file on demand, so a task like "add a date picker to this form" reads a handful of small files instead of an entire API dump.
+
+## Next steps
+
+<lt-list>
+  <lt-list-item>
+    <a href="/ai-agents/installation">Installation</a> — add the plugin to Claude Code or point another agent at it
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/ai-agents/usage">Usage</a> — skills, commands, and the reviewer in practice
+  </lt-list-item>
+</lt-list>

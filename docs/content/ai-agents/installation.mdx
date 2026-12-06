@@ -1,0 +1,60 @@
+---
+title: Installation
+description: Install the Latty plugin in Claude Code, or use it with other AI agents
+sidebar_label: Installation
+sidebar_position: 2
+slug: /ai-agents/installation
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Installation
+
+## Claude Code
+
+Add the Latty marketplace, then install the plugin:
+
+<CodeBlock language="text">{`/plugin marketplace add penhold3r/latty-ds
+/plugin install latty@latty`}</CodeBlock>
+
+Skills are namespaced by plugin: commands appear as `/latty:component`, `/latty:theme` and `/latty:review`. The skills themselves load automatically when a task involves Latty.
+
+### From a local checkout
+
+Working from a clone of the repository, load the plugin directly:
+
+<CodeBlock language="bash">{`claude --plugin-dir ./agents`}</CodeBlock>
+
+### Verify
+
+Run `/help` and look for the `latty:` commands, or ask the agent: "Which Latty component should I use to let a user pick several options from a long list?" It should consult the decision guide and answer from the generated contract.
+
+## Other agents
+
+The plugin is plain Markdown, so Cursor, Codex, Gemini CLI and similar tools can use it without the plugin system:
+
+<lt-list>
+  <lt-list-item>
+    Copy or vendor the <code>agents/</code> directory into your project.
+  </lt-list-item>
+  <lt-list-item>
+    Point the agent's rules or instructions file at <code>agents/skills/latty/SKILL.md</code>. It links to every guide
+    and reference by relative path.
+  </lt-list-item>
+  <lt-list-item>
+    For theming or React Native tasks, also reference <code>skills/latty-theming/SKILL.md</code> or{' '}
+    <code>skills/latty-react-native/SKILL.md</code>.
+  </lt-list-item>
+</lt-list>
+
+## Updating
+
+Reinstall or update from the marketplace to pick up a new Latty release — the plugin's version is the same as the `@latty-ds/*` package version. If your project pins an older Latty than the plugin, the agent is instructed to prefer the installed `node_modules/@latty-ds/web/custom-elements.json` and `@latty-ds/tokens/dist/tokens.json`, which are the sources the references are generated from.
+
+## Next steps
+
+<lt-list>
+  <lt-list-item>
+    <a href="/ai-agents/usage">Usage</a> — skills, commands, and the reviewer in practice
+  </lt-list-item>
+</lt-list>

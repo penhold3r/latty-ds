@@ -1,0 +1,108 @@
+---
+title: Usage
+description: Skills, slash commands, and the reviewer agent in practice
+sidebar_label: Usage
+sidebar_position: 3
+slug: /ai-agents/usage
+---
+
+import CodeBlock from '@theme/CodeBlock';
+
+# Usage
+
+## Just ask
+
+Skills activate on their own. You don't invoke them — describe the work:
+
+<lt-list>
+  <lt-list-item>
+    "Build a login form with validation using Latty." → <code>latty</code> skill: decision guide,{' '}
+    <code>lt-textfield</code> contract, form patterns.
+  </lt-list-item>
+  <lt-list-item>
+    "Match the app to our brand: indigo, Inter, sharp corners, dark mode." → <code>latty-theming</code> skill.
+  </lt-list-item>
+  <lt-list-item>
+    "Add a settings screen to the Expo app." → <code>latty-react-native</code> skill.
+  </lt-list-item>
+</lt-list>
+
+The agent opens only the files it needs — for example a single `lt-select` contract — and uses only props, slots and events documented there.
+
+## Slash commands
+
+### `/latty:component <name>`
+
+Looks up one component's exact contract and answers concisely: purpose, the props that matter with their allowed values, events and detail shape, slots, JavaScript-only properties, and a minimal snippet for your framework.
+
+<CodeBlock language="text">{`/latty:component select
+/latty:component lt-dialog
+/latty:component Button`}</CodeBlock>
+
+### `/latty:theme <brand description>`
+
+Generates a `configure()` theme — or `createStyleSheet()` plus `<head>` injection if the project is server-rendered — from a description or hex colors, and says where to put it.
+
+<CodeBlock language="text">{`/latty:theme indigo #4f46e5, Inter, sharp corners, flat shadows`}</CodeBlock>
+
+### `/latty:review [path]`
+
+Audits code (the uncommitted diff by default) with the `latty-ui-reviewer` agent. Findings come back ordered by severity, each with `path:line`, the problem and the fix. It does not edit files.
+
+<CodeBlock language="text">{`/latty:review src/components/checkout`}</CodeBlock>
+
+## What the reviewer checks
+
+<lt-list>
+  <lt-list-item>
+    <strong>Nonexistent or misused API</strong> — unknown props, values outside allowed options (e.g.{' '}
+    <code>variant="danger"</code>), JS-only properties set as attributes, wrong slots or event names.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Boolean attributes</strong> — <code>disabled="false"</code> and friends.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Accessibility</strong> — icon-only controls without a label, inputs without labels, dialogs without
+    headings.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Token discipline</strong> — hardcoded colors and magic pixel values where a semantic token exists.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Reuse</strong> — hand-rolled cards, buttons or dividers where a Latty component exists.
+  </lt-list-item>
+  <lt-list-item>
+    <strong>Framework gotchas</strong> — <code>'use client'</code> for React Server Components, camelCase React props,
+    no <code>lt-*</code> elements in React Native.
+  </lt-list-item>
+</lt-list>
+
+## Tips for better results
+
+<lt-list>
+  <lt-list-item>
+    Name the framework up front — HTML, React, Vue, Svelte or React Native have different event and prop conventions.
+  </lt-list-item>
+  <lt-list-item>
+    For complex components (<code>lt-table</code>, <code>lt-combobox</code>, <code>lt-datepicker</code>), ask for{' '}
+    <code>/latty:component</code> first, then the implementation.
+  </lt-list-item>
+  <lt-list-item>
+    Run <code>/latty:review</code> before opening a pull request.
+  </lt-list-item>
+</lt-list>
+
+## Limitations
+
+Contracts are generated from component JSDoc, so a component that lacks <code>@slot</code> or <code>@csspart</code> documentation shows no slots or parts in its reference. The <a href="/components/introduction">component docs</a> remain the place for live examples.
+
+## Related
+
+<lt-list>
+  <lt-list-item>
+    <a href="/getting-started/theming">Theming</a> — the web <code>configure()</code> API the theme skill builds on
+  </lt-list-item>
+  <lt-list-item>
+    <a href="/react-native/usage">React Native usage</a> — the native API the mobile skill covers
+  </lt-list-item>
+</lt-list>
